@@ -182,9 +182,15 @@ pnpm run build:desktop && pnpm run build:computer-macos \
   && pnpm exec electron-builder --config config/electron-builder.config.cjs --mac
 ```
 
-Building both architectures needs `pnpm install:release` first (`--cpu=current,x64,arm64`); an
-ordinary `pnpm install` covers your host CPU only and the `beforePack` guard will fail the build
-rather than ship a broken artifact. See `docs/reference/pnpm-install-policy.md`.
+Run `pnpm install:release` (`--cpu=current,x64,arm64`) before this, **not** a plain
+`pnpm install` — this is not optional on macOS. `config/electron-builder.config.cjs:550` pins
+`arch: ['x64', 'arm64']` on both the dmg and zip targets, so the invocation above builds *both*
+architectures even on an Apple Silicon host and even though it passes no arch flag. An ordinary
+`pnpm install` covers your host CPU only, and the `beforePack` guard will fail the build rather
+than ship a broken artifact. See `docs/reference/pnpm-install-policy.md`.
+
+To build only your own architecture, add `--arm64` (or `--x64`) to the electron-builder command;
+a plain `pnpm install` is then enough. Untested as of this writing.
 
 ### Windows
 
