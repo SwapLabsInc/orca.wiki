@@ -32,14 +32,14 @@ Build and install the SwapLabs Orca fork on this machine.
 3. Run `orca-fork-ops status` and show me what the fork carries over upstream
    before building. Stop if the mirror is stale or the tree is dirty.
 4. Stamp the build so it identifies itself:
-   export ORCA_LOCAL_BUILD_VERSION from `orca-fork-ops build-version --json`,
+   export ORCA_LOCAL_BUILD_VERSION from `orca-fork-ops build-version --delta <delta> --json`,
    and ORCA_BUILD_COMMIT from `git rev-parse --short=12 HEAD`.
    Run this under `set -euo pipefail` so a refusal stops the build.
 5. Build for this machine's platform:
    - Linux:   pnpm install --frozen-lockfile && pnpm build:linux
    - macOS:   do NOT use `pnpm build:mac` (it overwrites the version I just
-              stamped). Run the electron-builder invocation from
-              docs/reference/swaplabs-fork-build-and-use.md instead.
+              stamped). Run the electron-builder invocation from the macOS
+              section of this wiki page instead.
               The release path cannot work here — no Apple credentials.
    - Windows: must run on a Windows host.
 6. Before installing, tell me the exact version string the artifact reports and
