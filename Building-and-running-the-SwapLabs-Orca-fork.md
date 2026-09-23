@@ -17,6 +17,32 @@ The fork currently carries five changes upstream does not have:
 carries upstream's identity, installs over an upstream install, and its auto-updater points at
 upstream's releases.
 
+## Prerequisites
+
+The commands on this page assume three things it used to leave unstated. Check all three on a
+machine that has not built the fork before. A missing `orca-fork-ops` is the one worth checking
+first, because it reads as the instructions being wrong rather than as a tool you have not
+installed.
+
+**`orca-fork-ops`.** Every procedure here calls it — the sync block, the version stamp, the
+divergence report. It is not part of the Orca repository and does not arrive with a clone of the
+fork; it installs from the skills repo:
+
+```sh
+git clone git@github.com:SwapLabsInc/SwapLabs.git
+cd SwapLabs && skills/install.sh     # needs python3; symlinks into ~/.local/bin
+```
+
+Confirm with `orca-fork-ops --help` before you start. Without it, step 3 of the example prompt
+below fails with `command not found`.
+
+**Node 24 and pnpm 12.** `package.json` pins `engines: { node: '24' }` and
+`packageManager: pnpm@12.0.0`, which corepack provisions. Nothing in the repo pins the version for
+you — there is no `.nvmrc` or `.node-version` — so an older Node fails somewhere inside
+`pnpm install` rather than at a check that names the cause.
+
+**`jq`.** The stamp block parses `orca-fork-ops build-version --json` with it.
+
 ## Install it in one go (example prompt)
 
 Paste this to an agent working in a clone of the fork. It builds from the integration branch,
