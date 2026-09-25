@@ -1,4 +1,4 @@
-As of 2026-09-25, checked against integration commit `30875b577ddf`.
+As of 2026-09-25, checked against integration commit `35567ddd7089`.
 
 ## What this is
 
@@ -61,6 +61,9 @@ Build and install the SwapLabs Orca fork on this machine.
    fork build stays on SwapLabs. macOS ad-hoc releases require manual installation.
    Older single-source builds still offer upstream updates; accepting one loses
    the fork patches. There is no in-app setting to disable periodic checks.
+8. Update the fork wiki's Release notes and installed-build/verification record.
+   Name the comparison baseline, summarize included changes and known limits,
+   publish the wiki commit, and link it in the final report.
 
 Do not edit appId, productName, packageName or the publish block as a build step.
 ```
@@ -103,7 +106,7 @@ export ORCA_BACKGROUND_LAUNCH=1
 unset ORCA_MAC_RELEASE ORCA_MAC_HOURLY ORCA_MAC_DAILY ORCA_MAC_ADHOC
 unset ORCA_WIN_HOURLY ORCA_WIN_DAILY ORCA_WIN_ADHOC ORCA_BUILD_IDENTITY
 
-build_revision=6  # Example: next manual revision after rev 5; choose the next unused number.
+build_revision=7  # Example: next manual revision after rev 6; choose the next unused number.
 build_stamp=$(date -u +%Y%m%d%H%M)
 identity=$(orca-fork-ops build-version --mirror origin/main --delta "${build_stamp}.${build_revision}" --json)
 ORCA_LOCAL_BUILD_VERSION=$(jq -er .localBuildVersion <<<"$identity")
@@ -172,6 +175,11 @@ Gatekeeper may require explicit approval when opening a downloaded build.
 Do **not** use `pnpm build:mac`: its wrapper overwrites the fork stamp with a local version.
 `pnpm build:mac:release` requires Apple signing and notarization credentials and is not this path.
 
+Keep build backups outside packaged input. At this revision, electron-builder does not exclude
+Conductor's `.context` directory just because Git ignores it. The rev 6 packaging wrapper appended
+`!.context{,/**/*}` to the existing `files` exclusions; the extracted ASAR was checked to contain
+no `.context` entries. This was a local packaging override, not a committed application fix.
+
 ### Linux
 
 After the shared exports and dependency installs:
@@ -181,8 +189,8 @@ node config/scripts/verify-swaplabs-packaging.mjs
 pnpm build:linux  # Set ORCA_LINUX_BUILD_ARCH=arm64 for arm64.
 ```
 
-This local macOS installation did not validate Linux artifacts. The checked-in fork workflow has
-separate required Linux x64 and arm64 legs.
+The checked-in fork workflow has separate required Linux x64 and arm64 legs. The September 25
+rollout validated its Linux x64 AppImage on minidev-alex1; Linux arm64 was not tested locally.
 
 ### Windows
 
@@ -215,15 +223,53 @@ These are local build records, not confirmation that matching public releases we
 
 | Revision | Full version | Integration commit |
 | --- | --- | --- |
+| Rev 6 (macOS arm64, 25 September 2026) | `1.4.197-swaplabs.202609252113.6` | [`35567ddd7089`](https://github.com/SwapLabsInc/orca/commit/35567ddd7089) |
 | Rev 5 | `1.4.197-swaplabs.202609251906.5` | [`30875b577ddf`](https://github.com/SwapLabsInc/orca/commit/30875b577ddf) |
 | Rev 4 | `1.4.197-swaplabs.202609251728.4` | [`b6a4bf8ff98d`](https://github.com/SwapLabsInc/orca/commit/b6a4bf8ff98d) |
 | Rev 2 | `1.4.197-swaplabs.resume.2` | [`683b94227b88`](https://github.com/SwapLabsInc/orca/commit/683b94227b88) |
 
-The rev 5 build includes upstream through `01ed4b92f7`. Numbered manual suffixes are enforced by
+On 25 September 2026, **minidev-alex1 (Linux x64)** was installed from
+[`swaplabs-v1.4.197+202609252008`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.197%2B202609252008),
+reporting `1.4.197-swaplabs.202609252008`. Its release body identifies the same `35567ddd7089`
+commit as Mac rev 6; the CI timestamp and manual revision are different build identities.
+
+Rev 6 includes upstream through `acf8e679ea69`; rev 5 included `01ed4b92f7`. Numbered manual suffixes are enforced by
 [SwapLabs tooling PR #110](https://github.com/SwapLabsInc/SwapLabs/pull/110), which has merged.
 Update the installed skills checkout to pick it up; the tool does not allocate a global counter.
 
 ### Verification record
+
+**Rev 6, 25 September 2026:** frozen dependency installs, desktop typechecks/build, native helper
+builds, packaging guards and strict ad-hoc code-signature verification passed. The DMG's bundle,
+ASAR metadata, build manifest and packaged CLI agreed on the version and commit, as did the
+installed app. The update feed points to SwapLabs, with both configured release sources present.
+No Apple Developer ID signature or notarization was added. The app was left closed after installation.
+
+The minidev rollout verified the published AppImage's SHA-512 through Ansible, enabled login-user
+lingering and read the fork version from the **running daemon's mount**. The daemon runs under
+`/user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-*.scope`, outside
+`orca-serve.service`. A `sleep 100000` process and the daemon kept the same PIDs/start times across
+a second service restart; the same pane then accepted a command and returned its output. The old
+AppImage mount remained readable. A second Ansible run made **zero changes**. This tests service
+restarts, not full VM reboots or automatic agent recovery.
+
+Closing the test pane afterward returned `terminal_stop_unverifiable` and the daemon exited.
+Orca respawned a daemon from the new service's mount, again reporting the fork version and using
+a separate user scope. The probe processes were gone and the service remained active. This
+cleanup failure is unresolved; the successful restart/command exchange does not establish that
+every terminal lifecycle operation is reliable.
+
+Saved state, the host's SQLite database, the prior AppImage/service and the prior Mac app were
+backed up. Coordinators checkpointed and pushed before the initial host restart stopped their
+old terminals. The Mac needed the authorized force-quit fallback, so the snapshot-save error is
+still unverified. Build backups were excluded from the final ASAR after the initial packaging
+attempt exceeded ASAR's size limit. The native-module warm-up described below was retained.
+
+Fork status: 42 non-merge commits carried, 0 matched upstream, 2 pending upstream and 40 with no
+upstream PR match. The report separately identified one merge carrying resolutions and 17 commits
+without `LOCAL:` prefixes; its closed-PR scan stopped at five pages. These limits still apply.
+
+**Earlier rev 5 verification:**
 
 The September 25 macOS arm64 rev 5 artifact passed these checks and was installed:
 
@@ -245,7 +291,7 @@ This does not establish that **“session snapshot could not be saved”** is fi
 state cannot preserve changes held only in memory.
 
 Full desktop/mobile flows, recovery after a real host restart, and successful public CI publication
-were not verified during this installation. Earlier September 23 test-failure and SSH/resume
+were not verified during that rev 5 installation. Earlier September 23 test-failure and SSH/resume
 notes were not revalidated against this build.
 
 ## Update behavior
@@ -280,8 +326,13 @@ mirror or integration branch needs updating. `main` stays a pure mirror; it merg
 
 The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/swaplabs-fork-builds.md)
 triggers on pushes to `swaplabs/main`, skips an already released head, and publishes fork prereleases.
-This describes the configured workflow; successful public publication was not verified during the
-local installation. macOS users still install the DMGs manually.
+The rev 6 host rollout used a published CI AppImage from the same source commit as the Mac build.
+macOS users still install the DMGs manually.
+
+Update [Release notes](Release-notes) after every sync, build and installation. Compare against the
+previous recorded commit, keep unbuilt sync changes under **Unreleased**, and record exact versions,
+targets and validation results when installed. A no-op sync needs only a check that the notes are
+current. Commit and push the separate wiki repository before reporting documentation complete.
 
 Dropping patches upstream has accepted is a separate operation. `orca-fork-prune` prepares a
 replacement integration branch and never pushes it. Review merge resolutions and the fork's branch

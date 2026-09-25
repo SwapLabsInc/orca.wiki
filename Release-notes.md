@@ -1,5 +1,20 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
-For all changes since rev 2, read the rev 5 and rev 4 entries below.
+For all changes since rev 2, read the rev 6, rev 5 and rev 4 entries below.
+
+## Rev 6
+
+**25 September 2026 · Changes since rev 5**
+
+- **Agent status (upstream):** Claude subagents now report through the host's agent-status store.
+- **Mobile terminals (upstream):** Fixed terminal input when reopening a worktree.
+- **Host rollout:** minidev-alex1 now runs the same fork commit as the Mac. Its daemon and a test
+  terminal survived a subsequent Orca service restart, and terminal input/output still worked.
+  The first upgrade stopped the old sessions after coordinators saved their work.
+
+macOS updates still require manual installation. PRs #15 and #16 are not included in this build.
+
+[Full changes from rev 5 to rev 6](https://github.com/SwapLabsInc/orca/compare/30875b577ddf...35567ddd7089)
+· [All changes from rev 2 to rev 6](https://github.com/SwapLabsInc/orca/compare/683b94227b88...35567ddd7089)
 
 ## Rev 5
 
@@ -61,13 +76,16 @@ The earlier fork changes, already included in rev 2:
 
 ## Known limits
 
-- **“Session snapshot could not be saved” is not confirmed fixed.** The rev 5 installation
+- **Host terminal cleanup:** Closing the test pane after the successful restart test returned
+  `terminal_stop_unverifiable`; the daemon exited and Orca respawned it. The host is running again,
+  but the cause of that cleanup failure is not established.
+- **“Session snapshot could not be saved” is not confirmed fixed.** The rev 6 installation
   still needed the approved force-quit fallback after backing up saved state.
 - macOS fork updates require a manual DMG install or rebuild. Installing upstream replaces
   the fork patches. See [update behavior](Building-and-running-the-SwapLabs-Orca-fork#update-behavior).
-- Rev 5 passed 61 targeted tests and the local build/install checks. Full desktop/mobile flows,
-  recovery after a real host restart, and public CI publication were not verified during this
-  installation. See the [verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
+- Rev 6 passed the local build/install checks and the host service-restart test. Full desktop/mobile
+  flows, automatic agent recovery and a full VM reboot were not tested. Rev 5's 61 targeted tests
+  were not rerun for rev 6. See the [verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
 
 For exact versions, commits and installation steps, see the
 [build guide](Building-and-running-the-SwapLabs-Orca-fork#installed-builds).
