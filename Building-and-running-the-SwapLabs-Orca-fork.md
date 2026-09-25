@@ -1,287 +1,248 @@
-As of 2026-09-23.
+As of 2026-09-25, checked against integration commit `b6a4bf8ff98d`.
 
 ## What this is
 
-`SwapLabsInc/orca` is a GitHub fork of `stablyai/orca`. We run it so we can ship builds carrying
-local changes while still contributing those changes back upstream.
+`SwapLabsInc/orca` is a fork of `stablyai/orca`. Build **`swaplabs/main`**, the integration branch
+carrying our fixes. `main` is a pure upstream mirror. See [What the fork fixes](What-the-fork-fixes)
+for the changes since rev 2 and the verification limits.
 
-The fork currently carries five changes upstream does not have:
-
-- a pane keeps its agent resume handle unless the host says it is void
-- auto-resume of an agent session after a host restart
-- a project on an unreachable host can still leave Orca
-- a delegated remote worker nests under its coordinator in the sidebar
-- an unprovable `connectionId` parks locally instead of guessing an SSH partition
-
-**Read the next section before installing anything.** A fork build is not a separate app. It
-carries upstream's identity, installs over an upstream install, and its auto-updater points at
-upstream's releases.
+A fork build **replaces the existing Orca app**: it retains `com.stablyai.orca`, the product name
+`Orca`, and the Linux package name `orca-ide`. Do not edit these identifiers or the publish block as
+part of a build. Current integration code supports a fork release registry and publish destination
+through environment variables; use that checked-in configuration below.
 
 ## Prerequisites
 
-The commands on this page assume three things it used to leave unstated. Check all three on a
-machine that has not built the fork before. A missing `orca-fork-ops` is the one worth checking
-first, because it reads as the instructions being wrong rather than as a tool you have not
-installed.
-
-**`orca-fork-ops`.** Every procedure here calls it — the sync block, the version stamp, the
-divergence report. It is not part of the Orca repository and does not arrive with a clone of the
-fork; it installs from the skills repo:
+- **Node 24 and pnpm 12**, as pinned by `package.json`. Check `node --version` and `pnpm --version`
+  before building. An older Corepack shim may not launch pnpm 12 correctly; verify the executable
+  actually works rather than relying on the package-manager declaration alone.
+- **`jq`**, used to read the build identity.
+- **`orca-fork-ops`**, installed separately from the fork-operations skill. It does not arrive with
+  the Orca clone. The existing skills installer is:
 
 ```sh
 git clone git@github.com:SwapLabsInc/SwapLabs.git
-cd SwapLabs && skills/install.sh     # needs python3; symlinks into ~/.local/bin
+cd SwapLabs
+skills/install.sh
+orca-fork-ops --help
 ```
 
-Confirm with `orca-fork-ops --help` before you start. Without it, step 3 of the example prompt
-below fails with `command not found`.
-
-**Node 24 and pnpm 12.** `package.json` pins `engines: { node: '24' }` and
-`packageManager: pnpm@12.0.0`, which corepack provisions. Nothing in the repo pins the version for
-you — there is no `.nvmrc` or `.node-version` — so an older Node fails somewhere inside
-`pnpm install` rather than at a check that names the cause.
-
-**`jq`.** The stamp block parses `orca-fork-ops build-version --json` with it.
+Return to your Orca checkout for every command below. Use the native build tools for the target OS;
+Windows packaging must run on Windows. The macOS procedure below was verified on Apple Silicon.
 
 ## Install it in one go (example prompt)
 
-Paste this to an agent working in a clone of the fork. It builds from the integration branch,
-stamps a fork version, installs, and points you at the update behaviour you have to live with.
-
-```
+```text
 Build and install the SwapLabs Orca fork on this machine.
 
-1. Work in a clone of SwapLabsInc/orca with `origin` = the fork and `upstream` =
-   stablyai/orca. Add the upstream remote if it is missing, then fetch both.
-2. Check out `swaplabs/main` — the integration branch. Do NOT build from `main`
-   (that is a pure mirror of upstream) or from any topic branch.
-3. Run `orca-fork-ops status` and show me what the fork carries over upstream
-   before building. Stop if the mirror is stale or the tree is dirty.
-4. Stamp the build so it identifies itself:
-   export ORCA_LOCAL_BUILD_VERSION from `orca-fork-ops build-version --delta <delta> --json`,
-   and ORCA_BUILD_COMMIT from `git rev-parse --short=12 HEAD`.
-   Run this under `set -euo pipefail` so a refusal stops the build.
-5. Build for this machine's platform:
-   - Linux:   pnpm install --frozen-lockfile && pnpm build:linux
-   - macOS:   do NOT use `pnpm build:mac` (it overwrites the version I just
-              stamped). Run the electron-builder invocation from the macOS
-              section of this wiki page instead.
-              The release path cannot work here — no Apple credentials.
-   - Windows: must run on a Windows host.
-6. Before installing, tell me the exact version string the artifact reports and
-   confirm it is the fork version, not a bare upstream one.
-7. Quit any running Orca, then install the artifact. It shares upstream's appId
-   (com.stablyai.orca), so it replaces the existing app rather than sitting
-   beside it.
-8. Tell me plainly: this build checks stablyai/orca for updates every 24 hours
-   and will offer me an upstream release. Accepting that prompt replaces my
-   patched build with stock upstream. There is no in-app setting to turn the
-   check off — I have to decline it.
+1. Confirm origin = SwapLabsInc/orca and upstream = stablyai/orca; add upstream
+   if missing. Fetch both. Check out swaplabs/main and fast-forward it from
+   origin/swaplabs/main. Never build main or a topic branch.
+2. Run orca-fork-ops status --mirror origin/main and show what the fork carries.
+   Stop on a dirty tree or an integration branch missing the mirror. If the
+   mirror is stale, report it; use --allow-stale-mirror only if I have authorized
+   that exception. Do not require new approval for an exception already granted.
+3. Under set -euo pipefail, use orca-fork-ops build-version --mirror origin/main
+   --delta <UTC-YYYYMMDDHHMM>.<next-numbered-revision> --json. Assign its
+   localBuildVersion to ORCA_LOCAL_BUILD_VERSION and git rev-parse --short=12 HEAD
+   to ORCA_BUILD_COMMIT, then export both. Use numbered suffixes (.4, .5, ...),
+   not .local. Configure the release-source and publish environment from this wiki.
+4. Install frozen dependencies in both the root and mobile directory. Run the
+   fork packaging verifier. Build for this host. On macOS, preserve the stamp
+   with the direct electron-builder commands below; do not use pnpm build:mac
+   or the Apple-credential-dependent release path.
+5. Before replacing the app, report the artifact's exact version and commit.
+   Verify the bundle, packaged metadata and CLI agree; check the fork update
+   configuration and the macOS signature.
+6. Back up saved state and the previous app. Quit Orca, then install. If normal
+   quit fails, explain the risk to unsaved state before force quitting unless
+   that fallback is already authorized. Confirm the installed identity.
+7. Explain update behavior for this artifact: a correctly configured current
+   fork build stays on SwapLabs. macOS ad-hoc releases require manual installation.
+   Older single-source builds still offer upstream updates; accepting one loses
+   the fork patches. There is no in-app setting to disable periodic checks.
 
-Do not modify appId, productName, packageName or the publish block to work
-around any of this. That is a maintenance decision, not a build step.
+Do not edit appId, productName, packageName or the publish block as a build step.
 ```
 
-## Does it replace the Orca app you already have?
+## Prepare the integration branch
 
-**Yes — it installs over it, and its updater will keep offering to replace it with stock upstream.**
-Nothing in the packaging config reads the git remote, so a fork clone builds with upstream's
-identity unless you change it.
+For a new checkout, clone `SwapLabsInc/orca`. Set `origin` to that fork and `upstream` to
+`stablyai/orca`, then work in a clean tree:
 
-Three facts from `config/electron-builder.config.cjs` on `swaplabs/main`:
-
-| What | Value | Consequence |
-| --- | --- | --- |
-| `appId` (line 71) | `com.stablyai.orca` | Same application identity as upstream. macOS treats it as the same app; it installs over an existing Orca. |
-| deb/rpm `packageName` (614, 637), `maintainer` (607) | `orca-ide`, `stablyai` | Linux package managers treat it as the same package and will upgrade or replace it. |
-| `publish` block (661–664) | `provider: github, owner: stablyai, repo: orca` | The packaged updater feed points at **upstream's** releases (`updater-setup.ts:161` sets the feed to `github.com/stablyai/orca/releases/latest/download`). |
-
-### What the updater actually does
-
-More precisely than "it will overwrite you", because the detail decides what you can do about it:
-
-- It checks **every 24 hours** (`AUTO_UPDATE_CHECK_INTERVAL_MS`, `src/main/updater-events.ts:20`).
-- It does **not** download silently: `autoUpdater.autoDownload = false`
-  (`src/main/updater/updater-setup.ts:144`). You get an update prompt.
-- **There is no in-app setting to disable the check.** There is no `disableUpdate` or
-  `updateCheckEnabled` key in settings and no toggle in the settings UI — the only user control is
-  declining the prompt.
-
-So the failure mode is not silent replacement. It is that some Tuesday you accept a routine-looking
-update prompt and lose the fork's changes without connecting the two.
-
-### What to do about it
-
-Pick one deliberately:
-
-1. **Install it as your Orca and decline update prompts.** Simplest, and fine if you want the fork
-   to *be* your Orca. You update by rebuilding. The cost is a standing obligation: every engineer
-   running it must recognise the upstream update prompt and say no, indefinitely.
-2. **Rename the fork's identity.** Change `appId`, `productName`, `packageName` and the `publish`
-   block so it installs alongside upstream as a distinct app. This is a **maintenance decision, not
-   a build step** — it breaks the upgrade path from an installed upstream app, it is a local commit
-   that must carry a `LOCAL:` prefix, and it will conflict on every sync that touches packaging.
-   Nobody has done this yet.
-3. **Do not install it at all** — run from source (`pnpm dev`) when you need the fork's behaviour.
-   No packaging, no identity clash, no updater.
-
-## The three branches
-
-Get this wrong and you will either lose work or ask upstream to take our internal changes.
-
-| Branch | What it is | Rule |
-| --- | --- | --- |
-| `main` | A pure mirror of `stablyai/orca` `main` | Fast-forward only. **Never commit to it.** The only clean repair is resetting it to upstream, which discards the commit. |
-| `swaplabs/main` | The integration branch — mirror plus our local changes | **This is what you build from.** `main` merges *into* it, never the reverse. |
-| topic branches | Your work | Branch from the destination — see *Contributing a change* below. |
-
-Remotes on a working clone are `origin` = the fork, `upstream` = `stablyai/orca`:
-
-```sh
-git clone git@github.com:SwapLabsInc/orca.git
-cd orca
-git remote add upstream git@github.com:stablyai/orca.git
-git fetch upstream
-git checkout swaplabs/main
-```
-
-To see what the fork carries over upstream at any time:
-
-```sh
-orca-fork-ops status
-```
-
-It reports three buckets — merged upstream (droppable), pending upstream (has an open PR), and
-local forever. A commit with no `LOCAL:` subject prefix is one we intend to upstream; `LOCAL:`
-means SwapLabs-only permanently.
-
-## Build it
-
-Build from `swaplabs/main`, never from `main` (that is stock upstream) and never from a topic
-branch.
-
-### Stamp the version first
-
-A build that reports a bare upstream version while carrying our patches produces bug reports nobody
-can reproduce. `ORCA_LOCAL_BUILD_VERSION` is the supported hook
-(`config/electron-builder.config.cjs:47`) and `ORCA_BUILD_COMMIT` stamps the commit alongside it
-(`:326`).
-
-```sh
+```bash
 set -euo pipefail
+git remote -v
+# Only if upstream is missing:
+# git remote add upstream https://github.com/stablyai/orca.git
+git fetch upstream --tags
+git fetch origin
 git checkout swaplabs/main
-identity=$(orca-fork-ops build-version --delta resume.1 --json)
-export ORCA_LOCAL_BUILD_VERSION=$(jq -r .localBuildVersion <<<"$identity")
-export ORCA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)
+git merge --ff-only origin/swaplabs/main
+test -z "$(git status --porcelain)"
+git merge-base --is-ancestor origin/main HEAD
+orca-fork-ops status --mirror origin/main
 ```
 
-`build-version` refuses a dirty tree, a stale mirror, or an integration branch missing the mirror.
-`set -euo pipefail` is load-bearing: without it that refusal exits non-zero into a shell that
-carries on and builds, tags and pushes anyway.
+`--mirror origin/main` avoids reading an old local `main` checked out in another worktree. Do not
+switch to or edit another worktree to repair that local ref. If the canonical mirror needs syncing,
+follow the fork-operations skill's sync procedure; never merge integration changes back into `main`.
 
-### Linux
+The status command classifies patch/PR matches and reports merge resolutions separately. “Local
+forever” means no upstream match was found, not necessarily that a commit is intended to stay local.
+Read its prefix and scan-limit warnings before interpreting the counts.
 
-The path with no missing credentials.
+## Stamp and configure the build
 
-```sh
+Keep these exports in the **same shell** as compilation and packaging. The assignments precede
+`export` so an assignment failure is not hidden by a successful `export` command.
+
+```bash
+set -euo pipefail
+export ORCA_BACKGROUND_LAUNCH=1
+unset ORCA_MAC_RELEASE ORCA_MAC_HOURLY ORCA_MAC_DAILY ORCA_MAC_ADHOC
+unset ORCA_WIN_HOURLY ORCA_WIN_DAILY ORCA_WIN_ADHOC ORCA_BUILD_IDENTITY
+
+build_revision=4  # Choose the next unused manual revision, then increment on the next install.
+build_stamp=$(date -u +%Y%m%d%H%M)
+identity=$(orca-fork-ops build-version --mirror origin/main --delta "${build_stamp}.${build_revision}" --json)
+ORCA_LOCAL_BUILD_VERSION=$(jq -er .localBuildVersion <<<"$identity")
+ORCA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)
+export ORCA_LOCAL_BUILD_VERSION ORCA_BUILD_COMMIT
+
+export ORCA_RELEASE_SOURCES='[{"id":"upstream","label":"Orca upstream","repo":"stablyai/orca","prereleaseIdentifier":null},{"id":"swaplabs","label":"SwapLabs","repo":"SwapLabsInc/orca","prereleaseIdentifier":"swaplabs"}]'
+export ORCA_PUBLISH_OWNER=SwapLabsInc
+export ORCA_PUBLISH_REPO=orca
+```
+
+`build-version` refuses a dirty tree, a stale mirror, or integration missing the mirror. If the
+owner has explicitly accepted a stale mirror, add **`--allow-stale-mirror`** to that command.
+This exception does not permit building a dirty tree, a topic branch, or integration without the
+selected mirror. `set -euo pipefail` ensures a refusal stops the build.
+
+Current packaging requires **`<base>-swaplabs.<YYYYMMDDHHMM>[.<delta>]`**. Choose a numeric delta
+for manual revisions, for example `1.4.197-swaplabs.202609251800.4`. The titlebar uses the final
+segment and displays `SwapLabs/4`. `.local` is optional and should not be used for these numbered
+builds. Returning to the old `swaplabs.resume.4` spelling would require changing the packaging
+policy and addressing version ordering; it is not necessary to obtain a numbered titlebar.
+
+The timestamp uses UTC and precedes the revision so successive timestamped builds sort by time.
+The public pipeline checks that each release advances over the last published fork version. A
+manual rebuild is not a release: these instructions create no tag and publish nothing.
+
+## Build for the host
+
+Install both dependency sets; the desktop build bundles the mobile web app too:
+
+```bash
 pnpm install --frozen-lockfile
-pnpm build:linux          # ORCA_LINUX_BUILD_ARCH=arm64 for arm64
+pnpm --dir mobile install --frozen-lockfile
 ```
+
+An ordinary root install covers the host OS/CPU. Cross-architecture packaging requires
+`pnpm install:release` before packaging; see the repository's
+[install policy](https://github.com/SwapLabsInc/orca/blob/b6a4bf8ff98d/docs/reference/pnpm-install-policy.md).
 
 ### macOS
 
-`pnpm build:mac:release` **cannot work here** — `config/scripts/verify-macos-release-env.mjs`
-hard-requires `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, `CSC_LINK` and
-`CSC_KEY_PASSWORD`, which are Stably's Developer ID and notarization account.
+Use ad-hoc signing without Apple release credentials:
 
-Use the ad-hoc path instead — unsigned, unnotarized, and Gatekeeper will prompt on first open.
-
-Do **not** use plain `pnpm build:mac` if you want the fork version to survive:
-`config/scripts/build-mac-local.mjs:16` computes its own `<base>-local.<ts>.<sha>` and passes it as
-`ORCA_LOCAL_BUILD_VERSION`, overwriting yours. Run electron-builder directly:
-
-```sh
-pnpm run build:desktop && pnpm run build:computer-macos \
-  && pnpm run build:keyboard-layout-macos \
-  && pnpm run build:notification-status-macos \
-  && pnpm run ensure:electron-runtime \
-  && pnpm exec electron-builder --config config/electron-builder.config.cjs --mac
+```bash
+unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
+export CSC_IDENTITY_AUTO_DISCOVERY=false
+node config/scripts/verify-swaplabs-packaging.mjs
+pnpm run build:desktop
+pnpm run build:computer-macos
+pnpm run build:keyboard-layout-macos
+pnpm run build:notification-status-macos
+pnpm run ensure:electron-runtime
+pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg:arm64 zip:arm64 -c.mac.identity=- --publish never
 ```
 
-Run `pnpm install:release` (`--cpu=current,x64,arm64`) before this, **not** a plain
-`pnpm install` — this is not optional on macOS. `config/electron-builder.config.cjs:550` pins
-`arch: ['x64', 'arm64']` on both the dmg and zip targets, so the invocation above builds *both*
-architectures even on an Apple Silicon host and even though it passes no arch flag. An ordinary
-`pnpm install` covers your host CPU only, and the `beforePack` guard will fail the build rather
-than ship a broken artifact. See `docs/reference/pnpm-install-policy.md`.
+This invocation builds **Apple Silicon only**. On an Intel Mac, substitute `dmg:x64 zip:x64`.
+Specify the architecture on each target: `--mac --arm64` alone does not override the explicit
+x64/arm64 target lists in this config. Omitting explicit targets builds both architectures and
+therefore needs the cross-architecture install.
 
-To build only your own architecture, add `--arm64` (or `--x64`) to the electron-builder command;
-a plain `pnpm install` is then enough. Untested as of this writing.
+`-c.mac.identity=-` explicitly ad-hoc signs the app. It is not Developer ID signing or
+notarization. `CSC_IDENTITY_AUTO_DISCOVERY=false` alone would skip signing the outer app.
+Gatekeeper may require explicit approval when opening a downloaded build.
+
+Do **not** use `pnpm build:mac`: its wrapper overwrites the fork stamp with a local version.
+`pnpm build:mac:release` requires Apple signing and notarization credentials and is not this path.
+
+### Linux
+
+After the shared exports and dependency installs:
+
+```bash
+node config/scripts/verify-swaplabs-packaging.mjs
+pnpm build:linux  # Set ORCA_LINUX_BUILD_ARCH=arm64 for arm64.
+```
+
+This local macOS installation did not validate Linux artifacts. The checked-in fork workflow has
+separate required Linux x64 and arm64 legs.
 
 ### Windows
 
-Needs a Windows host — `@vscode/windows-process-tree` is `os: win32` and `beforePack` fails without
-it.
+Build on a Windows host with the equivalent exported identity. The current fork CI has no Windows
+leg. `@vscode/windows-process-tree` is Windows-only and packaging checks its presence. The default
+publisher identity is `SignPath Foundation`; unsigned fork updates cannot satisfy that signature
+check. Do not change the signing identity as an incidental build workaround.
 
-Also note `win.signtoolOptions.publisherName` defaults to `SignPath Foundation`. electron-updater
-Authenticode-verifies downloads against the name baked into the installed app, so an unsigned fork
-build claiming that name will reject its own next update.
+## Verify, back up, and install
 
-### Verify before handing it to anyone
+Before replacing Orca, verify the artifact itself, not just the requested environment variables:
 
-Open the built app and confirm it reports the fork version you stamped, not a bare upstream one.
+1. Record its complete fork version and commit. On macOS, inspect `Contents/Info.plist`,
+   `Contents/Resources/orca-local-build.json`, and the package metadata inside `app.asar`. A bare
+   upstream version means the fork stamp was lost.
+2. Verify the packaged `app-update.yml` points to `SwapLabsInc/orca` and the compiled app includes
+   the configured release registry. The pre-build packaging verifier checks the input config;
+   inspecting the artifact checks the output.
+3. On macOS, run `codesign --verify --deep --strict` on the extracted app. Preserve the previous
+   app and back up saved profiles/session state before replacement.
+4. Request normal quit. If it fails with “session snapshot could not be saved”, do not claim that
+   copying files saves in-memory changes. Force quit only with an authorized fallback.
+5. Install the artifact over the existing Orca, then verify its version/commit and CLI version
+   again. Leave the app closed unless launching is requested. Agent-launched checks use
+   `ORCA_BACKGROUND_LAUNCH=1`.
 
-## Install and run it
+The September 25 arm64 artifact passed these checks and was installed. Full interactive recovery
+and mobile end-to-end testing were not part of the installation; see the
+[verification notes](What-the-fork-fixes#verification-and-remaining-limits).
 
-Before installing, decide which of the three options in *Does it replace the Orca app* you are
-taking. If you have not decided, you are taking option 1 by accident.
+## Update behavior
 
-If you install it as your Orca:
+The new release-source code and the environment above change the old upstream-update behavior:
 
-1. Quit any running Orca first — you are replacing the same application identity.
-2. Install the artifact.
-3. **Know that you cannot turn the update check off.** The app will ask about an upstream release
-   within 24 hours and periodically after that. Accepting replaces your patched build with stock
-   upstream. Declining is the only supported answer.
-4. Check the version string in the app matches what you stamped.
+- **Current, correctly configured fork builds:** routine checks select `SwapLabsInc/orca`. An
+  unrecognized running version does not fall back to upstream. A release needs matching version
+  metadata and an asset for the current platform/CPU before it becomes installable.
+- **macOS fork releases:** the workflow publishes ad-hoc DMGs for manual download, without a macOS
+  updater manifest. Install a newer DMG manually or rebuild. In-app cross-source installs on macOS
+  and Windows are refused because their signing identities differ.
+- **Older builds, including rev 2, or builds compiled without the fork registry:** the updater
+  checks `stablyai/orca` every 24 hours. Accepting an upstream release replaces the fork patches.
+  Decline those prompts and install a properly configured fork build manually.
 
-On macOS the build is unsigned and unnotarized, so Gatekeeper will refuse it on first open.
-Right-click → Open, or clear the quarantine attribute. Do not disable Gatekeeper globally.
-
-If you would rather not install at all, `pnpm dev` from `swaplabs/main` runs the fork's behaviour
-without packaging — no identity clash, no updater, nothing to uninstall.
+The periodic check remains on a 24-hour cadence, automatic downloading is disabled, and there is
+no in-app switch to turn the check off. A version suffix alone does not configure the source.
 
 ## Keeping current
 
-Sync often. A mirror months behind turns every later merge into conflict archaeology.
+Fetch both remotes and follow the **sync procedure in the `orca-fork-ops` skill** when the canonical
+mirror or integration branch needs updating. `main` stays a pure mirror; it merges into
+`swaplabs/main`, never the reverse. Build only the clean, updated integration branch.
 
-Run the sync procedure from `orca-fork-ops` rather than hand-rolling a fast-forward — it has guards
-that catch states a manual sync sails past, including a `main` that is merely *ahead* (already an
-ancestor, so a fast-forward reports "Already up to date", exits 0, and would publish a stray commit
-to a branch that is supposed to be a pure mirror).
+The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/b6a4bf8ff98d/docs/reference/swaplabs-fork-builds.md)
+triggers on pushes to `swaplabs/main`, skips an already released head, and publishes fork prereleases.
+This describes the configured workflow; successful public publication was not verified during the
+local installation. macOS users still install the DMGs manually.
 
-```sh
-orca-fork-ops                      # read §1 `sync` and run its block verbatim
-```
-
-The shape it follows: fetch both remotes, fast-forward `swaplabs/main` from origin, fast-forward
-`main` from `upstream/main`, verify `main` is not ahead, push `main`, then merge `main` into
-`swaplabs/main`. Every step gates the next.
-
-Then rebuild. There is no update channel for fork builds — rebuilding *is* the update.
-
-### Dropping what upstream accepted
-
-Merging the mirror in does not remove a local commit whose patch upstream has taken; it stays in
-the divergence and every sync keeps not dropping it. That is a separate step:
-
-```sh
-orca-fork-prune
-```
-
-It rebuilds the integration branch from the classified list rather than rebasing, because upstream
-squash-merges and a replayed original conflicts instead of vanishing. It never pushes — promoting
-the result is deliberately manual.
+Dropping patches upstream has accepted is a separate operation. `orca-fork-prune` prepares a
+replacement integration branch and never pushes it. Review merge resolutions and the fork's branch
+rewrite policy before promoting such a replacement; a normal sync does not authorize a force-push.
 
 ## Contributing a change
 
@@ -309,37 +270,3 @@ When upstreaming, cherry-pick only that feature's commits onto a branch cut from
 and drop the `LOCAL:` prefix if one is there — it is a fork marker and means nothing upstream.
 Rebase out any merge commits from delegated work; they are an artifact of how we assembled the
 change, not part of it.
-
-## Known limitations
-
-### Unverified
-
-- **No packaged fork build has ever been produced.** The packaging and updater claims above are
-  read from config and source (`electron-builder.config.cjs`, `src/main/updater/`), not observed on
-  an installed build. Whoever packages one first should confirm what the installed
-  `app-update.yml` points at, and that the update prompt behaves as described.
-- **The auto-resume feature has never been tested against a real host restart**, which is its
-  entire premise. Across several review rounds an inert chooser, a scan-coverage check that refused
-  on *every* remote host, and recovery reattaching the plain shell instead of resuming all survived
-  roughly 14,000 unit tests — because a green test on a fail-safe path cannot distinguish "refuses
-  correctly" from "never succeeds". Treat it as reviewed, not verified.
-- Eight tests in `session-scanner-opencode-sqlite-open`, `session-scanner-service-search` and
-  `-search-roots` fail on a clean checkout. Pre-existing, unrelated to the fork's changes, and
-  nobody has looked at them.
-
-### Deliberately deferred
-
-Eleven known issues are recorded but unfixed, spanning delegated-worker nesting and agent resume.
-Notable ones an engineer might hit:
-
-- Windows SSH hosts running cmd or Git Bash still get PowerShell quoting for resume commands —
-  fixing it needs a new host-reported shell field across the remote wire.
-- Resume claim identity is the bare provider-session id, so two hosts or agents sharing an id
-  collide (reproducible with cloned runtime or SSH homes).
-- Two visible split panes with ambiguous resume results each mount their own modal chooser.
-
-### Nothing has reached upstream yet
-
-All five changes live only on the fork. Until the upstream PRs are opened and accepted,
-`orca-fork-ops status` will keep classifying them *local forever* — that is the absence of an
-upstream PR, not a decision that they stay local. Divergence only grows until those PRs land.
