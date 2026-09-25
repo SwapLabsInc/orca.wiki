@@ -3,8 +3,8 @@ As of 2026-09-25, checked against integration commit `30875b577ddf`.
 ## What this is
 
 `SwapLabsInc/orca` is a fork of `stablyai/orca`. Build **`swaplabs/main`**, the integration branch
-carrying our fixes. `main` is a pure upstream mirror. See [What the fork fixes](What-the-fork-fixes)
-for the changes since rev 4, the cumulative changes since rev 2, and the verification limits.
+carrying our fixes. `main` is a pure upstream mirror. See [Release notes](Release-notes)
+for changes by revision and known limits.
 
 A fork build **replaces the existing Orca app**: it retains `com.stablyai.orca`, the product name
 `Orca`, and the Linux package name `orca-ide`. Do not edit these identifiers or the publish block as
@@ -209,11 +209,44 @@ Before replacing Orca, verify the artifact itself, not just the requested enviro
    again. Leave the app closed unless launching is requested. Agent-launched checks use
    `ORCA_BACKGROUND_LAUNCH=1`.
 
-The September 25 arm64 rev 5 artifact, **`1.4.197-swaplabs.202609251906.5`** at `30875b577ddf`,
-passed these checks and was installed. Saved state and the previous app were backed up; the
-authorized force-quit fallback was needed, and Orca was left closed. Full interactive recovery
-and mobile end-to-end testing were not part of the installation; see the
-[verification notes](What-the-fork-fixes#verification-and-remaining-limits).
+### Installed builds
+
+These are local build records, not confirmation that matching public releases were published.
+
+| Revision | Full version | Integration commit |
+| --- | --- | --- |
+| Rev 5 | `1.4.197-swaplabs.202609251906.5` | [`30875b577ddf`](https://github.com/SwapLabsInc/orca/commit/30875b577ddf) |
+| Rev 4 | `1.4.197-swaplabs.202609251728.4` | [`b6a4bf8ff98d`](https://github.com/SwapLabsInc/orca/commit/b6a4bf8ff98d) |
+| Rev 2 | `1.4.197-swaplabs.resume.2` | [`683b94227b88`](https://github.com/SwapLabsInc/orca/commit/683b94227b88) |
+
+The rev 5 build includes upstream through `01ed4b92f7`. Numbered manual suffixes are enforced by
+[SwapLabs tooling PR #110](https://github.com/SwapLabsInc/SwapLabs/pull/110), which has merged.
+Update the installed skills checkout to pick it up; the tool does not allocate a global counter.
+
+### Verification record
+
+The September 25 macOS arm64 rev 5 artifact passed these checks and was installed:
+
+- **61 tests across five files:** Settings update controls, release-source listing, cross-source
+  installation rules and build-channel selection.
+- **Build and packaging:** desktop typechecks, native helper builds, packaging guards, bundled
+  daemon startup and strict code-signature verification.
+- **Artifact and installed identity:** bundle metadata, package metadata and CLI agreed on the
+  version and commit. `app-update.yml` named `SwapLabsInc/orca`; the compiled app included both
+  release sources.
+
+Packaging used a bounded first-load warm-up because macOS native module validation took about
+30 seconds, exceeding the normal 10-second check. The original packaging checks passed unchanged
+after the warm-up.
+
+Saved state and the previous app were backed up. Orca did not exit after the normal quit request,
+so the authorized force-quit fallback was used. The installed app was verified and left closed.
+This does not establish that **“session snapshot could not be saved”** is fixed. Backups of saved
+state cannot preserve changes held only in memory.
+
+Full desktop/mobile flows, recovery after a real host restart, and successful public CI publication
+were not verified during this installation. Earlier September 23 test-failure and SSH/resume
+notes were not revalidated against this build.
 
 ## Update behavior
 
@@ -222,7 +255,7 @@ marks the running source **Current source**. Use its **Download** control when a
 supported, or **Open download page** for a manual install. The running source's current/older listed
 build is not offered as a new download. An already staged build remains selected: in-app downloads
 and **Check for Updates** wait, while manual download-page links remain usable. See
-[the changes since rev 4](What-the-fork-fixes#changes-since-rev-4-rev-5).
+[rev 5 release notes](Release-notes#rev-5).
 
 The new release-source code and the environment above change the old upstream-update behavior:
 
