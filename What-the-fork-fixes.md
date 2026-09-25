@@ -1,10 +1,59 @@
-As of 2026-09-25, at integration commit [`b6a4bf8ff98d`](https://github.com/SwapLabsInc/orca/commit/b6a4bf8ff98d).
+As of 2026-09-25, at integration commit [`30875b577ddf`](https://github.com/SwapLabsInc/orca/commit/30875b577ddf).
 
 The SwapLabs fork improves recovery of agent sessions and remote work, and now carries its own
 release-source selection and build pipeline. It still installs as **Orca**, replacing the existing
 app under `com.stablyai.orca`.
 
+## Changes since rev 4 (rev 5)
+
+Rev 5 is **`1.4.197-swaplabs.202609251906.5`**, built from `30875b577ddf`.
+The previous installation was **`1.4.197-swaplabs.202609251728.4`**, at `b6a4bf8ff98d`.
+The [comparison since rev 4](https://github.com/SwapLabsInc/orca/compare/b6a4bf8ff98d...30875b577ddf)
+contains **12 commits: 4 fork commits, 6 upstream commits and 2 merges**.
+
+### Download and update buttons
+
+**Yes: rev 5 includes the new Settings → Updates buttons**, from
+[fork PR #14](https://github.com/SwapLabsInc/orca/pull/14). Rev 4 had the release-source backend,
+but did not yet include these controls.
+
+- Each configured release source gets its own download control, and the running source is marked
+  **Current source**. A source that cannot be installed in-app offers **Open download page**.
+- The running source does not offer its current or an older listed version as a new download.
+  A failure to list one source does not hide the other source's result.
+- A staged download keeps its selected version and source. Further in-app downloads and
+  **Check for Updates** wait until it is handled; download-page links remain usable.
+- A local-build offer is kept separate from the release-source buttons.
+
+These buttons preserve platform installation rules. On this Mac, switching to upstream opens a
+download page; it does not bypass the signing restrictions. Fork CI currently supplies manual DMGs
+without a macOS updater manifest. A fork row can remain unavailable when there is no newer,
+installable release; installing this local build does not publish one.
+
+### Upstream fixes added in this sync
+
+- Leaving a native chat releases it so its idle timer can start
+  ([#22801](https://github.com/stablyai/orca/pull/22801)).
+- A chat stays alive while subagents or background commands are still running
+  ([#22794](https://github.com/stablyai/orca/pull/22794)).
+- Claude chat can start again after its root process exits with descendants whose status cannot
+  be verified ([#22802](https://github.com/stablyai/orca/pull/22802)).
+- A single terminal pane has a close button
+  ([#22770](https://github.com/stablyai/orca/pull/22770)).
+- Spanish, French, Japanese, Korean and Chinese translations cover 85 additional keys
+  ([#22746](https://github.com/stablyai/orca/pull/22746)).
+- Unused native-chat terminal handoff code was removed
+  ([#22783](https://github.com/stablyai/orca/pull/22783)).
+
+The mirror and integration were synced through upstream commit `01ed4b92f7` before this build.
+
 ## Changes since rev 2
+
+The [full comparison from rev 2 through rev 5](https://github.com/SwapLabsInc/orca/compare/683b94227b88...30875b577ddf)
+contains **93 commits: 26 fork commits, 55 upstream commits and 12 merges**. It includes the rev 5
+changes above and the earlier changes below. Counts describe commits, not distinct fixes.
+
+### Earlier changes: rev 2 to rev 4
 
 Rev 2 means **`1.4.197-swaplabs.resume.2`**, built from
 [`683b94227b88`](https://github.com/SwapLabsInc/orca/commit/683b94227b88). The
@@ -12,7 +61,7 @@ Rev 2 means **`1.4.197-swaplabs.resume.2`**, built from
 contains **81 commits: 22 fork commits, 49 upstream commits and 10 merges**. These counts describe
 commits, not distinct fixes.
 
-### New fork changes
+#### Fork changes added by rev 4
 
 | Change | What it fixes or adds |
 | --- | --- |
@@ -25,7 +74,7 @@ commits, not distinct fixes.
 The remaining fork commits harden these paths, update the translation catalog, and add packaging
 and mobile terminal regression coverage.
 
-### Upstream improvements included in this sync
+#### Upstream improvements added by rev 4
 
 These came from `stablyai/orca`; they are included in the fork, rather than exclusive to it.
 
@@ -65,9 +114,9 @@ These remain part of the fork; they are not new in this update.
 ## Build identity and updates
 
 Manual builds should end in a numbered revision: **`<base>-swaplabs.<UTC timestamp>.<revision>`**.
-For example, `1.4.197-swaplabs.202609251800.4` displays revision 4 in the titlebar. The timestamp is
+For example, `1.4.197-swaplabs.202609251906.5` displays revision 5 in the titlebar. The timestamp is
 required by the current packaging verifier and keeps timestamped builds ordered. `.local` was an
-optional label on one manual build, not a required suffix. Use `.4`, `.5`, and so on for subsequent
+optional label on one manual build, not a required suffix. Use `.6`, `.7`, and so on for subsequent
 manual revisions. The older `swaplabs.resume.2` format is the historical baseline, not the current
 packaging format. [SwapLabs tooling PR #110](https://github.com/SwapLabsInc/SwapLabs/pull/110)
 adds CLI enforcement of the numeric final segment and has merged. Update the installed skills
@@ -83,10 +132,15 @@ because its version contains `swaplabs`.
 
 ## Verification and remaining limits
 
-The September 25 macOS arm64 build was packaged and installed. The desktop build/typechecks,
+For rev 5, **61 tests across five files passed**, covering the Settings update controls, listing
+release sources, cross-source installation rules, and build-channel selection. These are automated
+component/backend tests, not an interactive desktop walkthrough.
+
+The September 25 macOS arm64 rev 5 build, **`1.4.197-swaplabs.202609251906.5`** at
+`30875b577ddf`, was packaged and installed. The desktop build/typechecks,
 native helper builds, packaging guards, bundled daemon startup check and strict code-signature
-verification passed. A repeat packaging run needed a bounded first-load warm-up: macOS native
-module validation took 28 seconds, exceeding the normal 10-second check. After that warm-up, the
+verification passed. Packaging used a bounded first-load warm-up: macOS native
+module validation took about 30 seconds, exceeding the normal 10-second check. After that warm-up, the
 original packaging checks passed unchanged. The artifact and installed app agreed on the fork
 version and commit;
 `app-update.yml` named `SwapLabsInc/orca`, and the compiled app carried both release sources.
@@ -97,9 +151,11 @@ or that all desktop/mobile flows pass an end-to-end test. Those checks were not 
 installation.
 
 The previous **“session snapshot could not be saved”** error is not established as fixed. Normal
-quit succeeded during the September 25 reinstall, but that is not a root-cause diagnosis or proof
-that the error cannot recur. Back up saved state before replacement; force quitting can lose state
-held only in memory.
+quit succeeded when installing rev 4. For the rev 5 reinstall, the running app did not exit after
+the normal quit request, so the previously authorized force-quit fallback was used. Saved state
+and the previous app were backed up; the installed app was verified and left closed. This is not
+a root-cause diagnosis of the snapshot error. Backups of saved state cannot preserve changes held
+only in memory.
 
 Earlier wiki notes listed resume/SSH edge cases and baseline test failures on September 23. They
 have not been revalidated against this commit, so they should not be treated as a current test

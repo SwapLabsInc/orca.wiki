@@ -1,10 +1,10 @@
-As of 2026-09-25, checked against integration commit `b6a4bf8ff98d`.
+As of 2026-09-25, checked against integration commit `30875b577ddf`.
 
 ## What this is
 
 `SwapLabsInc/orca` is a fork of `stablyai/orca`. Build **`swaplabs/main`**, the integration branch
 carrying our fixes. `main` is a pure upstream mirror. See [What the fork fixes](What-the-fork-fixes)
-for the changes since rev 2 and the verification limits.
+for the changes since rev 4, the cumulative changes since rev 2, and the verification limits.
 
 A fork build **replaces the existing Orca app**: it retains `com.stablyai.orca`, the product name
 `Orca`, and the Linux package name `orca-ide`. Do not edit these identifiers or the publish block as
@@ -103,7 +103,7 @@ export ORCA_BACKGROUND_LAUNCH=1
 unset ORCA_MAC_RELEASE ORCA_MAC_HOURLY ORCA_MAC_DAILY ORCA_MAC_ADHOC
 unset ORCA_WIN_HOURLY ORCA_WIN_DAILY ORCA_WIN_ADHOC ORCA_BUILD_IDENTITY
 
-build_revision=4  # Choose the next unused manual revision, then increment on the next install.
+build_revision=6  # Example: next manual revision after rev 5; choose the next unused number.
 build_stamp=$(date -u +%Y%m%d%H%M)
 identity=$(orca-fork-ops build-version --mirror origin/main --delta "${build_stamp}.${build_revision}" --json)
 ORCA_LOCAL_BUILD_VERSION=$(jq -er .localBuildVersion <<<"$identity")
@@ -121,9 +121,10 @@ This exception does not permit building a dirty tree, a topic branch, or integra
 selected mirror. `set -euo pipefail` ensures a refusal stops the build.
 
 Current packaging requires **`<base>-swaplabs.<YYYYMMDDHHMM>[.<delta>]`**. Choose a numeric delta
-for manual revisions, for example `1.4.197-swaplabs.202609251800.4`. The titlebar uses the final
-segment and displays `SwapLabs/4`. `.local` is optional and should not be used for these numbered
-builds. Returning to the old `swaplabs.resume.4` spelling would require changing the packaging
+for manual revisions, for example `1.4.197-swaplabs.202609251906.5`. The titlebar uses the final
+segment and displays `SwapLabs/5`. Older tooling allowed `.local`; updated fork tooling enforces a
+numeric final segment. Do not use `.local` for these numbered builds. Returning to the old
+`swaplabs.resume.4` spelling would require changing the packaging
 policy and addressing version ordering; it is not necessary to obtain a numbered titlebar.
 
 The timestamp uses UTC and precedes the revision so successive timestamped builds sort by time.
@@ -141,7 +142,7 @@ pnpm --dir mobile install --frozen-lockfile
 
 An ordinary root install covers the host OS/CPU. Cross-architecture packaging requires
 `pnpm install:release` before packaging; see the repository's
-[install policy](https://github.com/SwapLabsInc/orca/blob/b6a4bf8ff98d/docs/reference/pnpm-install-policy.md).
+[install policy](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/pnpm-install-policy.md).
 
 ### macOS
 
@@ -208,11 +209,20 @@ Before replacing Orca, verify the artifact itself, not just the requested enviro
    again. Leave the app closed unless launching is requested. Agent-launched checks use
    `ORCA_BACKGROUND_LAUNCH=1`.
 
-The September 25 arm64 artifact passed these checks and was installed. Full interactive recovery
+The September 25 arm64 rev 5 artifact, **`1.4.197-swaplabs.202609251906.5`** at `30875b577ddf`,
+passed these checks and was installed. Saved state and the previous app were backed up; the
+authorized force-quit fallback was needed, and Orca was left closed. Full interactive recovery
 and mobile end-to-end testing were not part of the installation; see the
 [verification notes](What-the-fork-fixes#verification-and-remaining-limits).
 
 ## Update behavior
+
+Starting with rev 5, **Settings → Updates** lists each configured release source separately and
+marks the running source **Current source**. Use its **Download** control when an in-app install is
+supported, or **Open download page** for a manual install. The running source's current/older listed
+build is not offered as a new download. An already staged build remains selected: in-app downloads
+and **Check for Updates** wait, while manual download-page links remain usable. See
+[the changes since rev 4](What-the-fork-fixes#changes-since-rev-4-rev-5).
 
 The new release-source code and the environment above change the old upstream-update behavior:
 
@@ -235,7 +245,7 @@ Fetch both remotes and follow the **sync procedure in the `orca-fork-ops` skill*
 mirror or integration branch needs updating. `main` stays a pure mirror; it merges into
 `swaplabs/main`, never the reverse. Build only the clean, updated integration branch.
 
-The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/b6a4bf8ff98d/docs/reference/swaplabs-fork-builds.md)
+The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/swaplabs-fork-builds.md)
 triggers on pushes to `swaplabs/main`, skips an already released head, and publishes fork prereleases.
 This describes the configured workflow; successful public publication was not verified during the
 local installation. macOS users still install the DMGs manually.
