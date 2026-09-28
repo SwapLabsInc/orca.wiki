@@ -1,4 +1,4 @@
-As of 2026-09-25, checked against integration commit `35567ddd7089`.
+As of 2026-09-28, checked against integration commit `b51d17994c` (macOS install sections) and `35567ddd7089` (build records).
 
 ## What this is
 
@@ -58,7 +58,8 @@ Build and install the SwapLabs Orca fork on this machine.
    quit fails, explain the risk to unsaved state before force quitting unless
    that fallback is already authorized. Confirm the installed identity.
 7. Explain update behavior for this artifact: a correctly configured current
-   fork build stays on SwapLabs. macOS ad-hoc releases require manual installation.
+   fork build stays on SwapLabs. On macOS, only builds signed with the SwapLabs
+   Orca certificate update themselves in-app; a local ad-hoc build does not.
    Older single-source builds still offer upstream updates; accepting one loses
    the fork patches. There is no in-app setting to disable periodic checks.
 8. Update the fork wiki's Release notes and installed-build/verification record.
@@ -67,6 +68,60 @@ Build and install the SwapLabs Orca fork on this machine.
 
 Do not edit appId, productName, packageName or the publish block as a build step.
 ```
+
+## Install on macOS from a release (recommended)
+
+Most Macs should install a **signed CI release**, not a local build. The fork's CI signs every
+macOS build with the self-signed **SwapLabs Orca** certificate and publishes, per architecture, a
+DMG, a zip and an Ed25519-signed update manifest. With the in-app self-updater
+([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16)), a Mac running a signed build installs
+later SwapLabs releases in place: it verifies the manifest signature, checksum, bundle ID, version
+and signing identity, swaps the app on restart and rolls back if the new build doesn't start.
+
+**The first install on each Mac is manual.** The build already on the Mac (upstream, or an older
+ad-hoc fork build) doesn't contain the self-updater, so it can't install the first signed build
+itself. After that one install, updates happen in-app.
+
+1. Open the newest `swaplabs-v…` prerelease on the
+   [releases page](https://github.com/SwapLabsInc/orca/releases) and download the DMG for your Mac:
+   `orca-macos-arm64.dmg` (Apple Silicon) or `orca-macos-x64.dmg` (Intel). Use a release that also
+   lists `swaplabs-update-mac-<arch>.json` and `.json.sig`; releases without them were built
+   before signing was configured and won't self-update.
+2. Quit Orca (see the quit caveats under [Verify, back up, and install](#verify-back-up-and-install)),
+   then drag **Orca** from the DMG over `/Applications/Orca.app`.
+3. Check the app is the genuine SwapLabs build before opening it:
+
+   ```bash
+   codesign --verify --deep --strict /Applications/Orca.app && echo "signature ok"
+   codesign -dvv /Applications/Orca.app 2>&1 | grep '^Authority='   # Authority=SwapLabs Orca
+   d=$(mktemp -d) && codesign -d --extract-certificates="$d/c" /Applications/Orca.app 2>/dev/null \
+     && shasum -a 256 "$d/c0" && rm -rf "$d"
+   ```
+
+   The certificate hash must be
+   `4d3b0e27cb1fd090b60f1eea57816660221f6b26962055b635257f87b3797f22`. Stop if it differs.
+4. Open it. The certificate isn't Apple-issued, so macOS blocks the first launch: open
+   **System Settings → Privacy & Security** and choose **Open Anyway** for Orca. Alternatively,
+   after step 3 passes, run `xattr -dr com.apple.quarantine /Applications/Orca.app`.
+5. Grant the permissions macOS asks for again (Accessibility, Screen Recording, file access). This
+   happens **once per Mac**, because the signer changed. Later in-app updates keep the same signer,
+   so the grants carry over.
+6. Confirm the titlebar shows **SwapLabs** and **Settings → Updates** shows **SwapLabs** as
+   **Current source**.
+
+An agent can do steps 1–3 and the swap for you over SSH or from a plain Terminal. It shouldn't run
+inside Orca on the same Mac, because quitting Orca ends its own session. The permission prompts
+in step 5 need a person.
+
+### Signing material
+
+The certificate (`.p12` and its password) and the Ed25519 update-signing key live in 1Password as
+**"Orca SwapLabs Mac signing (2026-09-28)"**, and in the repository's Actions secrets
+`SWAPLABS_MAC_CERT_P12`, `SWAPLABS_MAC_CERT_PASSWORD` and `SWAPLABS_UPDATE_SIGNING_KEY`. The public
+key is the Actions variable `SWAPLABS_UPDATE_PUBLIC_KEY`
+(`2eShbmRYrxTKQut8duaRUZ9bnlFu548BOgRGsMqIzaA=`). The certificate is valid for ten years from
+28 September 2026. Losing it, or rotating either key, means every Mac needs the manual first
+install again; `config/scripts/swaplabs-mac-signing-setup.mjs` generates replacements.
 
 ## Prepare the integration branch
 
@@ -148,6 +203,12 @@ An ordinary root install covers the host OS/CPU. Cross-architecture packaging re
 [install policy](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/pnpm-install-policy.md).
 
 ### macOS
+
+For everyday use, install a signed release instead (see
+[Install on macOS from a release](#install-on-macos-from-a-release-recommended)). A local build is
+for testing a change before it's merged. It is ad-hoc signed, so it **doesn't update itself**, and
+switching between it and a signed build makes macOS ask for permissions again. To install a signed
+release over it later, repeat the manual first install.
 
 Use ad-hoc signing without Apple release credentials:
 
@@ -308,9 +369,14 @@ The new release-source code and the environment above change the old upstream-up
 - **Current, correctly configured fork builds:** routine checks select `SwapLabsInc/orca`. An
   unrecognized running version does not fall back to upstream. A release needs matching version
   metadata and an asset for the current platform/CPU before it becomes installable.
-- **macOS fork releases:** the workflow publishes ad-hoc DMGs for manual download, without a macOS
-  updater manifest. Install a newer DMG manually or rebuild. In-app cross-source installs on macOS
-  and Windows are refused because their signing identities differ.
+- **macOS fork releases:** since the signing secrets were added on 28 September 2026, CI signs
+  macOS builds with the SwapLabs Orca certificate and publishes a signed update manifest next to
+  each DMG and zip. Once [PR #16](https://github.com/SwapLabsInc/orca/pull/16) is merged, a Mac
+  running a signed build downloads new SwapLabs releases in the background and installs them on
+  **Restart to update** or the next quit, with rollback if the new build doesn't start. Until
+  then, and on any ad-hoc or older build, install newer DMGs manually. In-app installs **between**
+  sources (SwapLabs ↔ upstream) are still refused on macOS and Windows, because the signers
+  differ; use **Open download page**.
 - **Older builds, including rev 2, or builds compiled without the fork registry:** the updater
   checks `stablyai/orca` every 24 hours. Accepting an upstream release replaces the fork patches.
   Decline those prompts and install a properly configured fork build manually.
@@ -327,7 +393,7 @@ mirror or integration branch needs updating. `main` stays a pure mirror; it merg
 The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/swaplabs-fork-builds.md)
 triggers on pushes to `swaplabs/main`, skips an already released head, and publishes fork prereleases.
 The rev 6 host rollout used a published CI AppImage from the same source commit as the Mac build.
-macOS users still install the DMGs manually.
+Macs install a signed DMG manually once, then follow SwapLabs releases in-app once PR #16 lands.
 
 Update [Release notes](Release-notes) after every sync, build and installation. Compare against the
 previous recorded commit, keep unbuilt sync changes under **Unreleased**, and record exact versions,

@@ -1,6 +1,19 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the rev 6, rev 5 and rev 4 entries below.
 
+## Unreleased
+
+**28 September 2026 · On `swaplabs/main` since rev 6, not yet in a numbered build**
+
+- **Signed macOS releases:** CI now signs macOS builds with the self-signed **SwapLabs Orca**
+  certificate and publishes a zip and an Ed25519-signed update manifest next to each DMG.
+  Signing is on from the first build after 28 September 2026's secrets setup; earlier releases
+  have unsigned DMGs only. ([Fork PR #15](https://github.com/SwapLabsInc/orca/pull/15))
+- **Pending — macOS self-update:** [fork PR #16](https://github.com/SwapLabsInc/orca/pull/16), still
+  in review, lets a signed Mac build install later SwapLabs releases in-app, with verification and
+  rollback. Each Mac needs one manual install of a signed build first; see
+  [Install on macOS from a release](Building-and-running-the-SwapLabs-Orca-fork#install-on-macos-from-a-release-recommended).
+
 ## Rev 6
 
 **25 September 2026 · Changes since rev 5**
