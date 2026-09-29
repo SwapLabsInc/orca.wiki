@@ -74,8 +74,7 @@ Do not edit appId, productName, packageName or the publish block as a build step
 Most Macs should install a **signed CI release**, not a local build. The fork's CI signs every
 macOS build with the self-signed **SwapLabs Orca** certificate and publishes, per architecture, a
 DMG, a zip and an Ed25519-signed update manifest. With the in-app self-updater
-([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16), merged; first in
-`swaplabs-v1.4.214+202609282117`), a Mac running a signed build installs
+([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16)), a Mac running a signed build installs
 later SwapLabs releases in place: it verifies the manifest signature, checksum, bundle ID, version
 and signing identity, swaps the app on restart and rolls back if the new build doesn't start.
 
@@ -95,8 +94,9 @@ manual install; later SwapLabs releases install themselves in-app.
 1. Detect the architecture (uname -m: arm64 -> arm64, x86_64 -> x64). Find the
    newest swaplabs-v* prerelease on SwapLabsInc/orca that lists
    orca-macos-<arch>.dmg, swaplabs-update-mac-<arch>.json and its .sig. It must
-   be swaplabs-v1.4.214+202609282117 or newer: older releases lack the in-app
-   self-updater. Download the DMG with gh release download -R SwapLabsInc/orca.
+   be swaplabs-v1.4.214+202609291918 or newer: older builds cannot find their
+   own updates (fork PR #27). Download the DMG with gh release download -R
+   SwapLabsInc/orca.
 2. Tell me the tag and version you are about to install.
 3. Quit Orca (osascript -e 'quit app "Orca"'). If it does not quit, explain the
    risk to unsaved state and ask me before force-quitting.
@@ -122,8 +122,9 @@ manual install; later SwapLabs releases install themselves in-app.
    [releases page](https://github.com/SwapLabsInc/orca/releases) and download the DMG for your Mac:
    `orca-macos-arm64.dmg` (Apple Silicon) or `orca-macos-x64.dmg` (Intel). Use a release that also
    lists `swaplabs-update-mac-<arch>.json` and `.json.sig`, and is
-   `swaplabs-v1.4.214+202609282117` or newer. Older releases either predate signing or lack the
-   in-app self-updater, and won't update themselves.
+   `swaplabs-v1.4.214+202609291918` or newer. Older releases predate signing, lack the in-app
+   self-updater, or can't find their own updates ([fork PR #27](https://github.com/SwapLabsInc/orca/pull/27)),
+   so they won't update themselves.
 2. Quit Orca (see the quit caveats under [Verify, back up, and install](#verify-back-up-and-install)),
    then drag **Orca** from the DMG over `/Applications/Orca.app`.
 3. Check the app is the genuine SwapLabs build before opening it:

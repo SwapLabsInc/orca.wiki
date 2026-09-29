@@ -10,9 +10,10 @@ For all changes since rev 2, read the rev 6, rev 5 and rev 4 entries below.
   Signing is on from the first build after 28 September 2026's secrets setup; earlier releases
   have unsigned DMGs only. ([Fork PR #15](https://github.com/SwapLabsInc/orca/pull/15))
 - **macOS self-update:** a signed Mac build now installs later SwapLabs releases in-app, with
-  verification and rollback ([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16)). The first
-  build with it is `swaplabs-v1.4.214+202609282117`. Each Mac needs one manual install of that
-  build or a newer one first; see
+  verification and rollback ([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16)). Builds
+  before `swaplabs-v1.4.214+202609291918` asked GitHub for a double-encoded file name and never
+  found their updates, on macOS and Linux alike ([fork PR #27](https://github.com/SwapLabsInc/orca/pull/27)).
+  Each desktop therefore needs one manual install of `…202609291918` or newer first; see
   [Install on macOS from a release](Building-and-running-the-SwapLabs-Orca-fork#install-on-macos-from-a-release-recommended),
   which now includes an agent prompt. Not yet verified on a real Mac.
 
