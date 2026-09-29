@@ -1,4 +1,4 @@
-As of 2026-09-28, checked against integration commit `b51d17994c` (macOS install sections) and `35567ddd7089` (build records).
+As of 2026-09-29, checked against integration commit `7655161f53` (macOS install sections) and `35567ddd7089` (build records).
 
 ## What this is
 
@@ -74,7 +74,8 @@ Do not edit appId, productName, packageName or the publish block as a build step
 Most Macs should install a **signed CI release**, not a local build. The fork's CI signs every
 macOS build with the self-signed **SwapLabs Orca** certificate and publishes, per architecture, a
 DMG, a zip and an Ed25519-signed update manifest. With the in-app self-updater
-([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16)), a Mac running a signed build installs
+([fork PR #16](https://github.com/SwapLabsInc/orca/pull/16), merged; first in
+`swaplabs-v1.4.214+202609282117`), a Mac running a signed build installs
 later SwapLabs releases in place: it verifies the manifest signature, checksum, bundle ID, version
 and signing identity, swaps the app on restart and rolls back if the new build doesn't start.
 
@@ -82,11 +83,47 @@ and signing identity, swaps the app on restart and rolls back if the new build d
 ad-hoc fork build) doesn't contain the self-updater, so it can't install the first signed build
 itself. After that one install, updates happen in-app.
 
+### Install it with an agent (example prompt)
+
+Give this to an agent in **Terminal or over SSH, not inside Orca**: quitting Orca ends an agent
+running in it.
+
+```text
+Install the newest signed SwapLabs Orca release on this Mac. This is the one-time
+manual install; later SwapLabs releases install themselves in-app.
+
+1. Detect the architecture (uname -m: arm64 -> arm64, x86_64 -> x64). Find the
+   newest swaplabs-v* prerelease on SwapLabsInc/orca that lists
+   orca-macos-<arch>.dmg, swaplabs-update-mac-<arch>.json and its .sig. It must
+   be swaplabs-v1.4.214+202609282117 or newer: older releases lack the in-app
+   self-updater. Download the DMG with gh release download -R SwapLabsInc/orca.
+2. Tell me the tag and version you are about to install.
+3. Quit Orca (osascript -e 'quit app "Orca"'). If it does not quit, explain the
+   risk to unsaved state and ask me before force-quitting.
+4. Move the current /Applications/Orca.app to ~/Orca-previous-<YYYYMMDD>.app.
+   Mount the DMG, copy Orca.app into /Applications, and unmount.
+5. Before opening it, verify:
+   codesign --verify --deep --strict /Applications/Orca.app; the Authority is
+   "SwapLabs Orca"; the signing certificate's SHA-256 is
+   4d3b0e27cb1fd090b60f1eea57816660221f6b26962055b635257f87b3797f22; and
+   codesign -d -r- shows a certificate-based designated requirement, not cdhash.
+   If anything differs, restore the backup and stop.
+6. Remove quarantine (xattr -dr com.apple.quarantine /Applications/Orca.app) and
+   open Orca.
+7. Report the installed CFBundleShortVersionString and the release tag. Remind me
+   to re-grant Accessibility, Screen Recording and file access if macOS asks
+   (once per Mac), and to confirm Settings -> Updates shows SwapLabs as the
+   Current source.
+```
+
+### Install it by hand
+
 1. Open the newest `swaplabs-v…` prerelease on the
    [releases page](https://github.com/SwapLabsInc/orca/releases) and download the DMG for your Mac:
    `orca-macos-arm64.dmg` (Apple Silicon) or `orca-macos-x64.dmg` (Intel). Use a release that also
-   lists `swaplabs-update-mac-<arch>.json` and `.json.sig`; releases without them were built
-   before signing was configured and won't self-update.
+   lists `swaplabs-update-mac-<arch>.json` and `.json.sig`, and is
+   `swaplabs-v1.4.214+202609282117` or newer. Older releases either predate signing or lack the
+   in-app self-updater, and won't update themselves.
 2. Quit Orca (see the quit caveats under [Verify, back up, and install](#verify-back-up-and-install)),
    then drag **Orca** from the DMG over `/Applications/Orca.app`.
 3. Check the app is the genuine SwapLabs build before opening it:
