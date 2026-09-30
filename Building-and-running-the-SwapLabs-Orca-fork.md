@@ -1,4 +1,4 @@
-As of 2026-09-29, checked against integration commit `7655161f53` (macOS install sections) and `35567ddd7089` (build records).
+Installation record updated 2026-09-30 for signed CI release `1.4.214-swaplabs.202609301707`, integration commit `0727f8ed9d7f`. Earlier build records are retained below.
 
 ## What this is
 
@@ -318,7 +318,14 @@ Before replacing Orca, verify the artifact itself, not just the requested enviro
 
 ### Installed builds
 
-These are local build records, not confirmation that matching public releases were published.
+**Signed CI release installed on 30 September 2026:** kiwiM5 (macOS arm64) has
+`1.4.214-swaplabs.202609301707`, from
+[`swaplabs-v1.4.214+202609301707`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202609301707),
+source [`0727f8ed9d7fe760660b4896f5ae103728aa9496`](https://github.com/SwapLabsInc/orca/commit/0727f8ed9d7fe760660b4896f5ae103728aa9496).
+It includes upstream through `d2dbe2c385c30fb02be12dceb71fc5f19a560ecc` and replaces stock
+Orca `1.4.217`. This installation used the published artifact; it did not build or change source.
+
+The following are earlier local build records, not confirmation that matching public releases were published.
 
 | Revision | Full version | Integration commit |
 | --- | --- | --- |
@@ -337,6 +344,35 @@ Rev 6 includes upstream through `acf8e679ea69`; rev 5 included `01ed4b92f7`. Num
 Update the installed skills checkout to pick it up; the tool does not allocate a global counter.
 
 ### Verification record
+
+**Signed CI release, 30 September 2026 (kiwiM5, macOS arm64):**
+
+- The DMG, update manifest and detached signature matched their GitHub SHA-256 digests.
+  The manifest's Ed25519 signature verified against the public key documented above.
+- The staged and installed app passed `codesign --verify --deep --strict`. The signing authority
+  is `SwapLabs Orca`, the certificate SHA-256 matches the pinned value above, and the designated
+  requirement names the certificate rather than a build-specific `cdhash`. This is self-signed,
+  with no Apple Developer ID signature or notarization.
+- `Info.plist`, ASAR package metadata, the build manifest and installed CLI agree on
+  `1.4.214-swaplabs.202609301707`; the build manifest records commit `0727f8ed9d7f`.
+  `app-update.yml` points to `SwapLabsInc/orca`, and the compiled app contains the SwapLabs
+  release-source registry. The public tag and `swaplabs/main` both named the full source commit
+  when checked.
+- Orca was confirmed closed before replacement; no force quit was used. Saved profiles, session
+  state and SQLite backups were preserved. The stock app is at `~/Orca-previous-20260930.app`;
+  the state backup and installation receipt are in the workspace's
+  `.context/fork-install-20260930/` directory. Quarantine was removed only from the verified app.
+- The installed app was left closed. No rendered UI, permission prompts, in-app update/rollback,
+  terminal lifecycle or host restart checks were run. No other host was changed. The earlier
+  snapshot-save and terminal-cleanup issues remain unverified.
+
+The read-only `orca-fork-ops status` check carried 66 non-merge commits: 0 matched upstream,
+0 matched a pending upstream PR, and 66 had no upstream PR match, compared with 42 carried in
+the rev 6 record. It also found four merges carrying resolutions and 17 unlabelled commits.
+This is not proof that all 66 changes are permanently local: the scan lacked two commits from
+upstream PR #22925 and stopped after five pages of closed PRs. It scanned 637 upstream commits
+through `cfe4c633eb`; the release's upstream base was 17 commits behind that head. This operation
+installed the newest signed fork release without syncing or rebuilding its source.
 
 **Rev 6, 25 September 2026:** frozen dependency installs, desktop typechecks/build, native helper
 builds, packaging guards and strict ad-hoc code-signature verification passed. The DMG's bundle,
@@ -409,10 +445,11 @@ The new release-source code and the environment above change the old upstream-up
   metadata and an asset for the current platform/CPU before it becomes installable.
 - **macOS fork releases:** since the signing secrets were added on 28 September 2026, CI signs
   macOS builds with the SwapLabs Orca certificate and publishes a signed update manifest next to
-  each DMG and zip. Once [PR #16](https://github.com/SwapLabsInc/orca/pull/16) is merged, a Mac
-  running a signed build downloads new SwapLabs releases in the background and installs them on
-  **Restart to update** or the next quit, with rollback if the new build doesn't start. Until
-  then, and on any ad-hoc or older build, install newer DMGs manually. In-app installs **between**
+  each DMG and zip. [PR #16](https://github.com/SwapLabsInc/orca/pull/16) is merged: a Mac
+  running a current signed build downloads requested SwapLabs releases in the background and
+  installs them on **Restart to update** or the next quit, with rollback if the new build does
+  not start. Start with `swaplabs-v1.4.214+202609291918` or newer, which includes the feed fix.
+  On any ad-hoc or older build, install a signed DMG manually first. In-app installs **between**
   sources (SwapLabs ↔ upstream) are still refused on macOS and Windows, because the signers
   differ; use **Open download page**.
 - **Older builds, including rev 2, or builds compiled without the fork registry:** the updater
@@ -431,7 +468,7 @@ mirror or integration branch needs updating. `main` stays a pure mirror; it merg
 The checked-in [fork workflow](https://github.com/SwapLabsInc/orca/blob/30875b577ddf/docs/reference/swaplabs-fork-builds.md)
 triggers on pushes to `swaplabs/main`, skips an already released head, and publishes fork prereleases.
 The rev 6 host rollout used a published CI AppImage from the same source commit as the Mac build.
-Macs install a signed DMG manually once, then follow SwapLabs releases in-app once PR #16 lands.
+Macs install a current signed DMG manually once, then follow SwapLabs releases in-app.
 
 Update [Release notes](Release-notes) after every sync, build and installation. Compare against the
 previous recorded commit, keep unbuilt sync changes under **Unreleased**, and record exact versions,

@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
-For all changes since rev 2, read the rev 6, rev 5 and rev 4 entries below.
+For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## Unreleased
+## 30 September 2026 signed release
 
-**28 September 2026 · On `swaplabs/main` since rev 6, not yet in a numbered build**
+**`1.4.214-swaplabs.202609301707` · Changes since rev 6 (`35567ddd7089`)**
 
 - **Signed macOS releases:** CI now signs macOS builds with the self-signed **SwapLabs Orca**
   certificate and publishes a zip and an Ed25519-signed update manifest next to each DMG.
@@ -15,7 +15,23 @@ For all changes since rev 2, read the rev 6, rev 5 and rev 4 entries below.
   found their updates, on macOS and Linux alike ([fork PR #27](https://github.com/SwapLabsInc/orca/pull/27)).
   Each desktop therefore needs one manual install of `…202609291918` or newer first; see
   [Install on macOS from a release](Building-and-running-the-SwapLabs-Orca-fork#install-on-macos-from-a-release-recommended),
-  which now includes an agent prompt. Not yet verified on a real Mac.
+  which now includes an agent prompt. This manual install was verified on a real Mac; in-app
+  installation and rollback were not exercised.
+- **Codex terminals (upstream):** launches default to running without Codex's shared background
+  server, with a setting to opt back in.
+- **Native chat (upstream):** messages sent during a turn wait in editable cards above the
+  composer. Subagents have their own conversation sections.
+- **SSH workspaces (upstream):** a failed remote config read no longer overwrites the agent's
+  config, and typing is preserved while a remote terminal reattaches.
+
+Installed on **kiwiM5, macOS arm64**, replacing stock Orca `1.4.217`, from
+[`swaplabs-v1.4.214+202609301707`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202609301707).
+The source is `0727f8ed9d7fe760660b4896f5ae103728aa9496`, including upstream through
+`d2dbe2c385c30fb02be12dceb71fc5f19a560ecc`. The app and saved state were backed up;
+the installed app was verified and left closed. See the
+[installation checks and limits](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
+
+[Full changes since rev 6](https://github.com/SwapLabsInc/orca/compare/35567ddd7089...0727f8ed9d7fe760660b4896f5ae103728aa9496)
 
 ## Rev 6
 
@@ -97,8 +113,10 @@ The earlier fork changes, already included in rev 2:
   but the cause of that cleanup failure is not established.
 - **“Session snapshot could not be saved” is not confirmed fixed.** The rev 6 installation
   still needed the approved force-quit fallback after backing up saved state.
-- macOS fork updates require a manual DMG install or rebuild. Installing upstream replaces
-  the fork patches. See [update behavior](Building-and-running-the-SwapLabs-Orca-fork#update-behavior).
+- Current signed macOS fork builds support in-app SwapLabs updates; older or ad-hoc builds need
+  a manual install. Switching between upstream and the fork remains manual because the signers
+  differ. In-app update/restart/rollback was not tested during the September 30 installation.
+  See [update behavior](Building-and-running-the-SwapLabs-Orca-fork#update-behavior).
 - Rev 6 passed the local build/install checks and the host service-restart test. Full desktop/mobile
   flows, automatic agent recovery and a full VM reboot were not tested. Rev 5's 61 targeted tests
   were not rerun for rev 6. See the [verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
