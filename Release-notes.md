@@ -1,6 +1,27 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 22 October 2026 evening upstream sync
+
+**`1.4.214-swaplabs.202610221844` · Changes since `swaplabs-v1.4.214+202610221817` (`cfe8685da9a7`)**
+
+Brings in 10 upstream commits through [fork PR #47](https://github.com/SwapLabsInc/orca/pull/47).
+They merged cleanly; no fork feature changed.
+
+- **Upstream:**
+  - A long paste is attached as a text file, and a message that is too large is flagged before
+    it is sent.
+  - Session History shows each agent's reading progress.
+  - A Pi chat shows the turns made outside it.
+  - Phone and paired-desktop layout changes, active only in layout-owner builds.
+  - Refactors with no visible change: one start path for terminals, and moved modules.
+
+**Builds:** [`swaplabs-v1.4.214+202610221844`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610221844)
+from [`412ee3374a97`](https://github.com/SwapLabsInc/orca/commit/412ee3374a97d8dece113406d10a15e81ea7e54f). No installation of it
+was checked for these notes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/cfe8685da9a7...412ee3374a97)
+
 ## 22 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610221735` · Changes since `swaplabs-v1.4.214+202610021733` (`9e364c6cd451`)**
