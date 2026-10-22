@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## Unreleased: upstream sync of 22 October 2026
+## 22 October 2026 upstream sync
 
-**Not yet built · Changes since `swaplabs-v1.4.214+202610021733` (`9e364c6cd451`)**
+**`1.4.214-swaplabs.202610221735` · Changes since `swaplabs-v1.4.214+202610021733` (`9e364c6cd451`)**
 
 Brings in 3,484 upstream commits (1–22 October) through
 [fork PR #38](https://github.com/SwapLabsInc/orca/pull/38). Every fork feature is kept.
@@ -36,7 +36,19 @@ The two builds before this sync have no entries of their own here:
 - The other follow-ups are tracked in [#41](https://github.com/SwapLabsInc/orca/issues/41) to
   [#45](https://github.com/SwapLabsInc/orca/issues/45).
 
-[Full changes](https://github.com/SwapLabsInc/orca/compare/9e364c6cd451...23cb211af5e3)
+**Builds:** [`swaplabs-v1.4.214+202610221735`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610221735)
+is the first build of this sync for every platform: macOS arm64 and x64, Linux x64 and arm64.
+Its source is [`66ee345e87a7`](https://github.com/SwapLabsInc/orca/commit/66ee345e87a7fb7062e4559f8ccdd309895fb9a8).
+No installation of it was checked for these notes.
+- `…202610221710`, the sync's first build, has **Linux assets only**. Its macOS jobs failed a new
+  upstream packaging check that starts the bundled terminal host: the x64 slice ran under Rosetta
+  on an Apple-silicon runner and missed the check's 20-second limit. Since
+  [fork PR #46](https://github.com/SwapLabsInc/orca/pull/46), each Mac slice builds on a runner
+  of its own architecture.
+- `…202610221817` is the same app. It only adds a Slack note to the build workflow
+  ([fork PR #48](https://github.com/SwapLabsInc/orca/pull/48)).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9e364c6cd451...66ee345e87a7)
 
 ## 30 September 2026 signed release
 
