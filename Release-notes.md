@@ -1,6 +1,43 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## Unreleased: upstream sync of 22 October 2026
+
+**Not yet built · Changes since `swaplabs-v1.4.214+202610021733` (`9e364c6cd451`)**
+
+Brings in 3,484 upstream commits (1–22 October) through
+[fork PR #38](https://github.com/SwapLabsInc/orca/pull/38). Every fork feature is kept.
+
+The two builds before this sync have no entries of their own here:
+- `…202609302055`: the Forca title (#31) and host resume after terminal loss (#30);
+- `…202610021733`: the worker-release fix (#34) and the 1 October upstream sync (#35).
+
+- **Upstream:**
+  - SSH hosts now run a managed Orca server (orcad) instead of the old relay.
+  - Upstream added its own agent resume after restarts and sleeps.
+  - Native chat gains many features.
+  - Remote Orca Servers in Settings is a single list.
+  - Portuguese is a new language.
+- **Agent resume (fork):** where upstream saved a record for a pane, upstream's resume now runs
+  first. The fork's host resume after terminal loss covers panes that have no record, which is
+  the usual case on a headless host. The rule is unchanged that a session you ended yourself
+  resumes only by hand.
+- **Daemon drain (fork, opt-in):** a stale daemon whose AppImage files are gone now drains
+  instead of running degraded. The drain is off on the macOS desktop, whose daemon is now a
+  launchd job.
+- **Sidebar (fork):** delegated remote workers still nest under their coordinator. Pinned
+  coordinators now bring their workers along.
+
+**Known limits after this sync:**
+- Fork desktop builds don't yet bundle the orcad deployment template, so they can't set up a
+  managed SSH host ([#39](https://github.com/SwapLabsInc/orca/issues/39)).
+- The fork's automatic resumes still use your default agent flags rather than the flags the
+  session was started with ([#40](https://github.com/SwapLabsInc/orca/issues/40)).
+- The other follow-ups are tracked in [#41](https://github.com/SwapLabsInc/orca/issues/41) to
+  [#45](https://github.com/SwapLabsInc/orca/issues/45).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9e364c6cd451...23cb211af5e3)
+
 ## 30 September 2026 signed release
 
 **`1.4.214-swaplabs.202609301707` · Changes since rev 6 (`35567ddd7089`)**
