@@ -1,6 +1,38 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 23 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610221844` (`412ee3374a97`)**
+
+Brings in 138 upstream commits through [fork PR #50](https://github.com/SwapLabsInc/orca/pull/50).
+Three small conflicts kept the fork's lines as they were; no fork feature changed.
+
+- **Upstream:**
+  - File watching is lighter and steadier. Orca watches only the files it needs in its settings
+    folder and `.git`, and rides out a slow system instead of restarting. Every view of a shared
+    file stays current after undo or discard, and a non-UTF-8 file asks before it is converted.
+  - Orca installs and updates its own skills, with one click on every setup screen, including
+    on paired servers and SSH hosts.
+  - Git: **Resolve with AI** for a paused merge, rebase or cherry-pick. A PR comment's
+    `file:line` opens in the editor.
+  - Native chat: a refused queued message can no longer be skipped, right-click offers spelling
+    suggestions, and every image in a multi-image drop is kept. A missing Claude or Codex CLI no
+    longer stalls the model picker.
+  - Browser tabs have a Chrome-style page context menu and DevTools shortcuts.
+  - Agent status: a nested `claude -p` no longer takes over its parent pane's status, and Codex
+    subagents show their task names.
+  - Mobile: terminal copies (OSC 52) reach the phone's clipboard, and a multi-line chat message
+    is sent as one paste.
+- **Fork:** no behaviour change. The fork's update-source and host-resume lines sit on top of
+  upstream's rewritten code.
+
+**Build:** the fork build of [`7d33e616aea9`](https://github.com/SwapLabsInc/orca/commit/7d33e616aea90fd8c440138980565cba160d2baa)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/39966040976). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/412ee3374a97...7d33e616aea9)
+
 ## 22 October 2026 evening upstream sync
 
 **`1.4.214-swaplabs.202610221844` · Changes since `swaplabs-v1.4.214+202610221817` (`cfe8685da9a7`)**
