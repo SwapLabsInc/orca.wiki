@@ -1,6 +1,41 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 24 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610231401` (`7d33e616aea9`)**
+
+Brings in 236 upstream commits through [fork PR #53](https://github.com/SwapLabsInc/orca/pull/53).
+21 files conflicted, 17 of them because upstream shortened comments next to fork lines. Every
+fork feature is kept.
+
+- **Upstream:**
+  - Remote terminals: a terminal opened before SSH sign-in waits and starts once you sign in,
+    and a restored SSH terminal recovers after a password sign-in. A remote pane whose host
+    process ended re-attaches when the host starts a new one. A split made right after a
+    paired-server tab opens starts on the server.
+  - Each agent's permission setting is stored on its own, and terminals and new chats read it.
+    Agent startup failures are explained in plain words.
+  - Worktrees: Orca no longer prunes worktrees that the other Git (Windows or WSL) created, and
+    it reclaims stale dependencies and build output across worktrees.
+  - Browser: history controls with a history view, a browser profile per repo or workspace,
+    links that open beside their pane, and pages that say why they failed to load.
+  - Chat: a Claude chat shows the turns made outside it, and kept messages show after a
+    reconnect without reopening the chat.
+  - New `orca ports` command lists a workspace's detected ports.
+  - A large comment cleanup and test consolidation, with no behaviour change.
+- **Fork:** no feature changed.
+  - Auto-resume after a host restart now starts the resumed agent with the permission setting
+    you chose, like every other launch.
+  - The check that resets a replaced terminal's input modes now reads upstream's own process
+    id for the pane instead of the fork's copy of it.
+
+**Build:** the fork build of [`a1c9ba1fd4a0`](https://github.com/SwapLabsInc/orca/commit/a1c9ba1fd4a0e23e0c62a4620955a5a57b75a4eb)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40085934053). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/7d33e616aea9...a1c9ba1fd4a0)
+
 ## 23 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610231401` · Changes since `swaplabs-v1.4.214+202610221844` (`412ee3374a97`)**
