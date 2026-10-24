@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 24 October 2026 upstream sync (unreleased)
+## 24 October 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.214+202610231401` (`7d33e616aea9`)**
+**`1.4.214-swaplabs.202610241027` · Changes since `swaplabs-v1.4.214+202610231401` (`7d33e616aea9`)**
 
 Brings in 236 upstream commits through [fork PR #53](https://github.com/SwapLabsInc/orca/pull/53).
 21 files conflicted, 17 of them because upstream shortened comments next to fork lines. Every
@@ -30,9 +30,10 @@ fork feature is kept.
   - The check that resets a replaced terminal's input modes now reads upstream's own process
     id for the pane instead of the fork's copy of it.
 
-**Build:** the fork build of [`a1c9ba1fd4a0`](https://github.com/SwapLabsInc/orca/commit/a1c9ba1fd4a0e23e0c62a4620955a5a57b75a4eb)
-is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40085934053). This entry is
-promoted when that build publishes.
+**Builds:** [`swaplabs-v1.4.214+202610241027`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610241027)
+from [`a1c9ba1fd4a0`](https://github.com/SwapLabsInc/orca/commit/a1c9ba1fd4a0e23e0c62a4620955a5a57b75a4eb),
+for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
+notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/7d33e616aea9...a1c9ba1fd4a0)
 
