@@ -1,6 +1,45 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 25 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610241027` (`a1c9ba1fd4a0`)**
+
+Brings in 213 upstream commits through [fork PR #56](https://github.com/SwapLabsInc/orca/pull/56).
+11 files conflicted, each in one small spot, and every fork feature is kept.
+
+- **Upstream:**
+  - A remote server this desktop installed over SSH offers **Update** on its row in Remote Orca
+    Servers when this desktop carries a newer build. **Update anyway** restarts it while
+    terminals run there, and the terminals survive the restart.
+  - Keys typed into an agent pane before the agent has started are kept as a draft and pasted
+    once it is ready. Keys typed before a pane's terminal exists are no longer lost.
+  - Resume: Orca no longer resumes an agent whose terminal is still running. A cold-restored
+    terminal keeps its agent session, and a resumed Kimi pane stays resumable after the next
+    restart.
+  - SSH: saved port forwards come back after a restart that reconnects through the host's Orca
+    server. A forward that could not start says why and can be removed.
+  - Browser: a hovered link shows its address at the bottom of the page, tabs that play sound
+    can be muted, and the new tab page has bigger tiles.
+  - Terminals: input to a terminal that stopped accepting it is refused instead of reported as
+    delivered. On macOS and Linux, closing a plain shell from a phone, a headless tab or a
+    worktree stop now ends the processes it started, as closing a desktop tab already did; its
+    `nohup` and `disown` jobs are spared. Several Windows and WSL fixes.
+  - Developer tooling: component fixtures with screenshots, new lint rules for flaky test
+    patterns, and `pnpm check:changed` as the one check to run before handing off.
+- **Fork:** no feature changed.
+  - On a server this desktop updates over SSH, the update help is upstream's new text. A host
+    that publishes an update-help link, such as the devvms hosts, still says its deployment
+    manages updates and shows the **How to update** link.
+  - Fork tests now follow upstream's new lint rules. One test helper was renamed, and the
+    fork's existing test patterns are recorded in the new flaky-test baseline.
+
+**Build:** the fork build of [`48d48683c3d2`](https://github.com/SwapLabsInc/orca/commit/48d48683c3d2bb58a0ad825aab71fadd309b7f91)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40184750003). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/a1c9ba1fd4a0...48d48683c3d2)
+
 ## 24 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610241027` · Changes since `swaplabs-v1.4.214+202610231401` (`7d33e616aea9`)**
