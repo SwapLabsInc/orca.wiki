@@ -1,6 +1,41 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 26 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610251026` (`48d48683c3d2`)**
+
+Brings in 210 upstream commits through [fork PR #58](https://github.com/SwapLabsInc/orca/pull/58).
+31 files conflicted, 20 of them because upstream shortened comments next to fork lines. Every
+fork feature is kept.
+
+- **Upstream:**
+  - Chats and terminals: a native chat never starts writing a conversation that a terminal is
+    still writing, and panes restored after a restart leave alone a conversation an open chat
+    continues.
+  - Resume: Claude and Codex come back in the folder they ran in, and Claude at the effort level
+    it last used. Hermes panes resume their own session, and a resumed background launch keeps
+    its flags.
+  - Claude: the sidebar opens and follows a Claude subagent's view.
+  - Updates on Linux arm64 check the arm64 update file.
+  - Lighter on memory: the terminal daemon, bundled scripts, Monaco's TypeScript worker and idle
+    process checks all use less.
+  - On macOS, `orca serve` no longer shows in the Dock; on Linux it can use the GPU.
+  - A repository-wide comment cleanup and test pruning, with no behaviour change.
+- **Fork:**
+  - Auto-resume after a host restart now goes through upstream's new chat check: the host refuses
+    to resume a conversation that an open native chat holds, instead of starting a second writer.
+  - The fork's own resumes still start in the pane's folder, not the agent's
+    ([SwapLabsInc/orca#41](https://github.com/SwapLabsInc/orca/issues/41)).
+  - No other feature changed. Fork code in four upstream files moved into fork-owned files,
+    because upstream's growth pushed those files over the line limit.
+
+**Build:** the fork build of [`4997ffc04157`](https://github.com/SwapLabsInc/orca/commit/4997ffc04157c7741e42ab692137376655254a4f)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40309468696). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/48d48683c3d2...4997ffc04157)
+
 ## 25 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610251026` · Changes since `swaplabs-v1.4.214+202610241027` (`a1c9ba1fd4a0`)**
