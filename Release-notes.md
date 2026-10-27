@@ -1,6 +1,48 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 27 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610261042` (`4997ffc04157`)**
+
+Brings in 359 upstream commits through [fork PR #62](https://github.com/SwapLabsInc/orca/pull/62).
+21 files conflicted. Two fork features overlapped with new upstream work, and the operator decided
+both ([SwapLabsInc/orca#61](https://github.com/SwapLabsInc/orca/issues/61)).
+
+- **Upstream:**
+  - Connectors: agents can be started from Slack or Discord and reply in their thread, and the
+    owner can answer an agent's approvals and questions from Slack.
+  - WSL: an idle distro can stop once its Orca server idles out, and background work no longer
+    starts a stopped distro.
+  - Mobile: terminals, pull requests, chat cards and source control follow desktop's rules.
+  - Resume: a host whose terminal daemon restarted resumes each pane's agent from its hook
+    records instead of replaying the pane's launch. A slept pane wakes in its own folder.
+  - Projects: a project on a paired server can be removed while that server is unreachable; the
+    server removes it too once it reconnects.
+  - Updates: the stable fallback pins the newest stable release, the app's proxy reaches the
+    updater, and no update message goes to a closed window.
+  - SSH: SSH workspaces open in Cursor and Zed, and each host can turn off reconnecting at launch.
+- **Fork:**
+  - Removing a project whose server is offline now uses upstream's flow, so the project no
+    longer comes back when the server reconnects. The fork's **Remove from Orca** dialog for an
+    unreachable host is gone.
+  - Agent resume after a lost terminal now runs through upstream's new resume, with the fork's
+    rules kept: a session the user ended is not resumed automatically, resumes use the agent's
+    default flags from Settings, and a resume that fails to start opens a plain shell.
+  - A few resume cases now follow upstream. An agent tab with nothing to resume launches its
+    agent fresh instead of opening a plain shell. A conversation an open native chat holds is not
+    resumed in a terminal, and Claude and Codex resume in the folder they ran in. Auto-resume after
+    a host restart still starts in the pane's folder
+    ([SwapLabsInc/orca#41](https://github.com/SwapLabsInc/orca/issues/41)).
+  - No other feature changed. Fork code in four upstream files moved into fork-owned files,
+    because upstream's growth pushed those files over the line limit.
+
+**Build:** the fork build of [`7d5ebba0c239`](https://github.com/SwapLabsInc/orca/commit/7d5ebba0c239c425f099cc5f7a67492a368f1561)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40522380777). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/4997ffc04157...7d5ebba0c239)
+
 ## 26 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610261042` · Changes since `swaplabs-v1.4.214+202610251026` (`48d48683c3d2`)**
