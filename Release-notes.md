@@ -1,6 +1,41 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 28 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610271435` (`7d5ebba0c239`)**
+
+Brings in 335 upstream commits through [fork PR #64](https://github.com/SwapLabsInc/orca/pull/64).
+12 files conflicted. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - App: **Quit and Stop All Sessions** in the app menu and tray. The terminal daemon moves to
+    protocol v53 with the terminal fixes since v1.4.241: the new build starts a fresh daemon, and
+    terminals of the running one keep running until they end.
+  - Native chat: queued messages can be edited inline, a chat can hand off work from its header
+    or right-click menu, and closing an active chat asks first.
+  - WSL: the WSL project mover is merged but turned off; a chat on a stopped distro says so and
+    offers Start.
+  - Languages: Russian, Turkish and Traditional Chinese; counts follow each language's plural
+    rules.
+  - Browser: Chrome extensions install from the Web Store into Orca's browser.
+- **Fork:**
+  - The titlebar keeps the fork name, version and revision in the three new languages.
+  - The resume chooser and the managed-server update help are not translated into Portuguese,
+    Russian, Turkish or Traditional Chinese yet, so those languages show them in English
+    ([SwapLabsInc/orca#65](https://github.com/SwapLabsInc/orca/issues/65)).
+  - Manage Sessions' **Kill All** still reaches sessions on a drained daemon (opt-in
+    `ORCA_DAEMON_DRAIN_STALE_BUNDLE=1`), now on top of upstream's handling of a daemon that does
+    not answer.
+  - No other feature changed. Fork code in one upstream file moved into a fork-owned file,
+    because upstream's growth pushed that file over the line limit.
+
+**Build:** the fork build of [`34f36fd477d0`](https://github.com/SwapLabsInc/orca/commit/34f36fd477d0d8768491d90706c99d3c065b6b9c)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40671530247). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/7d5ebba0c239...34f36fd477d0)
+
 ## 27 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610271435` · Changes since `swaplabs-v1.4.214+202610261042` (`4997ffc04157`)**
