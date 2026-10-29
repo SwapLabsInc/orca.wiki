@@ -1,6 +1,73 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 29 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610281545` (`a1597a19aee6`)**
+
+Brings in 511 upstream commits through [fork PR #72](https://github.com/SwapLabsInc/orca/pull/72).
+10 files conflicted. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Languages: German. Updater errors, Agent Session History scan issues and browser
+    cookie-import failures are now translated.
+  - Mobile: the app is translated, dictation shows the words as you speak with a voice meter, and
+    chats lay out code, tables and quotes more clearly and show images that live on the desktop.
+  - WSL: background work no longer starts a stopped distro (session history, Codex hooks, commit
+    history), WSL shells report their folder so restores follow `cd`, and a WSL project on a
+    Windows drive can use Git for Windows.
+  - Files: a remote server's large folders load page by page, remote images, PDFs, audio and video
+    preview, and large remote text files save.
+  - Terminal: keys typed before a remote terminal connected, and therefore not sent, are reported.
+  - Plugins: app and terminal themes share one Theme list.
+- **Fork:**
+  - Update errors in Settings → Updates are translated like upstream's, in the fork's
+    release-source layout too. The fork's own update-source messages are still English in every
+    language ([SwapLabsInc/orca#43](https://github.com/SwapLabsInc/orca/issues/43)).
+  - The titlebar keeps the fork name, version and revision in German.
+  - No other feature changed. Fork code in two upstream files moved into fork-owned files,
+    because upstream's growth pushed those files over the line limit.
+
+**Build:** the fork build of [`291d584bcb06`](https://github.com/SwapLabsInc/orca/commit/291d584bcb06497c72b84320c6cc9fce2ae3c3a6)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/40857737189). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/a1597a19aee6...291d584bcb06)
+
+## 28 October 2026 fork builds
+
+**`1.4.214-swaplabs.202610281545` · Changes since `swaplabs-v1.4.214+202610281022` (`34f36fd477d0`)**
+
+Four fork PRs merged after the 28 October sync, built three times. These builds had no entry and
+are recorded with the 29 October sync.
+
+- **Fork:**
+  - Sidebar: dragging the left sidebar narrower no longer leaves a black strip beside the
+    terminal. At a far-out UI zoom, the sidebar stops shrinking before its titlebar buttons
+    overlap ([#66](https://github.com/SwapLabsInc/orca/pull/66)).
+  - TeamClaude: on machines that run TeamClaude, a row at the bottom of the left sidebar shows
+    where you stand in the team's token use today. Clicking it opens the full board
+    ([#67](https://github.com/SwapLabsInc/orca/pull/67),
+    [#68](https://github.com/SwapLabsInc/orca/pull/68)).
+  - Orchestration: a coordinator's "orchestration message" notice waits until you stop typing in
+    its terminal, and a batch of heartbeats alone types nothing
+    ([#69](https://github.com/SwapLabsInc/orca/pull/69)).
+
+**Builds:**
+- [`swaplabs-v1.4.214+202610281503`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610281503)
+  from [`e9b0323381b9`](https://github.com/SwapLabsInc/orca/commit/e9b0323381b9ed59df85772470c938093d5740a5)
+  (#66), for macOS arm64 and x64 and Linux x64 and arm64.
+- [`swaplabs-v1.4.214+202610281524`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610281524)
+  from [`0e89e5c6d942`](https://github.com/SwapLabsInc/orca/commit/0e89e5c6d9429c63a2e54998fb396eb209c657bf)
+  (adds #67 and #69), for macOS arm64 and Linux x64 and arm64; it has no macOS x64 assets.
+- [`swaplabs-v1.4.214+202610281545`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610281545)
+  from [`a1597a19aee6`](https://github.com/SwapLabsInc/orca/commit/a1597a19aee6e9e0e33f5ac498eecdf921a0e9b6)
+  (adds #68), for macOS arm64 and x64 and Linux x64 and arm64.
+
+No installation of them was checked for these notes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/34f36fd477d0...a1597a19aee6)
+
 ## 28 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610281022` · Changes since `swaplabs-v1.4.214+202610271435` (`7d5ebba0c239`)**
