@@ -32,8 +32,17 @@ Brings in 326 upstream commits through [fork PR #74](https://github.com/SwapLabs
 
 **Builds:** [`swaplabs-v1.4.214+202610301022`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610301022)
 from [`0d270950b70c`](https://github.com/SwapLabsInc/orca/commit/0d270950b70c11e833b2a0625f0a53c7efba7107),
-for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
-notes.
+for macOS arm64 and x64 and Linux x64 and arm64.
+
+**Host rollout, 30 October:** installed on **minidev-tolie1 (Linux x64)** using the
+Orca role at [SwapLabs PR #278](https://github.com/SwapLabsInc/SwapLabs/pull/278)
+(`b607ea85576a`). The running server reports `1.4.214-swaplabs.202610301022`,
+the AppImage matches the pinned SHA-512, and the hourly updater is enabled and reports current.
+All 16 existing Claude processes survived the install and a second service restart. A test
+terminal also survived the second restart and returned command output afterward; cleanup succeeded.
+The existing terminal daemon remains on its prior `0.1.0+033018f7660d` bundle in a separate
+user scope, so this does not verify the new build's daemon-side fixes. Matching Mac installation
+and desktop pairing were not checked. See the [verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/291d584bcb06...0d270950b70c)
 

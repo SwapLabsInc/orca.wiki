@@ -318,6 +318,15 @@ Before replacing Orca, verify the artifact itself, not just the requested enviro
 
 ### Installed builds
 
+**30 October 2026, minidev-tolie1 (Linux x64):** server version
+`1.4.214-swaplabs.202610301022`, release
+[`swaplabs-v1.4.214+202610301022`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610301022),
+source [`0d270950b70c11e833b2a0625f0a53c7efba7107`](https://github.com/SwapLabsInc/orca/commit/0d270950b70c11e833b2a0625f0a53c7efba7107).
+Applied the repository's Orca role at merged [SwapLabs PR #278](https://github.com/SwapLabsInc/SwapLabs/pull/278)
+(`b607ea85576ac0b7ae8d2076a8b736809c804c34`), limited to this host. The previous upstream
+AppImage is retained as `/opt/orca/orca-linux.pre-278.AppImage`. The hourly fork updater is
+now enabled. No Mac installation or desktop pairing was performed.
+
 **Signed CI release installed on 30 September 2026:** kiwiM5 (macOS arm64) has
 `1.4.214-swaplabs.202609301707`, from
 [`swaplabs-v1.4.214+202609301707`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202609301707),
@@ -344,6 +353,25 @@ Rev 6 includes upstream through `acf8e679ea69`; rev 5 included `01ed4b92f7`. Num
 Update the installed skills checkout to pick it up; the tool does not allocate a global counter.
 
 ### Verification record
+
+**30 October 2026, minidev-tolie1:**
+
+- Ansible completed with 23 successful tasks, 7 changed, and no failures or unreachable hosts.
+  The installed AppImage's SHA-512 matches the repository pin; running server package metadata
+  reports `1.4.214-swaplabs.202610301022`. No macOS signing or notarization check applies to this
+  Linux host rollout.
+- `orca-serve` is active and listening on port 6768. The updater timer is active and enabled;
+  its first service run completed successfully and reported the installed pin current.
+- All 16 preexisting Claude PIDs survived both the install restart and a second service restart.
+  The existing daemon (PID 1821, bundle `0.1.0+033018f7660d`) stayed in
+  `/user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-b2c38b68-8c9c-4449-9dcc-a488597fe1f6.scope`,
+  with lingering enabled. Its extracted Node runtime remained usable after the old AppImage's
+  mount became disconnected. This verifies continuity, not adoption of the new daemon bundle.
+- A disposable terminal's shell and `sleep 100000` kept their PIDs across the second restart.
+  Once the runtime was ready, the same terminal accepted a command and returned
+  `PR278_TERMINAL_SURVIVED`. Closing it succeeded, and both probe processes were gone.
+- Desktop matching/pairing, full VM reboot, and new daemon-side fixes remain unverified.
+  The existing daemon was deliberately preserved with its live sessions.
 
 **Signed CI release, 30 September 2026 (kiwiM5, macOS arm64):**
 
