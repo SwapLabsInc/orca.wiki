@@ -1,6 +1,41 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 30 October 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610291028` (`291d584bcb06`)**
+
+Brings in 326 upstream commits through [fork PR #74](https://github.com/SwapLabsInc/orca/pull/74).
+2 files conflicted. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Links: web links in Orca's own buttons and pages, such as release notes and PR links, open
+    per the open-links-in-Orca setting. Sign-in, installer and similar pages still open in the
+    system browser.
+  - WSL: a terminal or chat on a stopped distro waits on a Start card instead of starting the
+    distro in the background, and an idle WSL host's server exits after 5 minutes.
+  - Agents: resumed sessions are quoted for the OS and shell of the host that runs them, Codex
+    starts without its paste-burst guess outside Windows, and Settings has a per-host limit on
+    running terminals.
+  - Chat: messages between agents show as cards, GitHub PR and issue links get hover cards, web
+    links get previews, and Settings picks Chat or CLI in each agent's row.
+  - Plugins: one Plugins list with install filters, and `orca plugin` commands to create,
+    validate and develop plugins.
+  - Source control: merge conflicts can be resolved and merges completed from the panel and from
+    the phone.
+- **Fork:**
+  - Settings → Updates: the fork's "Release notes" links follow the link setting like upstream's.
+    The fork's installer download and a managed server's "How to update" link still open in the
+    system browser.
+  - No other feature changed. Fork code in two upstream files moved into fork-owned files,
+    because upstream's growth pushed those files over the line limit.
+
+**Build:** the fork build of [`0d270950b70c`](https://github.com/SwapLabsInc/orca/commit/0d270950b70c11e833b2a0625f0a53c7efba7107)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41040167961). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/291d584bcb06...0d270950b70c)
+
 ## 29 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610291028` · Changes since `swaplabs-v1.4.214+202610281545` (`a1597a19aee6`)**
