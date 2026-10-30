@@ -1,4 +1,4 @@
-Installation record updated 2026-09-30 for signed CI release `1.4.214-swaplabs.202609301707`, integration commit `0727f8ed9d7f`. Earlier build records are retained below.
+Installation record updated 2026-10-30 for signed CI release `1.4.214-swaplabs.202610301022`, integration commit `0d270950b70c`. Earlier build records are retained below.
 
 ## What this is
 
@@ -318,6 +318,14 @@ Before replacing Orca, verify the artifact itself, not just the requested enviro
 
 ### Installed builds
 
+**Signed CI release installed on 30 October 2026:** Anatolies-MacBook-Pro (macOS arm64) has
+`1.4.214-swaplabs.202610301022`, from
+[`swaplabs-v1.4.214+202610301022`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610301022),
+source [`0d270950b70c11e833b2a0625f0a53c7efba7107`](https://github.com/SwapLabsInc/orca/commit/0d270950b70c11e833b2a0625f0a53c7efba7107).
+It includes upstream through `c610633ed0194daa06c5e2c9bc4cb3c825ceb55a` and replaces stock Orca
+`1.4.245`, whose build commit `219e99984631` it contains. This Mac has minidev-tolie1 saved as a
+remote runtime. This installation used the published artifact; it did not build or change source.
+
 **30 October 2026, minidev-tolie1 (Linux x64):** server version
 `1.4.214-swaplabs.202610301022`, release
 [`swaplabs-v1.4.214+202610301022`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202610301022),
@@ -353,6 +361,41 @@ Rev 6 includes upstream through `acf8e679ea69`; rev 5 included `01ed4b92f7`. Num
 Update the installed skills checkout to pick it up; the tool does not allocate a global counter.
 
 ### Verification record
+
+**Signed CI release, 30 October 2026 (Anatolies-MacBook-Pro, macOS arm64):**
+
+- The DMG, update manifest and detached signature matched their GitHub SHA-256 digests.
+  The manifest's Ed25519 signature verified against the public key documented above.
+- The staged and installed app passed `codesign --verify --deep --strict`. The signing authority
+  is `SwapLabs Orca`, the certificate SHA-256 matches the pinned value above, and the designated
+  requirement names the certificate leaf rather than a `cdhash`. That requirement's SHA-256 also
+  matches the signed manifest's `designatedRequirementSha256`. `spctl` rejects the app, as
+  expected without an Apple Developer ID signature or notarization; the downloaded files carried
+  no quarantine attribute.
+- `Info.plist`, ASAR package metadata, the build manifest and the installed CLI agree on
+  `1.4.214-swaplabs.202610301022`; the build manifest records commit `0d270950b70c`.
+  `app-update.yml` points to `SwapLabsInc/orca`, and the compiled main and renderer code contain
+  the SwapLabs release-source registry. The release, `origin/swaplabs/main` and a fresh checkout
+  named the same full commit.
+- The operator quit stock Orca normally; no force quit was used. Before the quit, five SQLite
+  databases were copied with SQLite's online backup and the state directory was copied without
+  caches; after the quit, the state and databases were copied again. The SQLite copies passed
+  `quick_check`. The stock app is at `~/Orca-previous-20261030.app` and the backups are in
+  `~/Orca-previous-20261030-state/`.
+- One Claude session was running in an Orca terminal. The terminal daemon (protocol 54) and that
+  Claude process kept their PIDs across the quit and install. The new build, also protocol 54,
+  reattached the same terminal (`session-attached` in `daemon.log`); no input was sent to it.
+- The installed app was reopened, and its runtime reported ready in about 8 seconds. The new CLI
+  reached the saved minidev-tolie1 runtime (`ready`, `connected`). Permission prompts, the
+  Settings → Updates display, in-app update and rollback were not checked.
+
+The read-only `orca-fork-ops status` check carried 92 non-merge commits: 0 matched upstream,
+0 matched a pending upstream PR, and 92 had no upstream PR match, compared with 66 in the
+30 September record. It also found 15 merges carrying resolutions and 30 commits without
+`LOCAL:` prefixes. It scanned 6537 upstream commits and stopped after five pages of closed PRs,
+so this is not proof that all 92 changes are permanently local. The release's upstream base
+(`c610633ed019`) was 16 commits behind `upstream/main` (`564d20854e1`) when checked. This
+operation installed the newest signed fork release without syncing or rebuilding its source.
 
 **30 October 2026, minidev-tolie1:**
 

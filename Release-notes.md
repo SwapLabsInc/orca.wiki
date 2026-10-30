@@ -44,6 +44,14 @@ The existing terminal daemon remains on its prior `0.1.0+033018f7660d` bundle in
 user scope, so this does not verify the new build's daemon-side fixes. Matching Mac installation
 and desktop pairing were not checked. See the [verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
 
+**Mac installation, 30 October:** the signed arm64 DMG is installed on
+**Anatolies-MacBook-Pro (macOS arm64)**, replacing stock Orca `1.4.245`. The signature, pinned
+certificate, signed update manifest, version, commit and update feed were verified before the
+swap. Orca was quit normally; the terminal daemon and an open Claude session kept running, and the
+new build reattached that terminal. The new CLI reaches the saved minidev-tolie1 runtime.
+Permission prompts and in-app updates were not checked. See the
+[verification record](Building-and-running-the-SwapLabs-Orca-fork#verification-record).
+
 [Full changes](https://github.com/SwapLabsInc/orca/compare/291d584bcb06...0d270950b70c)
 
 ## 29 October 2026 upstream sync
