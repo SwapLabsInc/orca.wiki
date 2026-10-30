@@ -385,6 +385,9 @@ Update the installed skills checkout to pick it up; the tool does not allocate a
 - One Claude session was running in an Orca terminal. The terminal daemon (protocol 54) and that
   Claude process kept their PIDs across the quit and install. The new build, also protocol 54,
   reattached the same terminal (`session-attached` in `daemon.log`); no input was sent to it.
+  About 30 seconds after the relaunch, that terminal was closed from the app (`operator_close`):
+  the session exited with code 0, no processes remained under the daemon, and the daemon kept
+  running.
 - The installed app was reopened, and its runtime reported ready in about 8 seconds. The new CLI
   reached the saved minidev-tolie1 runtime (`ready`, `connected`). Permission prompts, the
   Settings → Updates display, in-app update and rollback were not checked.
