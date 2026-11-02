@@ -1,9 +1,50 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 2 November 2026 upstream sync (unreleased)
+## 2 November 2026 second upstream sync (unreleased)
 
-**Unreleased · Changes since `swaplabs-v1.4.214+202610301022` (`0d270950b70c`)**
+**Unreleased · Changes since `swaplabs-v1.4.214+202611021503` (`a19f8d9e9dd6`)**
+
+Brings in 470 upstream commits through [fork PR #80](https://github.com/SwapLabsInc/orca/pull/80).
+9 files conflicted. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Orchestration: a panel on each agent's chat or terminal shows who it works with (manager,
+    workers and peers), an agent can be mentioned from the Orchestration panel with one click, and
+    running workers stay in the Agents list after their coordinator finishes.
+  - Chat: Chat settings are renamed Chat UI, full-access Claude chats stop asking for approval,
+    chats continue on their own when a usage limit resets, and the chat composer shows a terminal's
+    unsent input.
+  - Plugins: hooks can change or block terminal sends, workspace creation, agent launches, prompts
+    and agent tool calls; plugin workers can open files and workspaces, create terminals and launch
+    agents; plugins get live status bar items and editor save hooks.
+  - Appearance: import Kitty configs and Ghostty themes (light and dark pairs included), GitHub and
+    VS Code themes ship with Orca, and font pickers preview each font in its own typeface.
+  - Mobile: the PR tab is rebuilt around what blocks the merge, with review threads and line
+    comments; the Changes tab and diff screen are redesigned; Tasks and Automations get their own
+    sections on Home.
+  - Terminals: Claude drafts in labelled input boxes or with the default hidden cursor are
+    recognised, so automatic mail waits for them, and stray escape tails such as `2C` no longer
+    print after returning to a busy pane.
+  - Emulators and WSL: Android typing, paste and device detection are fixed; a stopped WSL distro
+    keeps listing its projects after a restart.
+- **Fork:**
+  - No feature changed. Fork code in three upstream files moved into fork-owned files, because
+    upstream's growth pushed those files over the line limit.
+  - Typing hold: after a draft is cleared without Enter or a clear key (Ctrl+C, Ctrl+U, Ctrl+K),
+    mail can still wait up to 2 minutes after the last key, as before. Upstream alone sends it once
+    the draft leaves the screen ([#77](https://github.com/SwapLabsInc/orca/issues/77) asks whether the fork still needs
+    that wait).
+
+**Build:** the fork build of [`a3e06d3bbbeb`](https://github.com/SwapLabsInc/orca/commit/a3e06d3bbbeb4f3dd50a909cc21a8d3408a6adf4)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41473271072). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/a19f8d9e9dd6...a3e06d3bbbeb)
+
+## 2 November 2026 upstream sync
+
+**`1.4.214-swaplabs.202611021503` · Changes since `swaplabs-v1.4.214+202610301022` (`0d270950b70c`)**
 
 Brings in 187 upstream commits through [fork PR #78](https://github.com/SwapLabsInc/orca/pull/78).
 15 files conflicted. One operator decision
@@ -43,9 +84,10 @@ every other fork feature is kept.
   - No other feature changed. Fork code in `federation-control.ts` moved to a fork-owned file and
     `server-lifecycle.ts` lost a guard, because upstream's growth pushed both over the line limit.
 
-**Build:** the fork build of [`a19f8d9e9dd6`](https://github.com/SwapLabsInc/orca/commit/a19f8d9e9dd6cc39722033709fe8b0b8770ab252)
-is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41467810276). This entry is
-promoted when that build publishes.
+**Builds:** [`swaplabs-v1.4.214+202611021503`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202611021503)
+from [`a19f8d9e9dd6`](https://github.com/SwapLabsInc/orca/commit/a19f8d9e9dd6cc39722033709fe8b0b8770ab252),
+for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
+notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/0d270950b70c...a19f8d9e9dd6)
 
