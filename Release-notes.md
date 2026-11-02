@@ -1,6 +1,54 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 2 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.214+202610301022` (`0d270950b70c`)**
+
+Brings in 187 upstream commits through [fork PR #78](https://github.com/SwapLabsInc/orca/pull/78).
+15 files conflicted. One operator decision
+([#76](https://github.com/SwapLabsInc/orca/issues/76)) changes how the fork's resume rows behave;
+every other fork feature is kept.
+
+- **Upstream:**
+  - Orchestration: coordinators end their turn and Orca wakes them. A worker's terminal is released
+    2 minutes after it reports done unless it is kept open, `send` can reopen a closed worker for
+    follow-up work, and the CLI prints short output for agents, with `--full` for the whole record.
+  - Chat: Chat leaves Experimental, and each agent's Chat or CLI choice decides what opens. Messages
+    sent while the agent works are queued, automations can run in Chat, and Settings picks default
+    models and effort per agent.
+  - Plugins: Orca asks you to trust the publisher before installing a non-official plugin, and the
+    catalog shows public install counts.
+  - Mobile: Home is rebuilt around what needs you, sheets, pickers and list screens are redesigned,
+    automations work on the phone, and iPhone Duo gets a key rail and split terminal panes.
+  - Browser: agents can drive sign-in and payment popups, upload through file pickers in any frame,
+    and see what their actions caused.
+  - WSL: a `\\wsl.localhost` project offers its distro as a host, and uninstalling stops each WSL
+    host's server so its distro can stop.
+  - Agents and terminals: Copilot, Hermes and Antigravity helper IDs stay out of terminal recovery,
+    Claude no longer shows as Working after a hook blocks the prompt, and a macOS terminal daemon
+    descriptor leak is fixed.
+- **Fork:**
+  - Agent status and resume: after an agent's process exits, the next hook event in its pane builds
+    on the row it left, as upstream does. A helper hook without a session keeps the pane's main
+    session, so the pane resumes the right conversation.
+  - Known limit from that decision, also true of upstream: if an agent dies mid-turn, or its row is
+    dismissed while it works, a different agent started in that pane shows no status until the old
+    row is 30 minutes old. A lost terminal's row stays hidden, as before.
+  - Worker release: `worker-release` still waits for the worker's closing turn, now on upstream's
+    new release code. Automatic release does not wait, and a retained terminal owes no release in
+    the fleet view.
+  - Typing: Orca still never submits a mailbox pointer you typed behind, and the typing hold sits
+    beside upstream's composer-draft hold.
+  - No other feature changed. Fork code in `federation-control.ts` moved to a fork-owned file and
+    `server-lifecycle.ts` lost a guard, because upstream's growth pushed both over the line limit.
+
+**Build:** the fork build of [`a19f8d9e9dd6`](https://github.com/SwapLabsInc/orca/commit/a19f8d9e9dd6cc39722033709fe8b0b8770ab252)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41467810276). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/0d270950b70c...a19f8d9e9dd6)
+
 ## 30 October 2026 upstream sync
 
 **`1.4.214-swaplabs.202610301022` · Changes since `swaplabs-v1.4.214+202610291028` (`291d584bcb06`)**
