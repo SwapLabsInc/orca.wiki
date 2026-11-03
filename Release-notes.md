@@ -1,9 +1,55 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 2 November 2026 second upstream sync (unreleased)
+## 3 November 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since `swaplabs-v1.4.214+202611021503` (`a19f8d9e9dd6`)**
+**Unreleased · Changes since `swaplabs-v1.4.214+202611021537` (`a3e06d3bbbeb`)**
+
+Brings in 156 upstream commits through [fork PR #82](https://github.com/SwapLabsInc/orca/pull/82).
+36 files conflicted, almost all because upstream moved the updater's files. Every fork feature is
+kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Updates: Settings → Updates gains an Update Delay (none, 1, 3, 7, 14 or 30 days). A release is
+    offered only once it has been public that long, Settings shows the held release with a
+    countdown, and Skip Delay Once installs it now. A Windows install moved to another folder now
+    updates in place.
+  - Agent status: Orca records a Claude terminal's process even when it saw Claude before its first
+    hook, by checking the hook's process belongs to the pane's own job; nested or background
+    Claudes no longer take over a pane.
+  - Chat: pasted text opens in structured chats, Claude shows when it is compacting, chat tabs get
+    the terminal's right-click actions, queued follow-ups wait after a failed turn, and streaming
+    replies stay after their prompts.
+  - Orchestration: a closed terminal worker reopens from its card, workers are told when to message
+    the coordinator, and native chats get each message whole. The Orchestration panel is an
+    experimental opt-in again.
+  - Editor and terminals: opt-in format on save, searchable theme pickers, a 300-pixel tab width
+    cap, Enter held until a Windows Codex pane reads the message, and remote terminals whose output
+    still flows are no longer torn down.
+  - Mobile: refreshed terminal settings, branch and PR, bundles reused across paired hosts, and
+    slow Automation reads allowed to finish.
+- **Fork:**
+  - Update Delay works on SwapLabs builds too: the delay applies to SwapLabs releases, and the hint
+    beside the source buttons says when a newer one is on hold. A source button still installs a
+    held release on request, as Skip Delay Once does.
+  - A routine check that finds nothing newer no longer clears an update that is already available
+    or downloaded (upstream's rule, now shared).
+  - Resume: quitting Claude (`/exit`, logout) still ends its session for good, now also when Orca
+    has not yet proved which process owns the pane, such as a Claude inside a tmux session.
+    [#41](https://github.com/SwapLabsInc/orca/issues/41) asks whether that should wait for
+    upstream's process proof.
+  - No feature changed otherwise. Fork code in four upstream files moved into fork-owned files,
+    because upstream's growth pushed those files over the line limit.
+
+**Build:** the fork build of [`fd0ff8b1d0de`](https://github.com/SwapLabsInc/orca/commit/fd0ff8b1d0dec6dee79dc13853467d3303445965)
+is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41629527842). This entry is
+promoted when that build publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/a3e06d3bbbeb...fd0ff8b1d0de)
+
+## 2 November 2026 second upstream sync
+
+**`1.4.214-swaplabs.202611021537` · Changes since `swaplabs-v1.4.214+202611021503` (`a19f8d9e9dd6`)**
 
 Brings in 470 upstream commits through [fork PR #80](https://github.com/SwapLabsInc/orca/pull/80).
 9 files conflicted. Every fork feature is kept, and no operator decision was needed.
@@ -36,9 +82,10 @@ Brings in 470 upstream commits through [fork PR #80](https://github.com/SwapLabs
     the draft leaves the screen ([#77](https://github.com/SwapLabsInc/orca/issues/77) asks whether the fork still needs
     that wait).
 
-**Build:** the fork build of [`a3e06d3bbbeb`](https://github.com/SwapLabsInc/orca/commit/a3e06d3bbbeb4f3dd50a909cc21a8d3408a6adf4)
-is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41473271072). This entry is
-promoted when that build publishes.
+**Builds:** [`swaplabs-v1.4.214+202611021537`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202611021537)
+from [`a3e06d3bbbeb`](https://github.com/SwapLabsInc/orca/commit/a3e06d3bbbeb4f3dd50a909cc21a8d3408a6adf4),
+for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
+notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/a19f8d9e9dd6...a3e06d3bbbeb)
 
