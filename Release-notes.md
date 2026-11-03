@@ -1,9 +1,39 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 3 November 2026 upstream sync (unreleased)
+## 3 November 2026 fork build
 
-**Unreleased · Changes since `swaplabs-v1.4.214+202611021537` (`a3e06d3bbbeb`)**
+**`1.4.248-swaplabs.202611031656` · Changes since `swaplabs-v1.4.214+202611031141` (`fd0ff8b1d0de`)**
+
+One fork PR, [#83](https://github.com/SwapLabsInc/orca/pull/83), and no upstream changes.
+
+- **Fork:**
+  - Version numbers follow upstream again. Upstream stopped raising the version on `main` after
+    v1.4.214, so every fork build since late September read `1.4.214-swaplabs.<stamp>` while
+    carrying newer code. A build now takes its version from upstream's highest release tag, the
+    way upstream's own hourly builds do: `1.4.248` while v1.4.247 is current. Installed fork
+    builds are offered it as usual, and manual builds (`orca-fork-ops build-version`) use the same
+    rule ([SwapLabs#291](https://github.com/SwapLabsInc/SwapLabs/pull/291)).
+  - Switching back to a `1.4.214-swaplabs.*` build from inside the app is now refused: Orca's
+    profile-storage check reads those versions as older than SQLite profile storage. Install one
+    from its release page instead.
+  - The version does not prove what a build contains. A sync that stops for a decision has already
+    copied upstream's new tags, so a build in that window can carry the next version without all
+    of that release's code.
+  - Pending: [#84](https://github.com/SwapLabsInc/orca/pull/84) also stops a build whose tag list
+    holds no release version.
+
+**Build:** [`swaplabs-v1.4.248+202611031656`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.248%2B202611031656)
+from [`c093320f0753`](https://github.com/SwapLabsInc/orca/commit/c093320f07533e1c7582779a31dc227b000f3e24),
+for macOS arm64 and x64 and Linux x64 and arm64. The devvms pin moved to it in
+[SwapLabs#292](https://github.com/SwapLabsInc/SwapLabs/pull/292); no installation of it was
+checked for these notes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/fd0ff8b1d0de...c093320f0753)
+
+## 3 November 2026 upstream sync
+
+**`1.4.214-swaplabs.202611031141` · Changes since `swaplabs-v1.4.214+202611021537` (`a3e06d3bbbeb`)**
 
 Brings in 156 upstream commits through [fork PR #82](https://github.com/SwapLabsInc/orca/pull/82).
 36 files conflicted, almost all because upstream moved the updater's files. Every fork feature is
@@ -41,9 +71,10 @@ kept, and no operator decision was needed.
   - No feature changed otherwise. Fork code in four upstream files moved into fork-owned files,
     because upstream's growth pushed those files over the line limit.
 
-**Build:** the fork build of [`fd0ff8b1d0de`](https://github.com/SwapLabsInc/orca/commit/fd0ff8b1d0dec6dee79dc13853467d3303445965)
-is [in progress](https://github.com/SwapLabsInc/orca/actions/runs/41629527842). This entry is
-promoted when that build publishes.
+**Builds:** [`swaplabs-v1.4.214+202611031141`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.214%2B202611031141)
+from [`fd0ff8b1d0de`](https://github.com/SwapLabsInc/orca/commit/fd0ff8b1d0dec6dee79dc13853467d3303445965),
+for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
+notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/a3e06d3bbbeb...fd0ff8b1d0de)
 
