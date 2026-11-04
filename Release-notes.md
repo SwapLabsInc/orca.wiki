@@ -1,6 +1,46 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 4 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.248+202611031656` (`c093320f0753`)**
+
+Brings in 134 upstream commits through [fork PR #86](https://github.com/SwapLabsInc/orca/pull/86).
+27 files conflicted, nearly all in import lists, because upstream regrouped its shared and settings
+modules. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Chat: a message whose delivery is unconfirmed now offers recovery actions, question answers
+    stay visible until delivered, and links in questions are clickable. Claude chats gain an
+    Ultracode effort, pane headers gain chat width settings, a configured effort applies when the
+    chat has not chosen one, and a final startup refusal is no longer retried.
+  - Orchestration: mail reaches native chat agents during a turn, notices collapse to one-line
+    expandable cards, and messages show without the agent envelope. The Orchestration panel is
+    suspended and its setting removed. A worktree a paired client starts on a remote server now
+    counts as that client's.
+  - Terminals: a new Scroll to Bottom on Input setting (on by default), and a file link opens in the
+    workspace it was clicked in, locally and on paired servers. A restored agent keeps its resume
+    identity across daemon deaths until it is replaced or confirmed exited.
+  - Editor and Source Control: Markdown files can open in Source by default (Settings → General →
+    Editor, or right-click the view switcher), Insert Final Newline on save, Model and Effort
+    choices for Source Control text actions, and cancelled PR checks that no longer read as
+    failures.
+  - Workspaces: manual workspace order holds around primary checkouts, the new-workspace agent
+    picker has type-to-search again, and the sidebar's resize handle no longer covers the list's
+    scrollbar.
+  - Automations: Pi model and thinking arguments are accepted, lists refresh when projects change,
+    and an interrupted terminal run is recorded as failed.
+  - Mobile: the terminal key row and one live input are back, HTML files preview, native chat shows
+    failure Details, and desktop-hosted server browser tabs stream.
+  - Security: Electron 43.8.6, minimatch, glob and deepmerge fixes, and forked keys are revoked with
+    their pairing.
+- **Fork:**
+  - No feature changed. Fork files beside the update settings moved with upstream's modules, and
+    fork code in three upstream files moved into fork-owned files, because upstream's growth pushed
+    those files over the line limit.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/c093320f0753...d0355dab26f8)
+
 ## 3 November 2026 fork build
 
 **`1.4.248-swaplabs.202611031656` · Changes since `swaplabs-v1.4.214+202611031141` (`fd0ff8b1d0de`)**
