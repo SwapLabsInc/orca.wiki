@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 4 November 2026 upstream sync (unreleased)
+## 4 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.248+202611031656` (`c093320f0753`)**
+**`1.4.249-swaplabs.202611041130` · Changes since `swaplabs-v1.4.248+202611031656` (`c093320f0753`)**
 
 Brings in 134 upstream commits through [fork PR #86](https://github.com/SwapLabsInc/orca/pull/86).
 27 files conflicted, nearly all in import lists, because upstream regrouped its shared and settings
@@ -38,6 +38,11 @@ modules. Every fork feature is kept, and no operator decision was needed.
   - No feature changed. Fork files beside the update settings moved with upstream's modules, and
     fork code in three upstream files moved into fork-owned files, because upstream's growth pushed
     those files over the line limit.
+
+**Build:** [`swaplabs-v1.4.249+202611041130`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.249%2B202611041130)
+from [`d0355dab26f8`](https://github.com/SwapLabsInc/orca/commit/d0355dab26f8461bfb90135e6dee52d857cbe259),
+for macOS arm64 and x64 and Linux x64 and arm64. No installation of it was checked for these
+notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/c093320f0753...d0355dab26f8)
 
