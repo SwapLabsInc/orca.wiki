@@ -1,6 +1,52 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 5 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.249+202611041130` (`d0355dab26f8`)**
+
+Brings in 164 upstream commits through [fork PR #88](https://github.com/SwapLabsInc/orca/pull/88).
+14 files conflicted, mostly import lists, because upstream regrouped its daemon modules and build
+scripts. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Chat: changed files show directly in a turn, and Add to chat now takes a file, Markdown preview
+    or terminal selection. New settings choose when idle chat agents stop (or never) and whether
+    sending scrolls to the latest message. Long turns stay alive past 128 timeline entries, Pi chats
+    stay awake while background subagents run, Codex chats run `/goal pause`, `resume`, `clear` and
+    `/usage`, and Claude chats get the Artifact tools. A new chat uses the agent's configured model
+    when none is picked. "Allow for this session" no longer writes a permanent rule to the project's
+    settings. Onboarding offers the Chat UI.
+  - Orchestration: a finished worker can keep messaging its coordinator, `worker_done` settles when
+    SQLite cannot write a temp file, and a dim prompt suggestion no longer holds mail as a draft.
+    Worker briefs no longer read as a ban on pushing, and temporary worker banners stand out more.
+  - Terminals: stray text such as `43B` no longer prints after switching workspaces, and a new WebGL
+    canvas no longer flashes blank. A programmatic tab close no longer reaches a paired host as a
+    user close, which killed its live terminal.
+  - Hosts: agent tabs on a paired host use that host's permissions and arguments. A managed SSH
+    server that keeps crashing stops restarting and says why, server setup names known causes and
+    what to do about them, and orcad fits under a `ulimit -v` limit. Headless `orca serve` gets the
+    services only the desktop path used to start. Claude hooks start 7 processes per event instead
+    of 17.
+  - Browser: saved passwords, off by default (Settings → Experimental → Saved passwords).
+  - Workspaces and Source Control: workspace selection is faster, folder project groups can refresh,
+    and the cleanup dialog shows each workspace's project with an undoable Ignore. A project cannot
+    be removed while one of its workspaces is being created. Automations, Quick Commands and Source
+    Control share the searchable agent picker, and Run Now no longer checks the GitHub source tool.
+    Combined diffs load up to three sections at once and colour visible lines on layout. PR comments
+    render Mermaid diagrams.
+  - Mobile: Home splits into Feed, Usage, Automations and Settings tabs, Accounts shows usage for
+    every tracked agent, and Cmd/Ctrl+Enter sends a chat.
+- **Fork:**
+  - No feature changed. The stale-daemon drain's files moved with upstream's daemon modules, and
+    fork code in two upstream files moved into fork-owned files, because upstream's growth pushed
+    those files over the line limit.
+  - The fork build follows a build script upstream moved. Without this every fork build would fail.
+  - Upstream deleted three test files the fork had edited. The one fork case among them, which skips
+    the changelog for a build from another release source, moved to a fork-owned test.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/d0355dab26f8...c4f9170bb854)
+
 ## 4 November 2026 upstream sync
 
 **`1.4.249-swaplabs.202611041130` · Changes since `swaplabs-v1.4.248+202611031656` (`c093320f0753`)**
