@@ -1,6 +1,51 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 6 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.251+202611051122` (`c4f9170bb854`)**
+
+Brings in 288 upstream commits through [fork PR #91](https://github.com/SwapLabsInc/orca/pull/91).
+12 files conflicted. Most came from upstream deleting test files the fork had edited, and from
+upstream's new nesting of workspaces under parents on other machines, which meets the fork's own
+nesting of delegated workers. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Workspaces: a workspace can nest under a parent on another machine, through Set Parent, drag
+    and drop, `orca worktree create` against a server, and `orca orchestration worker-start --on
+    <server> --worktree new-child`. Child worktrees can be created from the context menu, every
+    project collapses or expands at once, and workers can start their own workers (up to 4 deep).
+  - Chat: pull requests the agent opens show as cards, and link cards show details for any repo on
+    a known host. A chat can fork from any finished response, be renamed with `orca chat rename`,
+    open a subagent from the agents strip, and answer OpenCode and OMP questions in place. Holding
+    Cmd/Ctrl in a busy chat shows what Cmd/Ctrl+Enter will do. Long chats stay responsive, and new
+    users' working chats resume after a restart by default. Fork Agent Session left the Chat UI
+    menu.
+  - Orchestration: mail waits behind a draft typed before an Orca restart or into OpenCode, and
+    stopping a worker stops its helpers.
+  - Terminals: tabs show the agent session's name, a daemon reconnect re-attaches every terminal,
+    a main-process freeze no longer drops the terminal daemon link, and Orca asks before closing a
+    tab when it cannot tell whether an agent is running.
+  - Updates and hosts: a Mac whose macOS is too old for the newest release stays on its last
+    compatible build and says why. orcad no longer deletes the shared Node runtime when it prunes
+    old builds, which stopped orcad from starting after some upgrades. A pairing link asks before
+    it replaces a saved server, and Orca asks before running a committed `.orca/issue-command`.
+  - Tasks and checks: GitHub pull requests filter by state and by who, GitLab merge requests by
+    author or reviewer, and checks show when they ran and how long they took.
+  - Mobile: Markdown, math and GitHub alerts render on the phone, and a chat can rewind, continue
+    after a stop, set a goal, take pasted images and keep its draft across restarts.
+- **Fork:**
+  - No feature changed. The fork still nests a delegated remote worker under its coordinator, and a
+    worker that upstream's new cross-machine nesting already places shows once, not twice. Whether
+    the fork's version is still needed is an open question
+    ([#92](https://github.com/SwapLabsInc/orca/issues/92)).
+  - Settings → Updates shows upstream's new "requires macOS" status in the fork's update layouts
+    too.
+  - Upstream deleted four test files the fork had edited. The fork's own cases moved to fork-owned
+    tests.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/c4f9170bb854...ed7813e8ad36)
+
 ## 5 November 2026 upstream sync
 
 **`1.4.251-swaplabs.202611051122` · Changes since `swaplabs-v1.4.249+202611041130` (`d0355dab26f8`)**
