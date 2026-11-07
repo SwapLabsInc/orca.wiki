@@ -1,6 +1,55 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 7 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.252+202611061135` (`ed7813e8ad36`)**
+
+Brings in 283 upstream commits through [fork PR #94](https://github.com/SwapLabsInc/orca/pull/94).
+23 files conflicted, nearly all because upstream regrouped main's RPC and orchestration modules
+and the terminal pane's code into folders by owner. Every fork feature is kept, and no operator
+decision was needed.
+
+- **Upstream:**
+  - Dictation: iPhone and Android phones can transcribe on the device, the computer, phones and
+    the web client can dictate at the same time, and the speech model loads ahead of the first
+    dictation (with an unload setting). On-device dictation runs in its own process, so a speech
+    engine crash or hang no longer takes Orca down. Dictation stops after a minute of silence and
+    has a language setting. The Mac build now needs macOS 13.4; Homebrew keeps macOS 13.0–13.3
+    Macs on the last build they can open.
+  - Pairing and security: `orca pair` pairs a client with a running Orca, each client exchanges
+    the pairing code for its own token, and unscanned codes expire (QR after 10 minutes, links
+    after 60). Settings show which devices still sign in with their pairing code or older
+    encryption. Desktop and CLI connections to remote runtimes use E2EE v2, as does the web
+    client's pairing token on plain-http pages. `orca serve` refuses public source addresses
+    unless allowed, and the local browser automation proxy needs a per-session token.
+  - Chat: native Plan mode, a Turn activity group for turn diffs and opened pull requests, the
+    machine, workspace and branch below the composer, and terminal sign-in recovery in native
+    agent chats. Antigravity Chat runs on the host's `agy` when it is compatible and accepts
+    Gemini Enterprise sign-in.
+  - Workspaces and Git: folder workspaces show Source Control and their machine, existing
+    worktrees can be attached to a folder workspace from the CLI, and fresh desktop profiles open
+    in a `~` folder workspace. A Git Graph tab shows all branches with commit details and changed
+    files.
+  - Setup scripts run only when their content matches the approved script, and Orca remembers up
+    to 20 approved scripts per repo.
+  - Plugins can ship web fonts, and `orca plugin install`, `update`, `uninstall` and catalog
+    commands manage them from the CLI.
+  - Terminals keep per-pane zoom across remounts, paste copied files as full paths, and read
+    lines that end in CR CR LF. The phone app is faster to open and reconnect, and keeps drafts
+    across reconnects.
+- **Fork:**
+  - No feature changed. Upstream's regrouping moved 22 fork-only files to the folders of the code
+    they belong to (the resume chooser and restore banner, the resume recovery and typing-hold
+    modules, the TeamClaude RPC module). The fork's lines in three files upstream deleted moved
+    into upstream's replacements.
+  - The fork still nests a delegated remote worker under its coordinator. When one of upstream's
+    new folder-workspace parents already nests a worker, the worker shows once, under the folder.
+  - Two fork changes moved into fork-owned modules so upstream's files stay within their line
+    limit.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/ed7813e8ad36...d7d53986a5e1)
+
 ## 6 November 2026 upstream sync
 
 **`1.4.252-swaplabs.202611061135` · Changes since `swaplabs-v1.4.251+202611051122` (`c4f9170bb854`)**
