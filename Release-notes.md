@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 7 November 2026 upstream sync (unreleased)
+## 7 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.252+202611061135` (`ed7813e8ad36`)**
+**`1.4.254-swaplabs.202611071134` · Changes since `swaplabs-v1.4.252+202611061135` (`ed7813e8ad36`)**
 
 Brings in 283 upstream commits through [fork PR #94](https://github.com/SwapLabsInc/orca/pull/94).
 23 files conflicted, nearly all because upstream regrouped main's RPC and orchestration modules
@@ -47,6 +47,12 @@ decision was needed.
     new folder-workspace parents already nests a worker, the worker shows once, under the folder.
   - Two fork changes moved into fork-owned modules so upstream's files stay within their line
     limit.
+
+**Build:** [`swaplabs-v1.4.254+202611071134`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.254%2B202611071134)
+from [`d7d53986a5e1`](https://github.com/SwapLabsInc/orca/commit/d7d53986a5e1448df895b43ca992483755bd3f17),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base moved to 1.4.254 because
+upstream released v1.4.252 and v1.4.253. The Mac build now needs macOS 13.4. No installation of it
+was checked for these notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/ed7813e8ad36...d7d53986a5e1)
 
