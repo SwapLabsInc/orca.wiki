@@ -1,6 +1,54 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 9 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.254+202611071134` (`d7d53986a5e1`)**
+
+Brings in 564 upstream commits, two days' worth after the 8 November run lost its connection
+mid-merge, through [fork PR #97](https://github.com/SwapLabsInc/orca/pull/97). 35 files conflicted,
+most because upstream deleted thousands of low-value tests, including files the fork had added
+cases to, and regrouped the runtime, agent hooks and renderer into folders by owner. Every fork
+feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Phones: an Agents tab lists every agent across your desktops, with mark-read and clear.
+    Chats open on their last messages. Drafts, attachments, unsent messages and unsaved file edits
+    survive the app being killed, and chat sends queue while the desktop is offline.
+  - Dictation: a fixed-size pill with cancel, timer and finish, and an error pill that keeps the
+    recording and retries it. An Auto shortcut mode records while held or toggles on a tap. Filler
+    words like "um" are removed, dictation can type into a focused field of a page in the browser
+    pane, and Enter or Send while dictating sends once the words land.
+  - Cloud VMs: lifecycle states in the sidebar with Suspend and Resume, a build checklist and
+    failure card for VM creates, "Set up with an agent", optional per-step timeouts,
+    `orca vm env doctor`, and workspaces created on environment recipes from the CLI.
+  - Setup scripts can be imported from Conductor, dev container, Cursor, Copilot and Capy configs.
+  - Chat: `/fork` forks a chat from its latest response, Claude Code's theme follows the Orca
+    terminal theme, and Antigravity Full access chats run on the host's `agy`.
+  - Appearance: settings groups show as titled cards, a custom app icon can be imported, plugins
+    can play a looping video behind themes, and text follows a language switch without a restart.
+  - Terminals: a pane held at another window's size says so and can be released. A dead terminal
+    host kept from an older Orca now ends its panes as host loss instead of leaving them frozen.
+    Recovery snapshots no longer pile up on slow links, and WebGL glyph memory is bounded.
+  - `orca serve` also ships as a server-only Linux tarball, and PDF previews fit the pane width.
+- **Fork:**
+  - No feature changed. Upstream's regrouping moved 12 fork-only files to the folders of the code
+    they belong to (the TeamClaude leaderboard client, the typed-prompt input module and several
+    agent-hook and remote-update tests).
+  - A daemon the fork drained for a newer bundle now gets upstream's host-loss handling: if it
+    dies, its panes end as host loss and can cold-restore.
+  - The fork's Settings → Updates components, titlebar label and remote-server help link now follow
+    the UI language the way upstream's code does.
+  - Where upstream deleted a test file the fork had added cases to, the fork's meaningful cases
+    moved to fork-owned tests and duplicates were dropped.
+  - Two new upstream checks flag older fork code; those files are recorded as exceptions for now
+    ([orca#98](https://github.com/SwapLabsInc/orca/issues/98)).
+
+**Build:** in progress ([run 42648033759](https://github.com/SwapLabsInc/orca/actions/runs/42648033759))
+from [`f5abe37f227f`](https://github.com/SwapLabsInc/orca/commit/f5abe37f227fe51bd0d582b9c7c057fbfac2c3f5).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/d7d53986a5e1...f5abe37f227f)
+
 ## 7 November 2026 upstream sync
 
 **`1.4.254-swaplabs.202611071134` · Changes since `swaplabs-v1.4.252+202611061135` (`ed7813e8ad36`)**
