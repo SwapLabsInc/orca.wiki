@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 10 November 2026 upstream sync (unreleased)
+## 10 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.256+202611091547` (`f5abe37f227f`)**
+**`1.4.257-swaplabs.202611101129` · Changes since `swaplabs-v1.4.256+202611091547` (`f5abe37f227f`)**
 
 Brings in 203 upstream commits through [fork PR #100](https://github.com/SwapLabsInc/orca/pull/100).
 8 files conflicted: upstream's new rule for which launch flags a restarted agent keeps, its
@@ -44,8 +44,10 @@ Every fork feature is kept, and no operator decision was needed.
   - Sidebar nesting of delegated workers and the worker closing-turn code follow upstream's moved
     modules; behaviour is unchanged.
 
-**Build:** in progress ([run 42807781862](https://github.com/SwapLabsInc/orca/actions/runs/42807781862))
-from [`9c8243b4a999`](https://github.com/SwapLabsInc/orca/commit/9c8243b4a9992f8d8a4c5f1a0ac38df862e601d0).
+**Build:** [`swaplabs-v1.4.257+202611101129`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.257%2B202611101129)
+from [`9c8243b4a999`](https://github.com/SwapLabsInc/orca/commit/9c8243b4a9992f8d8a4c5f1a0ac38df862e601d0),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base moved to 1.4.257 because
+upstream released v1.4.256. No installation of it was checked for these notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/f5abe37f227f...9c8243b4a999)
 
