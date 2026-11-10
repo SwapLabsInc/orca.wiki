@@ -1,6 +1,54 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 10 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.256+202611091547` (`f5abe37f227f`)**
+
+Brings in 203 upstream commits through [fork PR #100](https://github.com/SwapLabsInc/orca/pull/100).
+8 files conflicted: upstream's new rule for which launch flags a restarted agent keeps, its
+regrouping of Settings → General, and its move of the remote-worker code into two legacy folders.
+Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Dictation: speech models moved to a new engine (old downloads are offered an update), with a
+    Use GPU switch, any OpenAI-compatible transcription service as an alternative, and text
+    committed at each pause. The pill shows committed and in-flight words. Voice settings were
+    rebuilt around a setup card with a model suggested for your language, a microphone test, a
+    silence timeout, and a personal and per-repo vocabulary for code terms.
+  - Agents: a restarted agent keeps the launch flags it ran with. An agent Orca did not launch,
+    such as a hand-typed `claude`, resumes with no settings flags unless its session reported
+    bypass mode. New Claude launches are isolated from parent sessions, and Codex's mid-turn
+    question shows as waiting for the user.
+  - Orchestration: `send --on` mails an agent on a paired server and its reply comes back by
+    itself. Worker worktrees follow the project's setup setting.
+  - Phones: dictation continues after leaving a session and keeps a failed recording for Retry,
+    the terminal key row gains Shift, Ctrl and Alt latches, Feed shows working agents in an
+    Active section, and the page build is smaller and loads less up front.
+  - Settings → General is regrouped, and its update row now sits under About with the version
+    beside the Check for updates button.
+  - Split pane landing has search, the browser toolbar has one Annotate button and one menu, and
+    bell notifications no longer repeat while an agent waits.
+  - Terminal parking is scoped to each workspace, an empty daemon pid file no longer blocks every
+    start, and `orca serve` timestamps its diagnostics and logs client connections.
+- **Fork:**
+  - No feature changed. Settings → General → About keeps the fork's per-source download buttons;
+    the running source now shows beside the version in the row (`Current version: … · SwapLabs`)
+    instead of under the group title.
+  - A resume handle the fork keeps for a pane no longer replays launch flags once Orca says that
+    launch ended, matching upstream's new rule.
+  - On a paired host, an automatic resume after a host restart now runs with the flags the host
+    recorded for that pane, or none, instead of the desktop's settings defaults. This follows
+    upstream's host code and was read from the code, not exercised
+    ([orca#40](https://github.com/SwapLabsInc/orca/issues/40)).
+  - Sidebar nesting of delegated workers and the worker closing-turn code follow upstream's moved
+    modules; behaviour is unchanged.
+
+**Build:** in progress ([run 42807781862](https://github.com/SwapLabsInc/orca/actions/runs/42807781862))
+from [`9c8243b4a999`](https://github.com/SwapLabsInc/orca/commit/9c8243b4a9992f8d8a4c5f1a0ac38df862e601d0).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/f5abe37f227f...9c8243b4a999)
+
 ## 9 November 2026 upstream sync
 
 **`1.4.256-swaplabs.202611091547` · Changes since `swaplabs-v1.4.254+202611071134` (`d7d53986a5e1`)**
