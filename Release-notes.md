@@ -1,6 +1,49 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 11 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.257+202611101129` (`9c8243b4a999`)**
+
+Brings in 169 upstream commits through [fork PR #102](https://github.com/SwapLabsInc/orca/pull/102).
+8 files conflicted, 7 of them on import lines only, after upstream regrouped the app's shared
+renderer code by owner. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Orchestration: a coordinator can answer its workers' permission prompts, and `orchestration
+    send` now says why a message is queued (an open prompt, an unsent draft, a terminal still
+    restoring). A worker started with `--on` becomes the paired computer's own worker. A worker
+    whose terminal or chat died with Orca can be reopened, stopped and followed up after a restart.
+  - CLI: `orca chat list/read/send/wait` reads, messages and waits on agent chats, and
+    `orca tab annotations` lets an agent read a tab's unsent notes.
+  - Chat: Claude and Codex startup dialogs show as a card and lock Send while one is up, a Codex
+    usage limit shows when it resets, usage-limit Hand Off passes the chat's full history, and
+    folder links open.
+  - Agents: Pi launches offer a thinking level and start on the picked model, Cursor lists your
+    account's models, Kimi's Full access uses `--auto`, and a phone or CLI Claude account switch
+    restarts sessions without asking on the desktop.
+  - Browser: extensions moved out of Experimental into Settings → Browser and are on by default.
+    Unsent page notes survive a restart, and closing a tab that has them asks first.
+  - Editor: a file Orca can't display opens in the default app from its tab, and tabs reached
+    through a symlinked folder update live.
+  - Phones: only the open tab shows, with a tab count and a sheet of every tab. Diffs use
+    GitHub-style rows and syntax colours, and PR icons show merged, closed and draft states.
+  - The iOS Simulator pane streams as H.264 video, window moves and UI edits no longer re-save the
+    whole profile, and the macOS logout watch stopped adding a login record every two minutes.
+- **Fork:**
+  - No feature changed.
+  - Holding orchestration mail while you type now shows in upstream's new send receipt as an
+    unsent draft. The wording is loose for the four seconds after any key, including the Enter that
+    sent the text ([orca#77](https://github.com/SwapLabsInc/orca/issues/77)). Read from the code,
+    not exercised.
+  - The fork's agent-resume code moved to `lib/agent-session/resume`, beside upstream's, and 54
+    imports followed upstream's moved modules; behaviour is unchanged.
+
+**Build:** in progress ([run 43010965053](https://github.com/SwapLabsInc/orca/actions/runs/43010965053))
+from [`2469b3751483`](https://github.com/SwapLabsInc/orca/commit/2469b3751483b82985f1d3d8323edd7081cacb95).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9c8243b4a999...2469b3751483)
+
 ## 10 November 2026 upstream sync
 
 **`1.4.257-swaplabs.202611101129` · Changes since `swaplabs-v1.4.256+202611091547` (`f5abe37f227f`)**
