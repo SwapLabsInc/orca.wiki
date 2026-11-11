@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 11 November 2026 upstream sync (unreleased)
+## 11 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.257+202611101129` (`9c8243b4a999`)**
+**`1.4.257-swaplabs.202611111119` · Changes since `swaplabs-v1.4.257+202611101129` (`9c8243b4a999`)**
 
 Brings in 169 upstream commits through [fork PR #102](https://github.com/SwapLabsInc/orca/pull/102).
 8 files conflicted, 7 of them on import lines only, after upstream regrouped the app's shared
@@ -39,8 +39,10 @@ renderer code by owner. Every fork feature is kept, and no operator decision was
   - The fork's agent-resume code moved to `lib/agent-session/resume`, beside upstream's, and 54
     imports followed upstream's moved modules; behaviour is unchanged.
 
-**Build:** in progress ([run 43010965053](https://github.com/SwapLabsInc/orca/actions/runs/43010965053))
-from [`2469b3751483`](https://github.com/SwapLabsInc/orca/commit/2469b3751483b82985f1d3d8323edd7081cacb95).
+**Build:** [`swaplabs-v1.4.257+202611111119`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.257%2B202611111119)
+from [`2469b3751483`](https://github.com/SwapLabsInc/orca/commit/2469b3751483b82985f1d3d8323edd7081cacb95),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base stays 1.4.257: upstream made no
+new release. No installation of it was checked for these notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/9c8243b4a999...2469b3751483)
 
