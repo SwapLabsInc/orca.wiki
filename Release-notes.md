@@ -1,6 +1,55 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 12 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.257+202611111119` (`2469b3751483`)**
+
+Brings in 236 upstream commits through [fork PR #107](https://github.com/SwapLabsInc/orca/pull/107).
+6 files conflicted, 3 of them where upstream changed how a released worker's output is kept. Every
+fork feature is kept, and no operator decision was needed to merge; one is open afterwards
+([orca#105](https://github.com/SwapLabsInc/orca/issues/105)).
+
+- **Upstream:**
+  - Orchestration: a released worker's output is no longer saved as a copy. `worker-read` opens
+    the worker's own transcript or chat history instead. A worker Orca cannot read a transcript
+    for (an unsupported agent, an SSH-connected worktree, a session that never reported) now reads
+    as "no longer available" after release, where it used to keep a terminal tail. Coordinators
+    can approve their workers' permission prompts (opt-in), and are told when a worker is lost.
+  - CLI: `orca chat list/read/send/wait`, added in the previous sync, was reverted upstream.
+  - Workspace cleanup: scans and removes workspaces on paired and SSH hosts, warns before deleting
+    ignored local files such as `.env`, shows merged and unchanged workspaces, and keeps its rules
+    in Settings with per-project overrides.
+  - Chat: GitHub Copilot runs in Chat. Images over 5 MB send to Claude and Pi, images up to 20 MB
+    send inline to ACP agents, and SVG, BMP and ICO attach as files. An automatic continue waits
+    until the chat's account has usage again.
+  - Browser: links and popups an agent opens stay behind your current tab and no longer bring Orca
+    to the front, agent clicks stop opening the system file picker, and agents are told when a
+    page waits on a passkey.
+  - WSL hosts are on by default. Computer use captures Wayland windows.
+  - Phones: hosts can turn off push delivery, and Cmd+Enter sends chat from a desktop Mac browser.
+  - Add project opens menu-first, Remove project moved to a confirmed row at the bottom of
+    Project Settings, and the split pane landing is a command card.
+  - Orca's feedback, plugin lists, update notes and share links moved to `orca.dev`; the old
+    `onorca.dev` hosts still work.
+  - Local usage services run in a supervised background process, and large usage caches stream
+    instead of loading whole.
+- **Fork:**
+  - No feature changed on purpose. `worker-release` still waits up to 15 seconds for the worker's
+    closing turn.
+  - The "closing turn was cut off" warning now rides on upstream's new record: `worker-read` shows
+    it for a worker with a transcript. A worker without one gets no released output from upstream,
+    so no warning either. Whether to keep the warning is
+    [orca#105](https://github.com/SwapLabsInc/orca/issues/105). Covered by tests, not exercised
+    with a real agent.
+  - Fork builds still bake the old `onorca.dev` diagnostics address
+    ([orca#106](https://github.com/SwapLabsInc/orca/issues/106)).
+
+**Build:** in progress ([run 43208486723](https://github.com/SwapLabsInc/orca/actions/runs/43208486723))
+from [`7d8f703a2e68`](https://github.com/SwapLabsInc/orca/commit/7d8f703a2e68d703d22abb33d2210ca5b13f7860).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/2469b3751483...7d8f703a2e68)
+
 ## 11 November 2026 upstream sync
 
 **`1.4.257-swaplabs.202611111119` · Changes since `swaplabs-v1.4.257+202611101129` (`9c8243b4a999`)**
