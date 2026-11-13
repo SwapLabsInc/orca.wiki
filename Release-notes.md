@@ -1,6 +1,49 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 13 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.258+202611121122` (`7d8f703a2e68`)**
+
+Brings in 269 upstream commits through [fork PR #110](https://github.com/SwapLabsInc/orca/pull/110).
+24 files conflicted, 15 of them on import lines only, after upstream regrouped more of the app's
+code by owner. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Workspace cleanup: rules now run on their own in the background on each host. They can remove
+    the workspaces of finished automation runs and released orchestration workers, and they keep
+    a workspace with unsaved edits from a paired desktop. `orca workspace cleanup` previews, runs
+    and reports from the CLI.
+  - Sidebar: a project can be hidden without stopping it. Settings search shows matches as a
+    results list, and every Settings pane uses the same card layout.
+  - Agents: each terminal agent gets a lasting Agent ID with Copy Agent ID. Kimi Code runs in
+    Chat, Antigravity chat is set up from Chat UI settings, and OpenCode chat prompts carry
+    @-mentioned files. A usage-limited chat continues on the account you switch to.
+  - Orchestration: a pane with no run or dispatch is now told about mail sent straight to it.
+  - Dictation: live text from streaming speech models, a new live English model, and optional AI
+    cleanup of dictated text.
+  - Computer use: `orca computer wait`, typing into a named field without focusing it, and
+    checks before macOS clicks. Quit, log out and lock shortcuts are refused unless allowed.
+  - Browser: pages a paired server runs show their dialogs, title and history on the desktop, and
+    popups and new-tab links open from pages on this device.
+  - Markdown: a clicked link opens in Orca, a middle click opens the system browser.
+  - Plugins: host API 1.7 to 1.9 (workspaces, terminals, agent sessions, automations, hidden
+    projects).
+  - Phones: a floating answer card, HEIC photos convert to JPEG, and chat photos shrink before
+    upload.
+  - macOS: a fix for Local Network access, and a redesigned Full Disk Access notice.
+- **Fork:**
+  - No feature changed on purpose.
+  - Mail pointers: the typing hold and the heartbeat-only filter also apply to upstream's new
+    pointer for mail sent straight to a pane.
+  - The empty-workspace "New Terminal" button is unchanged; its code moved out of an upstream file
+    that reached its size limit.
+
+**Build:** in progress ([run 43420126921](https://github.com/SwapLabsInc/orca/actions/runs/43420126921))
+from [`110847d3779a`](https://github.com/SwapLabsInc/orca/commit/110847d3779a25b9e34d5ffe359e937ef2a79057).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/7d8f703a2e68...110847d3779a)
+
 ## 12 November 2026 upstream sync
 
 **`1.4.258-swaplabs.202611121122` · Changes since `swaplabs-v1.4.257+202611111119` (`2469b3751483`)**
