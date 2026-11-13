@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 13 November 2026 upstream sync (unreleased)
+## 13 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.258+202611121122` (`7d8f703a2e68`)**
+**`1.4.259-swaplabs.202611131150` · Changes since `swaplabs-v1.4.258+202611121122` (`7d8f703a2e68`)**
 
 Brings in 269 upstream commits through [fork PR #110](https://github.com/SwapLabsInc/orca/pull/110).
 24 files conflicted, 15 of them on import lines only, after upstream regrouped more of the app's
@@ -39,8 +39,10 @@ code by owner. Every fork feature is kept, and no operator decision was needed.
   - The empty-workspace "New Terminal" button is unchanged; its code moved out of an upstream file
     that reached its size limit.
 
-**Build:** in progress ([run 43420126921](https://github.com/SwapLabsInc/orca/actions/runs/43420126921))
-from [`110847d3779a`](https://github.com/SwapLabsInc/orca/commit/110847d3779a25b9e34d5ffe359e937ef2a79057).
+**Build:** [`swaplabs-v1.4.259+202611131150`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.259%2B202611131150)
+from [`110847d3779a`](https://github.com/SwapLabsInc/orca/commit/110847d3779a25b9e34d5ffe359e937ef2a79057),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base is 1.4.259, the patch after
+upstream's new release v1.4.258. No installation of it was checked for these notes.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/7d8f703a2e68...110847d3779a)
 
