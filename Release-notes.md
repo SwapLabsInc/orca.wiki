@@ -1,6 +1,47 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 14 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.259+202611131150` (`110847d3779a`)**
+
+Brings in 227 upstream commits through [fork PR #113](https://github.com/SwapLabsInc/orca/pull/113).
+5 files conflicted, all on import lines only, after upstream regrouped more of the app's code by
+owner. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Workspace cleanup: a Settings page with the rules, "run now" and recent activity, plus
+    per-project rules in project settings. Deleting a workspace works again on server hosts, and
+    large repositories with submodules can be deleted.
+  - Sidebar: improved workspace cards and activity status, a card style switch in the workspace
+    options, and a notice explaining updates to the experimental cards.
+  - Automations: the Automations pages are now one page. A run keeps its Started time after its
+    terminal is cleared.
+  - Chat: each subagent shows its model, current tool and result, and opens in its own view with
+    its prompt, steps and reply. `/compact` runs while a background subagent works, and `/fork`
+    during a reply forks from the newest finished response.
+  - Browser: a server agent's new tab opens on the paired desktop. Tabs, popups, print dialogs
+    and extension windows an agent sets off no longer take your focus. `orca cookie delete`
+    removes only the named cookie.
+  - Computer use: `launch-app` starts a desktop app without bringing it forward, and Windows,
+    macOS and Linux actions stay in the background or are refused when they need the foreground.
+    A locked screen is reported as locked.
+  - Terminals: an agent splitting a terminal no longer moves your focus, and paste from the app
+    menu goes to the pane that has focus. On macOS, Local Network access works in terminals.
+  - Project-group folder workspaces run their setup and archive scripts.
+  - Pi agents accept `--model` and `--effort` at launch and in `worker-start`.
+  - Phones: opening a file from the phone no longer switches the desktop's view.
+  - Linux x64 builds are made on Ubuntu 24.04.
+- **Fork:**
+  - No feature changed.
+  - Three fork-only files moved to the directories upstream regrouped their neighbours into.
+
+**Build:** not built yet. This entry is promoted when the fork build for
+[`b22ef64e30ba`](https://github.com/SwapLabsInc/orca/commit/b22ef64e30ba2a3e524c2dcce5e5bffc14155895)
+publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/110847d3779a...b22ef64e30ba)
+
 ## 13 November 2026 upstream sync
 
 **`1.4.259-swaplabs.202611131150` · Changes since `swaplabs-v1.4.258+202611121122` (`7d8f703a2e68`)**
