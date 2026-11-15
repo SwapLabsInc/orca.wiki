@@ -1,6 +1,56 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 15 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.260+202611141119` (`b22ef64e30ba`)**
+
+Brings in 179 upstream commits through [fork PR #115](https://github.com/SwapLabsInc/orca/pull/115).
+12 files conflicted, 7 of them on import lines only, after upstream regrouped its shared code by
+owner and removed more tests. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Agents: a finished agent's row is no longer kept after its pane is gone, and a sleeping
+    agent's status stays with its pane. The close dialog drops the resume warning and tab title.
+  - Chat: chats are stored in SQLite, with the original journals kept until a later update. A
+    fork is marked with a Fork prefix and a "Forked from" pill, image files a reply links to get
+    a preview, and the composer tooltip shows the current model and effort. Shift+Enter starts a
+    new paragraph, and the answer stays visible when a Stop hook fails.
+  - Tabs: opt-in shortcuts move the active tab left and right. Tab clicks are kept while an
+    agent clicks in a browser page.
+  - Notifications: a Silent sound option. Orca's own sounds are muted during macOS Focus and
+    Windows Focus Assist.
+  - Status bar: usage shows health colours and a Used/Left switch.
+  - Themes: an app theme can set the code editor's selection colour, Match Terminal uses the
+    terminal's selection colour in the editor, and pop-out windows follow the app theme.
+  - GitHub: a setting caps how often pull requests and checks refresh in the background.
+  - Terminals: the terminal error toast has a copy button, and the log says why a terminal
+    session ended.
+  - Updates: a macOS update installs while a remote server runs its browser helper.
+  - Windows: reload, Force Reload and close wait until the window's state is saved.
+  - Editor: an untitled file keeps its extension on first save, and VS Code-family editors open
+    at the clicked line on macOS.
+  - Browser: Clear default cookies stays available and asks first. Headless screenshots of
+    served pages show the page.
+  - Computer use: full macOS accessibility is turned on for Orca and Gecko apps, and the pointer
+    returns after `--restore-window` actions. On Linux an unreachable accessibility bus is
+    reported instead of crashing.
+  - CLI: `orca fill` reads its value from stdin.
+  - Plugins: `agents.list({ workspaceId })` lists any workspace's agents, validation checks host
+    API calls against released Orca, and the plugin browser separates code languages from
+    translations.
+  - Phones: the Android app ships as `dev.orca.app` on Google Play and GitHub, and the old
+    Android app sends its users to the new one.
+- **Fork:**
+  - No feature changed.
+  - The fork's update-source test cases moved out of an upstream test file into a fork-owned one.
+
+**Build:** not built yet. This entry is promoted when the fork build for
+[`9f2d1e3bd432`](https://github.com/SwapLabsInc/orca/commit/9f2d1e3bd4321148f3e97279dabb56a9f1437403)
+publishes.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/b22ef64e30ba...9f2d1e3bd432)
+
 ## 14 November 2026 upstream sync
 
 **`1.4.260-swaplabs.202611141119` · Changes since `swaplabs-v1.4.259+202611131150` (`110847d3779a`)**
