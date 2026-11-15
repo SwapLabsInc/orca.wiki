@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 15 November 2026 upstream sync (unreleased)
+## 15 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.260+202611141119` (`b22ef64e30ba`)**
+**`1.4.260-swaplabs.202611151120` · Changes since `swaplabs-v1.4.260+202611141119` (`b22ef64e30ba`)**
 
 Brings in 179 upstream commits through [fork PR #115](https://github.com/SwapLabsInc/orca/pull/115).
 12 files conflicted, 7 of them on import lines only, after upstream regrouped its shared code by
@@ -45,9 +45,16 @@ owner and removed more tests. Every fork feature is kept, and no operator decisi
   - No feature changed.
   - The fork's update-source test cases moved out of an upstream test file into a fork-owned one.
 
-**Build:** not built yet. This entry is promoted when the fork build for
-[`9f2d1e3bd432`](https://github.com/SwapLabsInc/orca/commit/9f2d1e3bd4321148f3e97279dabb56a9f1437403)
-publishes.
+**Build:** [`swaplabs-v1.4.260+202611151120`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.260%2B202611151120)
+from [`9f2d1e3bd432`](https://github.com/SwapLabsInc/orca/commit/9f2d1e3bd4321148f3e97279dabb56a9f1437403),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base is still 1.4.260: upstream has
+cut no release since v1.4.259. No installation of it was checked for these notes.
+
+**Known after the merge:** one upstream test added in this range fails on the fork, because the
+fork keeps a pane's resume handle longer than upstream does. The session history can still point
+an earlier session at a pane where a new conversation of the same agent has just started. The
+build behaves as the 14 November build did here; the decision is in
+[issue #116](https://github.com/SwapLabsInc/orca/issues/116).
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/b22ef64e30ba...9f2d1e3bd432)
 
