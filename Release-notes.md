@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 16 November 2026 upstream sync (unreleased)
+## 16 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.260+202611151120` (`9f2d1e3bd432`)**
+**`1.4.262-swaplabs.202611161138` · Changes since `swaplabs-v1.4.260+202611151120` (`9f2d1e3bd432`)**
 
 Brings in 215 upstream commits through [fork PR #118](https://github.com/SwapLabsInc/orca/pull/118).
 30 files conflicted, 17 of them on import lines only, after upstream regrouped the rest of its
@@ -47,14 +47,24 @@ is kept, and no operator decision was needed.
   - 13 fork source files moved to follow upstream's folders, and two fork test cases moved out
     of test files upstream deleted.
 
-**Build:** in progress when these notes were written
-([run 43859401588](https://github.com/SwapLabsInc/orca/actions/runs/43859401588)), from
-[`b2610cf43171`](https://github.com/SwapLabsInc/orca/commit/b2610cf43171c53d0f29de3130b6c9fa27f92496).
+**Build:** [`swaplabs-v1.4.262+202611161138`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.262%2B202611161138)
+from [`b2610cf43171`](https://github.com/SwapLabsInc/orca/commit/b2610cf43171c53d0f29de3130b6c9fa27f92496),
+for macOS arm64 and x64 and Linux x64 and arm64. Its upstream base moved to 1.4.262: upstream cut
+v1.4.260 and v1.4.261, and both tags were copied to the fork. No installation of it was checked
+for these notes.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
 lint finding ([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) and one upstream test
 ([issue #116](https://github.com/SwapLabsInc/orca/issues/116)) fail as they did on the
 15 November build. The paired-host resume was not tested end to end.
+
+**Found after the merge:** the sync added one small build-config file in a place the stricter CI
+typecheck does not allow, so that check failed on this commit. The app's code is unaffected and
+this build was made normally. [Fork PR #120](https://github.com/SwapLabsInc/orca/pull/120) moved
+the file ([`82d4773daa7a`](https://github.com/SwapLabsInc/orca/commit/82d4773daa7a7e6a29a9759acd348895f87d8998));
+a second build with it was queued when these notes were written
+([run 43861812466](https://github.com/SwapLabsInc/orca/actions/runs/43861812466)). It changes no
+behaviour. Background in [issue #119](https://github.com/SwapLabsInc/orca/issues/119).
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/9f2d1e3bd432...b2610cf43171)
 
