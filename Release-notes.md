@@ -1,6 +1,63 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 16 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.260+202611151120` (`9f2d1e3bd432`)**
+
+Brings in 215 upstream commits through [fork PR #118](https://github.com/SwapLabsInc/orca/pull/118).
+30 files conflicted, 17 of them on import lines only, after upstream regrouped the rest of its
+shared code by owner and changed how a sleeping pane keeps its agent's status. Every fork feature
+is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Agents: a finished agent stays marked Done while its pane sleeps, a slept workspace stays
+    asleep when Orca relaunches, and saved terminal sessions survive repeated sleeps. Saved
+    Claude and Codex accounts can be named and show their observed plan.
+  - Sidebar: new worktree cards, with a tip that explains the blue unread dot. Completion checks
+    stay visible for unread agents.
+  - Chat: hidden chats are paused so switching is faster, and chats use less memory. Cursor runs
+    in Chat, Antigravity Chat works on Windows, `/mcp` manages MCP servers in Claude and Codex
+    chats, an agent's sign-in request shows as a card, and Grok's `/goal` shows in the goal
+    banner.
+  - Notifications: notifications can be muted per worktree.
+  - Tabs: the + menu has a customizable icon row.
+  - Browser: sites stay signed in across restarts, each repo can pick a browser profile for its
+    new tabs, "open another app" choices are remembered per site, and idle hidden pages are
+    freed.
+  - Terminals: panes restore in their last shell folder, links open on middle-click, and a
+    rebindable shortcut copies the session ID.
+  - Editor: a bindable shortcut toggles the Edit/Changes view, and PowerShell is a code block
+    language.
+  - Tasks: the Jira board's lanes reorder by dragging their headers, and GitHub tasks filter by
+    several authors.
+  - Settings: Advanced can remove Orca's hooks, CLI and services (also `orca uninstall`), and
+    community language packs can be found in settings and onboarding. Japanese, Simplified
+    Chinese and Turkish translations are more complete.
+  - Plugins: update review is clearer, and an update can be approved from its toast.
+  - Computer use: flags for smaller screenshots, and macOS apps without a Dock icon are listed
+    while they show a window.
+  - Phones: project groups show in the workspace list, a chat tab reopens where its transcript
+    was left, `/mcp` works in chat, and one setting covers chat and terminal links.
+- **Fork:**
+  - No feature changed.
+  - The fork's rule for a lost terminal (keep the agent's session so the pane can resume it) was
+    rebuilt on upstream's new sleeping-pane code. A pane that is slept with a finished agent now
+    follows upstream's rule; every other case follows the fork's, as before.
+  - 13 fork source files moved to follow upstream's folders, and two fork test cases moved out
+    of test files upstream deleted.
+
+**Build:** in progress when these notes were written
+([run 43859401588](https://github.com/SwapLabsInc/orca/actions/runs/43859401588)), from
+[`b2610cf43171`](https://github.com/SwapLabsInc/orca/commit/b2610cf43171c53d0f29de3130b6c9fa27f92496).
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
+lint finding ([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) and one upstream test
+([issue #116](https://github.com/SwapLabsInc/orca/issues/116)) fail as they did on the
+15 November build. The paired-host resume was not tested end to end.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9f2d1e3bd432...b2610cf43171)
+
 ## 15 November 2026 upstream sync
 
 **`1.4.260-swaplabs.202611151120` · Changes since `swaplabs-v1.4.260+202611141119` (`b22ef64e30ba`)**
