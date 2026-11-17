@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 17 November 2026 upstream sync (unreleased)
+## 17 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.262+202611161217` (`82d4773daa7a`)**
+**`1.4.262-swaplabs.202611171134` · Changes since `swaplabs-v1.4.262+202611161217` (`82d4773daa7a`)**
 
 Brings in 233 upstream commits through [fork PR #122](https://github.com/SwapLabsInc/orca/pull/122).
 18 files conflicted, most of them on import lines or in tests, after upstream regrouped more of
@@ -49,10 +49,10 @@ no operator decision was needed.
     carrying them). Seventeen fork test cases moved out of test files upstream deleted or cut.
   - Five fork source files moved to follow upstream's folders.
 
-**Build:** in progress when these notes were written
-([run 44075163751](https://github.com/SwapLabsInc/orca/actions/runs/44075163751)), from
-[`7e7d365943f4`](https://github.com/SwapLabsInc/orca/commit/7e7d365943f4cd611d65e8de2f0d041a6fac9105).
-Upstream cut no new release, so the base stays 1.4.262.
+**Build:** [`swaplabs-v1.4.262+202611171134`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.262%2B202611171134)
+from [`7e7d365943f4`](https://github.com/SwapLabsInc/orca/commit/7e7d365943f4cd611d65e8de2f0d041a6fac9105),
+for macOS arm64 and x64 and Linux x64 and arm64. Upstream cut no new release, so the base stays
+1.4.262. No installation of it was checked for these notes.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
 lint finding ([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) fails as it did on
