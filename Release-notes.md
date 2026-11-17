@@ -1,6 +1,68 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 17 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.262+202611161217` (`82d4773daa7a`)**
+
+Brings in 233 upstream commits through [fork PR #122](https://github.com/SwapLabsInc/orca/pull/122).
+18 files conflicted, most of them on import lines or in tests, after upstream regrouped more of
+its code by owner and deleted a large part of its updater tests. Every fork feature is kept, and
+no operator decision was needed.
+
+- **Upstream:**
+  - Agents: agents message each other through Orca mail instead of typing into each other's
+    terminals. `orca agent list`, `show` and `read` find any agent by its Orca session ID, and
+    `orca agent installed` lists the installed agent CLIs. Claude sessions restart on the new
+    account as soon as you switch accounts. A queued Steer is sent once the agent can take it.
+  - Agent picker: one card with agent tabs on top, open-as-chat and open-as-terminal buttons, a
+    Default effort option, and models listed before the first chat.
+  - Chat: a Codex chat archived in Codex reopens, and a used conversation is never silently
+    replaced. Moved or copied Claude chats continue in Chat. Claude's permission requests show
+    an approval card, and a Chat send no longer merges with text in the agent's input line.
+  - Workspace cleanup: Manual and Automatic sections with clear rule checks, and settings to
+    delete a deleted workspace's Claude Code, Codex and Orca chats with it.
+  - Editor: git blame for the cursor line, an End of Line setting (new files use the owning
+    host's line ending), and unsaved drafts reopen for workspaces that disappeared while Orca
+    was closed.
+  - Hooks: a repo's `orca.yaml` hooks are approved once, not for each version, on desktop and
+    phone.
+  - Terminals and links: remote file links have a "Download…" action, and the floating
+    workspace can reset its position and size.
+  - Dialogs and settings: confirmation dialogs share one layout, Enter in Settings search opens
+    the first result, and split dividers are easier to grab.
+  - Stats: the daily usage chart can toggle token types.
+  - Plugins: plugin frames get the app's fonts, plugin workers can use saved git logins, and
+    frame requests queue instead of being refused.
+  - WSL and Windows: a WSL host is offered for folders on a drive mapped to a distro share,
+    installs recover from a stuck lock, and `wsl.exe` is not launched when WSL is absent.
+  - Uninstall: stops the terminal daemon and lists SSH hosts under the hooks row.
+  - Phones: terminal and chat text settings (font, size, line spacing, weight), installs from
+    GitHub update from GitHub, and an interrupted desktop page download resumes.
+  - Performance: fewer repeated status, orchestration and session-history updates between the
+    host and the desktop, and faster search indexing during a backlog.
+- **Fork:**
+  - No feature changed.
+  - Upstream deleted the test helpers its updater tests were built on, and one used by the
+    fork's resume tests. The fork keeps those helpers so its own update and resume tests still
+    run ([issue #123](https://github.com/SwapLabsInc/orca/issues/123) asks whether to keep
+    carrying them). Seventeen fork test cases moved out of test files upstream deleted or cut.
+  - Five fork source files moved to follow upstream's folders.
+
+**Build:** in progress when these notes were written
+([run 44075163751](https://github.com/SwapLabsInc/orca/actions/runs/44075163751)), from
+[`7e7d365943f4`](https://github.com/SwapLabsInc/orca/commit/7e7d365943f4cd611d65e8de2f0d041a6fac9105).
+Upstream cut no new release, so the base stays 1.4.262.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
+lint finding ([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) fails as it did on
+the 16 November builds. The session-history test that failed on those builds
+([issue #116](https://github.com/SwapLabsInc/orca/issues/116)) no longer fails, because upstream
+removed that case; the question behind it is still open. One upstream chat test failed once
+under load and passed when run alone. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/82d4773daa7a...7e7d365943f4)
+
 ## 16 November 2026 upstream sync
 
 **`1.4.262-swaplabs.202611161138` · Changes since `swaplabs-v1.4.260+202611151120` (`9f2d1e3bd432`)**
@@ -62,9 +124,10 @@ lint finding ([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) and 
 typecheck does not allow, so that check failed on this commit. The app's code is unaffected and
 this build was made normally. [Fork PR #120](https://github.com/SwapLabsInc/orca/pull/120) moved
 the file ([`82d4773daa7a`](https://github.com/SwapLabsInc/orca/commit/82d4773daa7a7e6a29a9759acd348895f87d8998));
-a second build with it was queued when these notes were written
-([run 43861812466](https://github.com/SwapLabsInc/orca/actions/runs/43861812466)). It changes no
-behaviour. Background in [issue #119](https://github.com/SwapLabsInc/orca/issues/119).
+a second build with it,
+[`swaplabs-v1.4.262+202611161217`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.262%2B202611161217),
+was published the same day for the same four platforms. It changes no behaviour. Background in
+[issue #119](https://github.com/SwapLabsInc/orca/issues/119).
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/9f2d1e3bd432...b2610cf43171)
 
