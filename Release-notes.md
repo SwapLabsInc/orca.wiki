@@ -1,6 +1,72 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 19 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.262+202611171134` (`7e7d365943f4`)**
+
+Brings in 250 upstream commits through [fork PR #125](https://github.com/SwapLabsInc/orca/pull/125).
+This is the 18 November sync: its run lost its connection after resolving the merge, and it was
+finished a day later, so upstream's commits from 18 and 19 November are not in it yet. 10 files
+conflicted, most of them on import lines, after upstream regrouped its end-to-end tests and
+sidebar code by feature. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Chat: Hermes Agent runs in Chat, and its sessions show in Session History. Orca installs
+    its own Claude on a host that has none and keeps it updated without asking; Claude and
+    Codex can be installed on Windows hosts. Permission mode changes apply to the running chat,
+    Claude's suggested next prompt shows in the empty composer, and the usage-limit notice is
+    one compact row. A setting turns off spellcheck and autocorrect in the composer. On a Mac,
+    supported chats and background agents run under "Orca Agents".
+  - Usage: Stats & Usage counts SSH hosts and `orca serve` servers and shows the host picked
+    in Settings. The status bar shows a paired server's Claude and Codex usage on its account
+    rows.
+  - Onboarding: new users start with Chat UI and the new workspace cards, and an empty sidebar
+    section has a friendlier intro.
+  - Orchestration: `/orchestration` and parallel branch work go to Orca workers, a paired
+    server's worker reports are accepted, and a worker on another host nests under the
+    workspace that started it.
+  - Browser: Chrome extension side panels work in the built-in browser, the default browser
+    identity is Native so Cloudflare checks pass, and pages on "This device" get the local
+    toolbar. SSH host browser commands run on the desktop tab or refuse.
+  - Ports: a Forward button on managed SSH ports, and other users' ports are hidden on shared
+    hosts.
+  - Terminals: a scroll-sync loop that ran out of memory is fixed, and WebGL glyphs are drawn
+    at the terminal font size. Electron is updated to 43.8.10 for a Chromium security fix.
+  - Sidebar and projects: a hidden project's workspaces stay under a shown folder workspace,
+    Remove Project says how many workspaces it also removes, and slash-separated branch names
+    are preserved.
+  - WSL: projects saved under a mapped WSL drive letter can be moved to the WSL host.
+  - CLI: `orca linear connect` connects Linear on any Orca host. `orca uninstall` is removed;
+    uninstall lives in Settings → Advanced.
+  - Settings: ⌘, opens Settings on macOS, and "Delete agent history when a workspace is
+    deleted" moved to Settings → Agents.
+  - Phones: choose Chat or CLI when starting an agent, quote a passage of an agent reply into
+    the chat box, change text size from the session menu, search from the browser address bar,
+    and see image diffs. Terminal pastes up to 16 MiB are accepted.
+  - Performance: Codex transcripts are read off the main thread, chat views mount only once
+    their tab is shown, and several repeated main-thread reads and saves are gone.
+- **Fork:**
+  - No feature changed.
+  - The fork's three end-to-end tests moved to follow upstream's new test folders.
+  - Upstream added a check that counts blocking file reads on the main thread. It also counts
+    the fork's existing ones (the daemon handover at launch, the macOS self-updater, the build
+    list), so they are recorded as existing
+    ([issue #98](https://github.com/SwapLabsInc/orca/issues/98)). No code changed.
+
+**Build:** in progress when these notes were written
+([run 44594015894](https://github.com/SwapLabsInc/orca/actions/runs/44594015894)), from
+[`9873e0874b5c`](https://github.com/SwapLabsInc/orca/commit/9873e0874b5c3f884b5bff546265e9dce5262c57).
+Upstream released 1.4.262 and 1.4.263 in this range.
+
+**Checked before the merge:** typecheck and lint on the merged code, and the full test suite on
+the resolved merge before two fork functions were moved between files; the fork's own tests and
+the touched folders were run again after that. One lint finding
+([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) fails as it did on the
+17 November build. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/7e7d365943f4...9873e0874b5c)
+
 ## 17 November 2026 upstream sync
 
 **`1.4.262-swaplabs.202611171134` · Changes since `swaplabs-v1.4.262+202611161217` (`82d4773daa7a`)**
