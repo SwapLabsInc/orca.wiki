@@ -1,6 +1,73 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 20 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.264+202611191902` (`9873e0874b5c`)**
+
+Brings in 842 upstream commits through [fork PR #129](https://github.com/SwapLabsInc/orca/pull/129).
+20 files conflicted. The run stopped for one operator decision
+([issue #127](https://github.com/SwapLabsInc/orca/issues/127)) and merged after it; every other
+fork feature is kept as it was.
+
+- **Upstream:**
+  - Updates: an opt-in setting installs desktop updates automatically, and a delayed update
+    that has aged out of the release feed is still offered. Orca no longer starts an update
+    check while a download is running.
+  - Agent sessions: each pane keeps its own agent conversation through sleep and wake, and a
+    pane whose agent has exited opens a plain shell instead of resuming.
+  - Chat: Orca installs its own Codex, OpenCode, Cursor, Copilot, Grok, Kimi Code and OMP on a
+    host that has none, offers an update when a Claude Code or Codex CLI is behind, and says
+    why a CLI update failed. Antigravity chats can sign in with a Gemini API key or Google
+    Cloud credentials. Worker names in chat rows open the worker.
+  - Bots and items: bots can run on Cursor, Copilot and Hermes. Waiting questions show as
+    cards on the item page, and the comment box is a larger composer with quick replies.
+  - Slack: `orca slack post --at` schedules a post, a thread says what its turn is doing, and
+    long answers are sent whole.
+  - Phones: answer workers' permission prompts in the coordinator chat, see a host's Orca
+    version, pick the shell for a new terminal on a Windows host, mark workspaces read or
+    unread, and use `/fork` and `/usage`. Workspace deletes say what they lose.
+  - Settings: paired clients can read and change a server's notification switches, and
+    Settings shows how much space Codex chat history takes.
+  - Terminals: recent pasted and dropped images can be previewed, images stay visible after
+    hidden-tab output, and a host can restart an agent pane in place.
+  - Notices: Orca suggests cleaning up workspaces when the disk is almost full, and Memory
+    Saver when inactive browser tabs stay loaded.
+  - Git and GitHub: a merge is refused when the pull request's head moved past the one shown,
+    and a workspace delete that fails partway keeps the branch and can be finished later.
+  - Linux: relaunch works after a crash instead of failing on leftover processes.
+  - An experimental app rail, off by default.
+- **Fork:**
+  - Host resume: an agent session is still resumed after its terminal is lost when only the
+    agent's process showed the exit, which upstream's new rule would have turned into a plain
+    shell. The operator chose to keep this
+    ([issue #127](https://github.com/SwapLabsInc/orca/issues/127)).
+  - Four other resume cases now follow upstream and are tracked on
+    [issue #41](https://github.com/SwapLabsInc/orca/issues/41). On a local desktop, a pane
+    forgets its saved resume when only the agent's process showed the exit.
+  - Update sources: the SwapLabs and upstream buttons work with automatic updates and show
+    upstream's shorter wording. Automatic updates were not tried with the fork's macOS
+    installer. A SwapLabs build with an update delay still sees only the feed's newest
+    entries ([issue #43](https://github.com/SwapLabsInc/orca/issues/43)).
+  - Five files reached upstream's line limit, so the fork's code in them moved into
+    fork-owned files with no change in behaviour.
+
+**Build:** not built when these notes were written; the fork build for
+[`76097f157256`](https://github.com/SwapLabsInc/orca/commit/76097f1572560b1753aac84dcd6ac5798dffacaa)
+was running ([run 44822792639](https://github.com/SwapLabsInc/orca/actions/runs/44822792639)).
+Upstream released 1.4.264, 1.4.265 and 1.4.266 in this range. No installation of it was checked
+for these notes.
+
+**Checked before the merge:** typecheck and lint on the merged code; the full test suite on the
+resolved merge before the decision, and every runtime and agent-hook test after it. A test
+written for the decision showed the session resumes on the previous build, opens a plain shell
+under upstream's rule, and resumes again on this merge. One lint finding
+([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) fails as it did on the
+19 November build. The fork's end-to-end test for host resume could not be used: it fails on
+the previous build too ([issue #128](https://github.com/SwapLabsInc/orca/issues/128)).
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9873e0874b5c...76097f157256)
+
 ## 19 November 2026 upstream sync
 
 **`1.4.264-swaplabs.202611191902` · Changes since `swaplabs-v1.4.262+202611171134` (`7e7d365943f4`)**
