@@ -1,9 +1,62 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 20 November 2026 upstream sync (unreleased)
+## 21 November 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since `swaplabs-v1.4.264+202611191902` (`9873e0874b5c`)**
+**Unreleased · Changes since `swaplabs-v1.4.267+202611202143` (`76097f157256`)**
+
+Brings in 415 upstream commits through [fork PR #131](https://github.com/SwapLabsInc/orca/pull/131).
+5 files conflicted, after upstream moved its startup sequence into one place and changed how the
+sidebar reads host status. Every fork feature is kept, and no operator decision was needed.
+
+- **Upstream:**
+  - Chat: Kiro, Auggie, Goose, Gemini CLI, Kilo Code, MiMo Code, Factory Droid and Qwen Code
+    run in Chat. The @ mention menu lists folders, and Pi, Copilot and agents without a skill
+    loader show visuals inline. Antigravity installs the real `agy`, and Google-account users
+    can choose it.
+  - Bots: bots can run on Kiro, Kimi Code, Auggie, Goose, Gemini CLI, Kilo Code, MiMo Code,
+    Factory Droid and Qwen Code. One bot group can hold bots from paired computers, group chats
+    take image attachments, and a managed agent's `@Name` reply hands the turn to that member.
+    Each connector has its own page, and a remote computer whose Slack token expired is offered
+    this Mac's token first.
+  - Slack: `orca slack` can pin, list, write canvases and show scheduled posts. Images on a
+    Slack request reach the agent as images, and an answer says how long its turn ran.
+  - GitHub: more than one GitHub account can be linked.
+  - Items: several waiting questions are answered one after another and posted as one comment.
+  - Phones: hand a workspace or a History session to another agent, resume a chat in a new
+    CLI, import an agent from another app, manage an agent's tools, webhooks and settings,
+    answer item questions and Google setup in chat, and see tool approvals and access requests
+    together under "Needs you". Waits are listed under Automations with Cancel.
+  - Cursor terminals offer "Approve for me". Terminal file links honour `#L<line>` and line
+    ranges.
+  - Settings shows a paired server's own Orca account when that server is picked.
+  - The experimental app rail gains Tasks, Automations, Artifacts, Skills and Orca Mobile.
+  - Fixes: deleting the active workspace no longer wakes a sleeping sibling, Stage All works
+    with shared `node_modules` links, and WhatsApp Web loads in the built-in browser.
+- **Fork:**
+  - No feature changed.
+  - macOS self-update: the check that reports how the previous update went still runs once the
+    first window can paint. Upstream rewrote the startup code around it, and this was not tried
+    on a Mac.
+  - Two files reached upstream's line limit, so the fork's code in them moved into fork-owned
+    files with no change in behaviour.
+
+**Build:** not built when these notes were written; the fork build for
+[`291eb043411a`](https://github.com/SwapLabsInc/orca/commit/291eb043411a8429bad718639d77a3c684c5e05b)
+was running ([run 44899072020](https://github.com/SwapLabsInc/orca/actions/runs/44899072020)).
+Upstream released 1.4.267 and 1.4.268 in this range. No installation of it was checked for these
+notes.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code; the
+folders touched by a later file move were run again after it. One lint finding
+([issue #111](https://github.com/SwapLabsInc/orca/issues/111)) fails as it did on the
+20 November build. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/76097f157256...291eb043411a)
+
+## 20 November 2026 upstream sync
+
+**`1.4.267-swaplabs.202611202143` · Changes since `swaplabs-v1.4.264+202611191902` (`9873e0874b5c`)**
 
 Brings in 842 upstream commits through [fork PR #129](https://github.com/SwapLabsInc/orca/pull/129).
 20 files conflicted. The run stopped for one operator decision
@@ -52,11 +105,10 @@ fork feature is kept as it was.
   - Five files reached upstream's line limit, so the fork's code in them moved into
     fork-owned files with no change in behaviour.
 
-**Build:** not built when these notes were written; the fork build for
-[`76097f157256`](https://github.com/SwapLabsInc/orca/commit/76097f1572560b1753aac84dcd6ac5798dffacaa)
-was running ([run 44822792639](https://github.com/SwapLabsInc/orca/actions/runs/44822792639)).
-Upstream released 1.4.264, 1.4.265 and 1.4.266 in this range. No installation of it was checked
-for these notes.
+**Build:** [`swaplabs-v1.4.267+202611202143`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.267%2B202611202143)
+from [`76097f157256`](https://github.com/SwapLabsInc/orca/commit/76097f1572560b1753aac84dcd6ac5798dffacaa),
+for macOS arm64 and x64 and Linux x64 and arm64. Upstream released 1.4.264, 1.4.265 and 1.4.266 in
+this range, so the base moves to 1.4.267. No installation of it was checked for these notes.
 
 **Checked before the merge:** typecheck and lint on the merged code; the full test suite on the
 resolved merge before the decision, and every runtime and agent-hook test after it. A test
