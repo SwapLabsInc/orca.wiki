@@ -1,6 +1,57 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 22 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.269+202611211126` (`291eb043411a`)**
+
+Brings in 290 upstream commits through [fork PR #133](https://github.com/SwapLabsInc/orca/pull/133).
+14 files conflicted, 8 of them tests that upstream deleted. Every fork feature is kept, and no
+operator decision was needed for the merge.
+
+- **Upstream:**
+  - Tests: upstream deleted about 93% of its test files, with their helpers and the CI jobs that
+    ran them, and now treats a committed test as the exception. Nothing in the app changes.
+  - Orchestration: a coordinator is told when a worker's agent exits while its terminal stays
+    open, when a worker's model retries or gives no reply for 10 minutes, and when a question
+    will not be answered. `worker-read` serves a worker's newest messages.
+  - Chat: chats can be deleted, a chat continues after a usage limit by default, sub-folder
+    conversations open and resume in Chat, and the chips show Claude's current model and effort
+    after `/model`.
+  - Bots: `bot reply --choice` puts buttons on a Slack reply, other Slack apps can be added to
+    "Who can ask", and each closed item is journaled in the bot's memory.
+  - Phones: the iOS icon shows the unread workspace count, and an agent's connectors, memory,
+    skills, automations and sharing can be managed from the phone.
+  - Sidebar: nested child workspaces show lineage connectors.
+  - Settings → Updates: the update texts are whole sentences, the buttons read "Download update"
+    and "Restart to update" without the version, and the channel names are translated.
+  - Fixes: GitHub loads all pull request checks, a changed `origin` is followed for every forge,
+    cookies import into an SSH host's browser, and several WSL host moves.
+- **Fork:**
+  - Settings → Updates takes upstream's new wording. With two release sources the status line
+    still names the source ("Version 1.4.198 (Orca upstream) is ready to install."), and the
+    restart and local-build download buttons no longer show the version.
+  - Agent resume on a paired computer: an agent you quit at its shell (Codex, or Claude with
+    Ctrl-C) is no longer resumed when that computer later loses the terminal. It stays available
+    for a manual resume, as it already did on the desktop. This comes from an upstream change and
+    was not tried on a host ([issue #41](https://github.com/SwapLabsInc/orca/issues/41)).
+  - Tests: 25 test helper files that upstream deleted are kept, because 17 fork tests use them.
+    Whether the fork keeps its tests as they are is open in
+    [issue #123](https://github.com/SwapLabsInc/orca/issues/123).
+
+**Build:** not built when these notes were written; the fork build for
+[`76f475867e3d`](https://github.com/SwapLabsInc/orca/commit/76f475867e3db803c8ce0726a34c8bed212a27b4)
+was running ([run 45017449901](https://github.com/SwapLabsInc/orca/actions/runs/45017449901)).
+Upstream released 1.4.269 and 1.4.270 in this range. No installation of it was checked for these
+notes.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code. The lint
+finding of [issue #111](https://github.com/SwapLabsInc/orca/issues/111) is gone; one ratchet
+([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end tests
+were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/291eb043411a...76f475867e3d)
+
 ## 21 November 2026 upstream sync
 
 **`1.4.269-swaplabs.202611211126` · Changes since `swaplabs-v1.4.267+202611202143` (`76097f157256`)**
@@ -43,8 +94,8 @@ sidebar reads host status. Every fork feature is kept, and no operator decision 
 
 **Build:** [`swaplabs-v1.4.269+202611211126`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.269%2B202611211126)
 from [`291eb043411a`](https://github.com/SwapLabsInc/orca/commit/291eb043411a8429bad718639d77a3c684c5e05b),
-published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
-notes were written ([run 44899072020](https://github.com/SwapLabsInc/orca/actions/runs/44899072020)).
+published for Linux and macOS, x64 and arm64
+([run 44899072020](https://github.com/SwapLabsInc/orca/actions/runs/44899072020)).
 Upstream released 1.4.267 and 1.4.268 in this range, so the base moves to 1.4.269. No installation
 of it was checked for these notes.
 
