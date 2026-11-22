@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 22 November 2026 upstream sync (unreleased)
+## 22 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.269+202611211126` (`291eb043411a`)**
+**`1.4.271-swaplabs.202611221128` · Changes since `swaplabs-v1.4.269+202611211126` (`291eb043411a`)**
 
 Brings in 290 upstream commits through [fork PR #133](https://github.com/SwapLabsInc/orca/pull/133).
 14 files conflicted, 8 of them tests that upstream deleted. Every fork feature is kept, and no
@@ -35,15 +35,16 @@ operator decision was needed for the merge.
     Ctrl-C) is no longer resumed when that computer later loses the terminal. It stays available
     for a manual resume, as it already did on the desktop. This comes from an upstream change and
     was not tried on a host ([issue #41](https://github.com/SwapLabsInc/orca/issues/41)).
-  - Tests: 25 test helper files that upstream deleted are kept, because 17 fork tests use them.
+  - Tests: 25 test helper files that upstream deleted are kept, because 15 fork test files use them.
     Whether the fork keeps its tests as they are is open in
     [issue #123](https://github.com/SwapLabsInc/orca/issues/123).
 
-**Build:** not built when these notes were written; the fork build for
-[`76f475867e3d`](https://github.com/SwapLabsInc/orca/commit/76f475867e3db803c8ce0726a34c8bed212a27b4)
-was running ([run 45017449901](https://github.com/SwapLabsInc/orca/actions/runs/45017449901)).
-Upstream released 1.4.269 and 1.4.270 in this range. No installation of it was checked for these
-notes.
+**Build:** [`swaplabs-v1.4.271+202611221128`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.271%2B202611221128)
+from [`76f475867e3d`](https://github.com/SwapLabsInc/orca/commit/76f475867e3db803c8ce0726a34c8bed212a27b4),
+published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
+notes were written ([run 45017449901](https://github.com/SwapLabsInc/orca/actions/runs/45017449901)).
+Upstream released 1.4.269 and 1.4.270 in this range, so the base moves to 1.4.271. No installation
+of it was checked for these notes.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. The lint
 finding of [issue #111](https://github.com/SwapLabsInc/orca/issues/111) is gone; one ratchet
