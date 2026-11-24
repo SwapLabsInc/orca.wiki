@@ -1,6 +1,66 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 24 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.271+202611221128` (`76f475867e3d`)**
+
+Brings in 606 upstream commits through [fork PR #136](https://github.com/SwapLabsInc/orca/pull/136).
+It covers two days: the 23 November run resolved its merge and then lost its connection before it
+opened a pull request, so the 24 November run finished both. 17 files conflicted (15 and 2). Every
+fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Updates: a team on Orca Cloud can manage its members' updates (a channel, a delay, a minimum
+    version, required updates with a restart deadline). A downloaded macOS update installs on a
+    normal quit, and when Orca cannot restart by itself Settings shows "Update ready to install"
+    with a Quit Orca button.
+  - Titlebar and tabs: with the sidebar collapsed, the titlebar controls fold into the pane's menu
+    and tabs condense when the tab strip gets narrow. Pages opened from the app rail fill the
+    whole window.
+  - Orchestration: a worker's setup terminal, startup tabs and the terminals it created close with
+    it. Agents on a paired server can message agents on this computer. Workers started from a
+    persistent agent home start as chats.
+  - Paired servers: a server's ports can be forwarded to this computer and opened in the default
+    browser, a browser tab can move between this computer and a server, and downloads from a
+    streamed page save to this computer.
+  - Browser: extensions run on SSH and this-device pages, and cookies can be cleared for one
+    profile.
+  - Chat: Devin, Cline and CodeBuddy Code run in Chat, `/btw` and `/side` show as a Side chat
+    pill, and the images in view can be stepped through.
+  - Items and bots: a Waiting status for work that waits on something outside, all open questions
+    answered with one Send, avatar outfits, and next run times in the bot panel.
+  - Sidebar: project badges, and a reworked workspace cleanup with grouped cards and progress.
+  - Phones: many screens simplified into plain lists.
+  - Fixes: an automation run survives a quit or an update and is judged again at startup, an
+    agent's own command-finished mark no longer ends its command, and terminal GPU memory is
+    freed on Mac when the glyph cache grows large.
+- **Fork:**
+  - Updates still come only from the fork's own release source, including an update a team
+    requires. Nothing changes for anyone without an Orca Cloud team. What a fork build should do
+    with a team's update rules is open in
+    [issue #135](https://github.com/SwapLabsInc/orca/issues/135).
+  - Settings → Updates keeps the fork's layout and takes upstream's "Update ready to install"
+    block with its Quit Orca button.
+  - macOS self-update: the fork's own installer is kept apart from two new upstream rules written
+    for Squirrel; with the first one applied, every fork macOS update would have ended in a
+    staging timeout. Not tried on a Mac.
+  - Titlebar: the "Forca … (SwapLabs/…)" name is the first control to fold when the collapsed
+    titlebar runs out of room.
+
+**Build:** not built when these notes were written; the fork build for
+[`b574f0cf96bd`](https://github.com/SwapLabsInc/orca/commit/b574f0cf96bdf40ff714e20a76a44d69fbcdd7e7)
+was running ([run 45382577403](https://github.com/SwapLabsInc/orca/actions/runs/45382577403)).
+Upstream released 1.4.271, 1.4.272 and 1.4.273 in this range. No installation of it was checked for
+these notes.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code, and a
+render check of the new Settings state. One ratchet
+([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end tests
+were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/76f475867e3d...b574f0cf96bd)
+
 ## 22 November 2026 upstream sync
 
 **`1.4.271-swaplabs.202611221128` · Changes since `swaplabs-v1.4.269+202611211126` (`291eb043411a`)**
