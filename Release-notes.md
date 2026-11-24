@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 24 November 2026 upstream sync (unreleased)
+## 24 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.271+202611221128` (`76f475867e3d`)**
+**`1.4.274-swaplabs.202611241116` · Changes since `swaplabs-v1.4.271+202611221128` (`76f475867e3d`)**
 
 Brings in 606 upstream commits through [fork PR #136](https://github.com/SwapLabsInc/orca/pull/136).
 It covers two days: the 23 November run resolved its merge and then lost its connection before it
@@ -48,11 +48,12 @@ fork feature is kept, and no operator decision was needed for the merge.
   - Titlebar: the "Forca … (SwapLabs/…)" name is the first control to fold when the collapsed
     titlebar runs out of room.
 
-**Build:** not built when these notes were written; the fork build for
-[`b574f0cf96bd`](https://github.com/SwapLabsInc/orca/commit/b574f0cf96bdf40ff714e20a76a44d69fbcdd7e7)
-was running ([run 45382577403](https://github.com/SwapLabsInc/orca/actions/runs/45382577403)).
-Upstream released 1.4.271, 1.4.272 and 1.4.273 in this range. No installation of it was checked for
-these notes.
+**Build:** [`swaplabs-v1.4.274+202611241116`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.274%2B202611241116)
+from [`b574f0cf96bd`](https://github.com/SwapLabsInc/orca/commit/b574f0cf96bdf40ff714e20a76a44d69fbcdd7e7),
+published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
+notes were written ([run 45382577403](https://github.com/SwapLabsInc/orca/actions/runs/45382577403)).
+Upstream released 1.4.271, 1.4.272 and 1.4.273 in this range, so the base moves to 1.4.274. No
+installation of it was checked for these notes.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code, and a
 render check of the new Settings state. One ratchet
