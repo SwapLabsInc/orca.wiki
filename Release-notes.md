@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 25 November 2026 upstream sync (unreleased)
+## 25 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.274+202611241116` (`b574f0cf96bd`)**
+**`1.4.275-swaplabs.202611251123` · Changes since `swaplabs-v1.4.274+202611241116` (`b574f0cf96bd`)**
 
 Brings in 270 upstream commits through [fork PR #138](https://github.com/SwapLabsInc/orca/pull/138).
 6 files conflicted. Every fork feature is kept, and no operator decision was needed for the merge.
@@ -37,10 +37,12 @@ Brings in 270 upstream commits through [fork PR #138](https://github.com/SwapLab
     that is alive but did not answer at launch could let a worker's release read as exited
     ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)). Not changed here.
 
-**Build:** not built when these notes were written; the fork build for
-[`fcde69d4e6c7`](https://github.com/SwapLabsInc/orca/commit/fcde69d4e6c7a3013aefcdddf00cd14625ff992f)
-was running ([run 45603882977](https://github.com/SwapLabsInc/orca/actions/runs/45603882977)).
-Upstream released 1.4.274 in this range. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.275+202611251123`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.275%2B202611251123)
+from [`fcde69d4e6c7`](https://github.com/SwapLabsInc/orca/commit/fcde69d4e6c7a3013aefcdddf00cd14625ff992f),
+published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
+notes were written ([run 45603882977](https://github.com/SwapLabsInc/orca/actions/runs/45603882977)).
+Upstream released 1.4.274 in this range, so the base moves to 1.4.275. No installation of it was
+checked for these notes.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
 ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end
