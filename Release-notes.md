@@ -1,6 +1,53 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 25 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.274+202611241116` (`b574f0cf96bd`)**
+
+Brings in 270 upstream commits through [fork PR #138](https://github.com/SwapLabsInc/orca/pull/138).
+6 files conflicted. Every fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Gemini CLI support is removed. Antigravity chats run on `agy`, with one sign-in choice.
+  - Titlebar and tabs: the fold from the last sync is reverted, so titlebar controls no longer
+    move into the pane's menu and tabs no longer condense to icons.
+  - Orchestration: a finished worker whose terminal is already gone can be released once Orca
+    proves its process exited, a finished chat worker sleeps its workspace and keeps its chat,
+    stopping a worker leaves a setup that is still running alone, and a worker stopped on purpose
+    reads as stopped, not failed.
+  - Updates: checking a release no longer crashes Orca behind a proxy that asks for a sign-in.
+  - App rail: on by default for new users, one account button replaces Help and Settings, and a
+    Customize menu shows or hides rail pages.
+  - Source control: a which-changes menu replaces the bottom Commits section, and a branch can be
+    rebased from the base-branch row.
+  - Agents: a card offers agent CLI updates, Google accounts can be chosen per agent, and Codex
+    chats suggest prompts.
+  - Paired servers: a server's port forwards come back after a restart.
+  - Phones: a coordinator chat shows its workers, and Slack reply identity can be changed.
+  - MCP servers per host (a Settings page, sharing with agent terminals and chats) arrive behind a
+    switch that is off by default.
+- **Fork:**
+  - Titlebar: the "Forca … (SwapLabs/…)" name is back to how it was before the fold.
+  - Updates: the fork's release checks take upstream's proxy fix; they still read only the fork's
+    own release source.
+  - Orchestration: a release still waits up to 15 seconds for a worker's closing turn, on
+    upstream's reworked release.
+  - Upstream's new exit proof does not know the fork's drained terminal daemons. A drained daemon
+    that is alive but did not answer at launch could let a worker's release read as exited
+    ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)). Not changed here.
+
+**Build:** not built when these notes were written; the fork build for
+[`fcde69d4e6c7`](https://github.com/SwapLabsInc/orca/commit/fcde69d4e6c7a3013aefcdddf00cd14625ff992f)
+was running ([run 45603882977](https://github.com/SwapLabsInc/orca/actions/runs/45603882977)).
+Upstream released 1.4.274 in this range. No installation of it was checked for these notes.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
+ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end
+tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/b574f0cf96bd...fcde69d4e6c7)
+
 ## 24 November 2026 upstream sync
 
 **`1.4.274-swaplabs.202611241116` · Changes since `swaplabs-v1.4.271+202611221128` (`76f475867e3d`)**
@@ -50,8 +97,8 @@ fork feature is kept, and no operator decision was needed for the merge.
 
 **Build:** [`swaplabs-v1.4.274+202611241116`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.274%2B202611241116)
 from [`b574f0cf96bd`](https://github.com/SwapLabsInc/orca/commit/b574f0cf96bdf40ff714e20a76a44d69fbcdd7e7),
-published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
-notes were written ([run 45382577403](https://github.com/SwapLabsInc/orca/actions/runs/45382577403)).
+published for Linux and macOS, x64 and arm64
+([run 45382577403](https://github.com/SwapLabsInc/orca/actions/runs/45382577403)).
 Upstream released 1.4.271, 1.4.272 and 1.4.273 in this range, so the base moves to 1.4.274. No
 installation of it was checked for these notes.
 
