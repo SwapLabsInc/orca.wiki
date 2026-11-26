@@ -38,16 +38,19 @@ Brings in 274 upstream commits through [fork PR #140](https://github.com/SwapLab
     typed to it, until it runs `check`
     ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)). Not changed here.
 
-**Build:** not built when these notes were written; the fork build for
+**Build:** none. The fork build for
 [`a35f99d2ebb2`](https://github.com/SwapLabsInc/orca/commit/a35f99d2ebb27fe37446a23ffa7d43f0574d03f5)
-was running ([run 45810344950](https://github.com/SwapLabsInc/orca/actions/runs/45810344950)).
-Upstream released 1.4.277 and 1.4.278 in this range. It will be the first fork build on
-Electron 45. No installation of it was checked for these notes.
+failed on Linux and macOS ([run 45810344950](https://github.com/SwapLabsInc/orca/actions/runs/45810344950)):
+the mobile web bundle the app packages is 1,464 bytes over upstream's size limit. Upstream's own
+code is 226 bytes over it, and the fork's changes add 1,238
+([issue #141](https://github.com/SwapLabsInc/orca/issues/141)). The newest build is still
+`swaplabs-v1.4.275+202611251123`, and hosts stay on it. Upstream released 1.4.277 and 1.4.278 in
+this range. The next build will be the first fork build on Electron 45.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
 lint step fails on an import cycle in two upstream files the fork does not touch, and one ratchet
 ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end tests
-were not run.
+and the app build were not run, so the size limit above was found only by the fork build.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/fcde69d4e6c7...a35f99d2ebb2)
 
