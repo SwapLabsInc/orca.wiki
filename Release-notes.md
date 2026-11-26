@@ -1,6 +1,56 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 26 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since `swaplabs-v1.4.275+202611251123` (`fcde69d4e6c7`)**
+
+Brings in 274 upstream commits through [fork PR #140](https://github.com/SwapLabsInc/orca/pull/140).
+6 files conflicted. Every fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Orca moves from Electron 43 to Electron 45, which needs macOS 13 or newer.
+  - Agent Sleep: a sleeping agent reads as idle to orchestration. A message, `terminal send` or
+    `worker-start --terminal` wakes it in its own pane, and mail that arrives for a sleeping agent
+    wakes it. Orca does not put an agent to sleep while mail is waiting for it.
+  - Files: one search field finds file names and text.
+  - Chat: a whole HTML page in a code block can be previewed and goes to Slack as an `.html` file,
+    subagents open in a sheet inside the chat pane, and long replies no longer freeze while they
+    stream.
+  - MCP servers: they can be set per repository, a switch in Tools turns the host's servers on or
+    off, and Orca offers to restart agent terminals that lost its MCP servers in a restart.
+  - Sidebar: a failed auto-name shows a quiet card with Try again and Dismiss, linked items show
+    one glyph with a hover peek, and a paired server's workers nest under their coordinator.
+  - Items: the reply box is one row with its actions inline.
+  - Orchestration: a worker's reports are accepted after a restart reissues its handle, and a
+    completion report that timed out is retried.
+  - Claude: terminal Claude starts without its bypass switch when the host user is root.
+  - Paired servers: port forwards accept connections only from the same macOS account.
+  - Many Korean and Simplified Chinese translations, and about 40 performance changes, mostly
+    background work the main process no longer does.
+- **Fork:**
+  - Mail pointers are still held while you type to an agent, on upstream's reworked mail
+    selection. Mail for a sleeping agent wakes it, as upstream does.
+  - The fork's resume features are unchanged. Upstream's Agent Sleep rework was read against them
+    and no contradiction was found.
+  - An agent whose mailbox holds only old unread heartbeats (stored before upstream began marking
+    heartbeats as handled, on 30 October) could be refused Agent Sleep, or woken with nothing
+    typed to it, until it runs `check`
+    ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)). Not changed here.
+
+**Build:** not built when these notes were written; the fork build for
+[`a35f99d2ebb2`](https://github.com/SwapLabsInc/orca/commit/a35f99d2ebb27fe37446a23ffa7d43f0574d03f5)
+was running ([run 45810344950](https://github.com/SwapLabsInc/orca/actions/runs/45810344950)).
+Upstream released 1.4.277 and 1.4.278 in this range. It will be the first fork build on
+Electron 45. No installation of it was checked for these notes.
+
+**Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
+lint step fails on an import cycle in two upstream files the fork does not touch, and one ratchet
+([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end tests
+were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/fcde69d4e6c7...a35f99d2ebb2)
+
 ## 25 November 2026 upstream sync
 
 **`1.4.275-swaplabs.202611251123` · Changes since `swaplabs-v1.4.274+202611241116` (`b574f0cf96bd`)**
@@ -39,8 +89,8 @@ Brings in 270 upstream commits through [fork PR #138](https://github.com/SwapLab
 
 **Build:** [`swaplabs-v1.4.275+202611251123`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.275%2B202611251123)
 from [`fcde69d4e6c7`](https://github.com/SwapLabsInc/orca/commit/fcde69d4e6c7a3013aefcdddf00cd14625ff992f),
-published for Linux x64 and arm64. The macOS arm64 and x64 builds were still running when these
-notes were written ([run 45603882977](https://github.com/SwapLabsInc/orca/actions/runs/45603882977)).
+published for Linux and macOS, x64 and arm64
+([run 45603882977](https://github.com/SwapLabsInc/orca/actions/runs/45603882977)).
 Upstream released 1.4.274 in this range, so the base moves to 1.4.275. No installation of it was
 checked for these notes.
 
