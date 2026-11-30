@@ -1,6 +1,63 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 30 November 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since the 26 November sync (`a35f99d2ebb2`)**
+
+Brings in 477 upstream commits, upstream's `main` as of 27 November, through
+[fork PR #143](https://github.com/SwapLabsInc/orca/pull/143). The sync run started on 27 November,
+died mid-merge and was finished on 30 November; upstream's later commits (about 1,160) come with
+the next sync. 10 files conflicted. Every fork feature is kept, and no operator decision was needed
+for the merge.
+
+- **Upstream:**
+  - Mobile: most screens are reworked. A session's tabs sit in a right-hand sidebar, the browser
+    tab has a bottom bar, Files searches the whole workspace, diff lines can be selected and
+    commented on, and a computer connects in one step.
+  - Session history: a chat that was rewound is listed once, not once per conversation.
+  - Orchestration: Orca checks that a mail notice typed into a worker's terminal was submitted,
+    presses Enter once more if it was not, and then alerts the coordinator. A reply records the
+    message it answers, `task-update --note` adds a note without waking anyone, and
+    `worker-start --retry-of` keeps the agent, model and effort.
+  - Pull request page: skeleton rows show while the conversation, checks and files load, and
+    Graph moves into the Changes menu.
+  - Terminal: keystrokes can no longer land inside a large paste, Cmd+click on a URL opens the
+    URL, Linux terminals no longer inherit Chromium's lowered priority, and Atuin records Bash
+    history.
+  - Windows: an update stops every process left in the install folder without PowerShell and
+    gives the quitting app 22 seconds first.
+  - Browser: the annotate palette docks at the bottom with Grab as the default tool.
+  - Many German, French, Spanish, Portuguese, Japanese and Russian translations, and about 85
+    performance changes, mostly code the app no longer loads at startup.
+- **Fork:**
+  - Auto-resume after a host restart reads the session list as before. Its check for a cut-off
+    list now also counts the rows upstream's new chat grouping hides, so a capped answer is not
+    mistaken for a complete one.
+  - Mail pointers are still held while you type to an agent. Upstream's new second Enter is
+    pressed only while the prompt shows exactly the notice, so it does not send a draft.
+  - The sidebar's titlebar-width fix and the leaderboard are unchanged; their lines moved out of
+    an upstream file that reached its size limit.
+
+**Build:** in progress for
+[`9075bed92eef`](https://github.com/SwapLabsInc/orca/commit/9075bed92eef06321947abdc7bf2f5749718bcbd)
+([run 46444752091](https://github.com/SwapLabsInc/orca/actions/runs/46444752091)). It will be the
+first build since `swaplabs-v1.4.275+202611251123` and so also carries the 26 November sync below,
+including the move to Electron 45. The mobile bundle size check that failed that build
+([issue #141](https://github.com/SwapLabsInc/orca/issues/141)) passes on this code. Upstream
+released 1.4.279 and 1.4.280 in this range.
+
+**Known in this build:** upstream's `main` at this commit does not typecheck. The Details button
+on the "chats resumed" card names a button style upstream had removed, so that one button shows
+without its styling. Upstream restored the style the same day; the next sync brings it.
+
+**Checked before the merge:** lint, the full test suite and the mobile web bundle build on the
+merged code. Typecheck reports only the upstream error above, and one ratchet
+([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before. End-to-end tests
+were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/a35f99d2ebb2...9075bed92eef)
+
 ## 26 November 2026 upstream sync (unreleased)
 
 **Unreleased · Changes since `swaplabs-v1.4.275+202611251123` (`fcde69d4e6c7`)**
