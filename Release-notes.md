@@ -1,9 +1,9 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 30 November 2026 upstream sync (unreleased)
+## 30 November 2026 upstream sync
 
-**Unreleased · Changes since the 26 November sync (`a35f99d2ebb2`)**
+**`1.4.281-swaplabs.202611301458` · Changes since the 26 November sync (`a35f99d2ebb2`)**
 
 Brings in 477 upstream commits, upstream's `main` as of 27 November, through
 [fork PR #143](https://github.com/SwapLabsInc/orca/pull/143). The sync run started on 27 November,
@@ -39,13 +39,16 @@ for the merge.
   - The sidebar's titlebar-width fix and the leaderboard are unchanged; their lines moved out of
     an upstream file that reached its size limit.
 
-**Build:** in progress for
-[`9075bed92eef`](https://github.com/SwapLabsInc/orca/commit/9075bed92eef06321947abdc7bf2f5749718bcbd)
-([run 46444752091](https://github.com/SwapLabsInc/orca/actions/runs/46444752091)). It will be the
-first build since `swaplabs-v1.4.275+202611251123` and so also carries the 26 November sync below,
-including the move to Electron 45. The mobile bundle size check that failed that build
+**Build:** [`swaplabs-v1.4.281+202611301458`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.281%2B202611301458)
+from [`9075bed92eef`](https://github.com/SwapLabsInc/orca/commit/9075bed92eef06321947abdc7bf2f5749718bcbd),
+published for Linux (x64 and arm64) and macOS arm64
+([run 46444752091](https://github.com/SwapLabsInc/orca/actions/runs/46444752091)); the macOS x64
+leg was still building when these notes were written. It is the first build since
+`swaplabs-v1.4.275+202611251123`, so it also carries the 26 November sync below, including the
+move to Electron 45. The mobile bundle size check that failed that build
 ([issue #141](https://github.com/SwapLabsInc/orca/issues/141)) passes on this code. Upstream
-released 1.4.279 and 1.4.280 in this range.
+released 1.4.279 and 1.4.280 in this range, so the base moves to 1.4.281. No installation of it
+was checked for these notes.
 
 **Known in this build:** upstream's `main` at this commit does not typecheck. The Details button
 on the "chats resumed" card names a button style upstream had removed, so that one button shows
@@ -58,9 +61,9 @@ were not run.
 
 [Full changes](https://github.com/SwapLabsInc/orca/compare/a35f99d2ebb2...9075bed92eef)
 
-## 26 November 2026 upstream sync (unreleased)
+## 26 November 2026 upstream sync
 
-**Unreleased · Changes since `swaplabs-v1.4.275+202611251123` (`fcde69d4e6c7`)**
+**No build of its own; first shipped in `1.4.281-swaplabs.202611301458` · Changes since `swaplabs-v1.4.275+202611251123` (`fcde69d4e6c7`)**
 
 Brings in 274 upstream commits through [fork PR #140](https://github.com/SwapLabsInc/orca/pull/140).
 6 files conflicted. Every fork feature is kept, and no operator decision was needed for the merge.
@@ -101,8 +104,8 @@ failed on Linux and macOS ([run 45810344950](https://github.com/SwapLabsInc/orca
 the mobile web bundle the app packages is 1,464 bytes over upstream's size limit. Upstream's own
 code is 226 bytes over it, and the fork's changes add 1,238
 ([issue #141](https://github.com/SwapLabsInc/orca/issues/141)). The newest build is still
-`swaplabs-v1.4.275+202611251123`, and hosts stay on it. Upstream released 1.4.277 and 1.4.278 in
-this range. The next build will be the first fork build on Electron 45.
+`swaplabs-v1.4.275+202611251123` stayed the newest build until the 30 November sync above, whose
+build carries these changes. Upstream released 1.4.277 and 1.4.278 in this range.
 
 **Checked before the merge:** typecheck, lint and the full test suite on the merged code. One
 lint step fails on an import cycle in two upstream files the fork does not touch, and one ratchet
