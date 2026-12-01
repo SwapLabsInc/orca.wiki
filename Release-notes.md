@@ -1,6 +1,72 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
+## 1 December 2026 upstream sync (unreleased)
+
+**Unreleased · Changes since the 30 November sync (`9075bed92eef`)**
+
+Brings in 1,501 upstream commits, upstream's `main` as of 1 December (releases 1.4.281 to 1.4.285),
+through [fork PR #145](https://github.com/SwapLabsInc/orca/pull/145). It is the first sync to catch
+up since 27 November, so it is large: 34 files conflicted. Every fork feature is kept, and no
+operator decision was needed for the merge. The questions it raised are open issues, linked below.
+
+- **Upstream:**
+  - Terminals: a new terminal host written in Rust (`orca-terminal-host`) is the default on macOS
+    and Linux. On the first launch after the update, upstream hands running terminals over from the
+    old daemon to it without closing them. `ORCA_USE_RUST_DAEMON=0` keeps the old daemon.
+  - File watching also moves to a Rust helper (`orca-sidecar`), on by default.
+  - Updates: Settings has Off, Check and Install modes, a team can turn updates off, an update
+    never moves an install to an older daemon protocol, and remote clients are told which chats and
+    terminals an update restart stops. Windows on ARM64 gets native builds. The daily channel is gone.
+  - Mobile: update a computer's Orca and its agent CLIs from the phone; browse, search, edit,
+    create, share and upload workspace files; add, clone or create a project; sign in to Claude,
+    Codex and Jira; attach several photos to a terminal. Most screens share one set of type,
+    spacing and motion.
+  - MCP servers can be turned on in Orca, and the `/mcp` tray lists and signs in to them before a
+    chat's first message.
+  - Chat: a worker dock shows the workers a chat started, and chats it handed work to count as
+    workers.
+  - Source control: a button switches between list and tree view, and a paused rebase, merge or
+    cherry-pick shows in the HEAD row. The pull request page has a one-row header.
+  - Editor: a Reload from Disk control. Terminal: a setting to draw bold text in normal colors.
+  - About 475 performance changes, mostly code the app loads only when it is first used, and about
+    700 fixes.
+- **Fork:**
+  - Settings → About keeps one update row per release source (SwapLabs and upstream). Upstream's
+    Off, Check and Install setting and the team policy apply to these rows, and they gain
+    upstream's "Skip delay" button. Upstream's own redesign shows a single row; whether the fork
+    should follow it is open ([issue #147](https://github.com/SwapLabsInc/orca/issues/147)).
+  - Upstream's "never move to an older daemon protocol" check does not apply to fork builds yet:
+    fork release files do not state a daemon protocol. Nothing changes compared with earlier fork
+    builds ([issue #146](https://github.com/SwapLabsInc/orca/issues/146)).
+  - A managed server still links its update instructions in the update dialog. Upstream's new
+    server popover on the About card does not show the link
+    ([issue #148](https://github.com/SwapLabsInc/orca/issues/148)).
+  - Draining a stale daemon stays opt-in and off by default. With the new Rust host, a drained
+    Rust daemon is retired by the app, not by itself
+    ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)).
+  - The TeamClaude leaderboard would have stopped loading after upstream changed how the app loads
+    its internal calls; it is wired into the new mechanism.
+  - Auto-resume, the titlebar name and the nesting of delegated workers in the sidebar are
+    unchanged.
+
+**Build:** in progress for
+[`9cd382819d14`](https://github.com/SwapLabsInc/orca/commit/9cd382819d14f6ba9e03df72cab1fa8d72c38dba)
+([run 46672469041](https://github.com/SwapLabsInc/orca/actions/runs/46672469041)), drafted as
+`swaplabs-v1.4.286+202612011453`. Upstream released 1.4.281 to 1.4.285 in this range, so the base
+moves to 1.4.286. No installation of it was checked for these notes.
+
+**Known in this build:** this is the first fork build that can carry the Rust terminal host.
+Whether the fork's build packages it, and how the handover behaves on a host with running agents,
+was not checked ([issue #149](https://github.com/SwapLabsInc/orca/issues/149)). Without the host
+the app keeps using the old daemon.
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9075bed92eef...9cd382819d14)
+
 ## 30 November 2026 upstream sync
 
 **`1.4.281-swaplabs.202611301458` · Changes since the 26 November sync (`a35f99d2ebb2`)**
