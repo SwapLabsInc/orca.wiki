@@ -1,9 +1,69 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 1 December 2026 upstream sync (unreleased)
+## 2 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 30 November sync (`9075bed92eef`)**
+**Unreleased · Changes since the 1 December sync (`9cd382819d14`)**
+
+Brings in 371 upstream commits, upstream's `main` as of 2 December (releases 1.4.286 and 1.4.287),
+through [fork PR #152](https://github.com/SwapLabsInc/orca/pull/152). 10 files conflicted. Every
+fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Updates: the app you connect from now chooses the release a paired server installs, so a
+    team's update rules (channel, delay, minimum version, off) apply to servers too. In Settings →
+    About the Channel switcher is always shown instead of sitting in a fold.
+  - Terminals: the Rust terminal host is the default on Windows as well. Where it runs, a small
+    separate Node daemon starts only when a chat or a bot needs it.
+  - `orcad` can be built as a standalone program that needs no Node on the server.
+  - Chat: Find searches a chat's whole stored history, and a chat can switch harness.
+  - Activity: read rows stay in the inbox, with an Unreads view and select and clear.
+  - Sidebar: the default branch is hidden by default, with a one-time notice. A worktree offers
+    a one-click Sync for commits that exist only on the local base branch.
+  - Orchestration: `send --interrupt` works for chat workers.
+  - Mobile: answer "Needs you" asks from an agent's Items, which opens as a page; rename a chat
+    from the session menu; push notifications can hide their content
+    (`ORCA_MOBILE_PUSH_MODE=redacted`).
+  - Windows: hooks report the agent's process, so Orca can tell when an agent has exited.
+  - Managed installs: policies to turn telemetry off and to sign in through the OS. A Gitea
+    server URL setting. Finished bot worktrees are cleaned up by default.
+  - About 30 performance changes and about 250 fixes.
+- **Fork:**
+  - A fork server still updates only from the SwapLabs release source. Upstream's new
+    "client chooses the server's release" reads upstream's release list, so fork servers do not
+    take part: they do not offer it and refuse such a request. If your Orca account's team
+    manages updates, the app shows a fork server as "update manually", with upstream's wording
+    that the server is too old, which is not the real reason
+    ([issue #135](https://github.com/SwapLabsInc/orca/issues/135)).
+  - The "New Terminal" prompt in a pane whose last tab a runtime closed is kept, rebuilt on
+    upstream's new tab strip.
+  - Settings → About keeps the note that explains why a fork build downloads an upstream build
+    instead of switching to it in place (macOS and Windows).
+  - Draining a stale daemon stays opt-in and off by default, and never applies to upstream's new
+    Node daemon for chats and bots ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)).
+  - Auto-resume, the per-source update rows, the titlebar name, the leaderboard and the nesting
+    of delegated workers in the sidebar are unchanged.
+
+**Build:** in progress for
+[`3f8bcb944c56`](https://github.com/SwapLabsInc/orca/commit/3f8bcb944c56decc7fb65077991dca9236ef27b5)
+([run 46872841882](https://github.com/SwapLabsInc/orca/actions/runs/46872841882)). Upstream
+released 1.4.286 and 1.4.287 in this range, so the base moves to 1.4.288. No installation of it
+was checked for these notes.
+
+**Known in this build:** one of upstream's new tests fails on the fork, because the fork keeps a
+pane's record after you end its Claude session and upstream's test expects it gone. The app
+behaves as it did before this sync
+([issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the test above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9cd382819d14...3f8bcb944c56)
+
+## 1 December 2026 upstream sync
+
+**`1.4.286-swaplabs.202612011453` · Changes since the 30 November sync (`9075bed92eef`)**
 
 Brings in 1,501 upstream commits, upstream's `main` as of 1 December (releases 1.4.281 to 1.4.285),
 through [fork PR #145](https://github.com/SwapLabsInc/orca/pull/145). It is the first sync to catch
@@ -50,11 +110,13 @@ operator decision was needed for the merge. The questions it raised are open iss
   - Auto-resume, the titlebar name and the nesting of delegated workers in the sidebar are
     unchanged.
 
-**Build:** in progress for
-[`9cd382819d14`](https://github.com/SwapLabsInc/orca/commit/9cd382819d14f6ba9e03df72cab1fa8d72c38dba)
-([run 46672469041](https://github.com/SwapLabsInc/orca/actions/runs/46672469041)), drafted as
-`swaplabs-v1.4.286+202612011453`. Upstream released 1.4.281 to 1.4.285 in this range, so the base
-moves to 1.4.286. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.286+202612011453`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.286%2B202612011453)
+from [`9cd382819d14`](https://github.com/SwapLabsInc/orca/commit/9cd382819d14f6ba9e03df72cab1fa8d72c38dba),
+published on 1 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 46672469041](https://github.com/SwapLabsInc/orca/actions/runs/46672469041)). Upstream
+released 1.4.281 to 1.4.285 in this range, so the base moved to 1.4.286. minidev-alex1 runs it:
+the 2 December sync's terminal there reported `1.4.286-swaplabs.202612011453`. No other
+installation was checked for these notes.
 
 **Known in this build:** this is the first fork build that can carry the Rust terminal host.
 Whether the fork's build packages it, and how the handover behaves on a host with running agents,
