@@ -1,9 +1,69 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 2 December 2026 upstream sync (unreleased)
+## 3 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 1 December sync (`9cd382819d14`)**
+**Unreleased · Changes since the 2 December sync (`3f8bcb944c56`)**
+
+Brings in 337 upstream commits, upstream's `main` as of 3 December (no new upstream release),
+through [fork PR #154](https://github.com/SwapLabsInc/orca/pull/154). 7 files conflicted. Every
+fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Updates: the check for a newer release no longer fails on a slow connection. The release list
+    is retried and only gives up when the download stalls, where it used to stop after 5 seconds.
+    Differential downloads from GitHub work again, and a Linux AppImage waits for Orca to exit
+    before it relaunches.
+  - Agent resume: a pane keeps its saved conversation when an agent reports "done" without naming
+    its session, so a restart before the next turn no longer brings back a plain shell.
+  - Antigravity: queued orchestration mail reaches an idle Antigravity terminal, a coordinator can
+    approve or deny its prompts, chats show subagents and background commands, and "Approve for
+    me" and `/new` work in chats.
+  - Orchestration: mail is no longer typed into a terminal in the middle of a word you are typing.
+  - Activity: read, unread and clear sync across paired devices.
+  - Browser: select several elements, copy or cut them, and move through the page by keyboard.
+  - Mobile: cancel a repository clone in progress, swipe the session title to switch tabs, and
+    about 20 fixes to the phone note editor.
+  - Account: a self-serve "Delete Orca account" flow.
+  - New: DeepSeek Harness as an agent, and `orca agent models` to list a provider's model IDs.
+  - Standalone servers (`orcad`): updates are staged and switched over with a journal, so a failed
+    switch is undone.
+  - About 220 fixes, among them PowerShell 7 found outside `PATH` on Windows and empty project
+    groups staying inside their host section in the sidebar.
+- **Fork:**
+  - Fork builds get both updater fixes for their own release source too: the SwapLabs release
+    list is read with the same retries and stall timeout.
+  - Holding orchestration mail while you type is kept. Upstream now has a shorter hold of its own
+    (1.5 seconds after a key); the fork's longer one (4 seconds, and 2 minutes for text you have
+    not sent) still applies on top of it
+    ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+  - Keeping a pane's saved conversation is kept as the fork has it, which is wider than upstream's
+    new rule: the fork also keeps it when a status without a session arrives while the agent is
+    working ([issue #116](https://github.com/SwapLabsInc/orca/issues/116)).
+  - Auto-resume, the per-source update rows, the titlebar name, the leaderboard and the nesting
+    of delegated workers in the sidebar are unchanged.
+
+**Build:** in progress for
+[`7fe24eda019e`](https://github.com/SwapLabsInc/orca/commit/7fe24eda019e6bfcd8d243af721e7fc16b47b9d8)
+([run 47097839113](https://github.com/SwapLabsInc/orca/actions/runs/47097839113)). Upstream
+released nothing in this range, so the base stays 1.4.288. No installation of it was checked for
+these notes.
+
+**Known in this build:** two of upstream's tests fail on the fork, and the app behaves as it did
+before this sync in both cases. Upstream's new test expects a pane's saved conversation to be
+dropped when a "done" without a session looks like a new conversation, and the fork keeps it
+([issue #116](https://github.com/SwapLabsInc/orca/issues/116)). The other is the 2 December one
+([issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the two tests above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/3f8bcb944c56...7fe24eda019e)
+
+## 2 December 2026 upstream sync
+
+**`1.4.288-swaplabs.202612021136` · Changes since the 1 December sync (`9cd382819d14`)**
 
 Brings in 371 upstream commits, upstream's `main` as of 2 December (releases 1.4.286 and 1.4.287),
 through [fork PR #152](https://github.com/SwapLabsInc/orca/pull/152). 10 files conflicted. Every
@@ -44,11 +104,13 @@ fork feature is kept, and no operator decision was needed for the merge.
   - Auto-resume, the per-source update rows, the titlebar name, the leaderboard and the nesting
     of delegated workers in the sidebar are unchanged.
 
-**Build:** in progress for
-[`3f8bcb944c56`](https://github.com/SwapLabsInc/orca/commit/3f8bcb944c56decc7fb65077991dca9236ef27b5)
+**Build:** [`swaplabs-v1.4.288+202612021136`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.288%2B202612021136)
+from [`3f8bcb944c56`](https://github.com/SwapLabsInc/orca/commit/3f8bcb944c56decc7fb65077991dca9236ef27b5),
+published on 2 December for Linux (x64 and arm64) and macOS (arm64 and x64)
 ([run 46872841882](https://github.com/SwapLabsInc/orca/actions/runs/46872841882)). Upstream
-released 1.4.286 and 1.4.287 in this range, so the base moves to 1.4.288. No installation of it
-was checked for these notes.
+released 1.4.286 and 1.4.287 in this range, so the base moved to 1.4.288. minidev-alex1 runs it:
+the 3 December sync's terminal there reported `1.4.288-swaplabs.202612021136`. No other
+installation was checked for these notes.
 
 **Known in this build:** one of upstream's new tests fails on the fork, because the fork keeps a
 pane's record after you end its Claude session and upstream's test expects it gone. The app
