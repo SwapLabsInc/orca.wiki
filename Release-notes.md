@@ -1,9 +1,76 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 3 December 2026 upstream sync (unreleased)
+## 4 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 2 December sync (`3f8bcb944c56`)**
+**Unreleased · Changes since the 3 December sync (`7fe24eda019e`)**
+
+Brings in 412 upstream commits, upstream's `main` as of 4 December (releases 1.4.288, 1.4.289 and
+1.4.290), through [fork PR #156](https://github.com/SwapLabsInc/orca/pull/156). 8 files conflicted.
+Every fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Terminals: the full Rust terminal daemon that became the default on 1 December is removed
+    again, together with the handover of live terminals to it. Terminals run in the TypeScript
+    daemon as before 1 December, which now drives each terminal through a small Rust helper
+    instead of `node-pty`. The file watcher is a Rust helper as well, and `orcad` is built as a
+    standalone program that needs no Node.
+  - Updates: an automatic install that waits because restarting would end live terminals or chats
+    now shows as ready, with "Restart to Update", where it showed "Update Error".
+  - Chat: reply to a specific message, "Send all" for queued messages on desktop and paired
+    phones, messages sent while a worktree is still being created are queued, and a Tab badge
+    accepts the prompt suggestion.
+  - Accounts: opt-in automatic account switching, reordering of saved accounts, DeepSeek API
+    accounts with their prepaid balance, and GitHub Copilot CLI credits in the status bar.
+  - Copilot: Build and Plan modes and "Approve for me" in chats, model and effort for workers, and
+    a Copilot CLI terminal session can be continued in chat.
+  - Bots: a bot can no longer close an item that has open PRs, live workers or waits, and an item
+    can be reassigned to another bot or to its owner.
+  - Agents: Reasonix is a supported terminal agent. The launch picker lists agents in a left rail.
+  - Sidebar: worktrees backed by an external Git store are shown.
+  - Mobile: Word, PowerPoint and Excel files open in Quick Look or the system viewer, browser tabs
+    open in the Floating Workspace, and you can copy your own sent message.
+  - Pairing: the desktop shows a toast for a CLI offer and for a device's first pairing, and
+    device tokens are stored hashed.
+  - About 275 fixes and 24 performance changes. An agent-hook consent prompt was added and
+    reverted within this range: hooks install automatically, as before.
+- **Fork:**
+  - Draining a stale daemon stays opt-in and off by default. With the Rust daemon gone it works as
+    it did before 1 December; there is no handover for it to follow
+    ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)).
+  - Auto-resume on a paired host is unchanged. Two of its steps moved into a fork-owned file,
+    because the upstream files they sat in reached the repository's line limit: opening a plain
+    shell when a resume is refused, and letting several clients that re-open a pane at once start
+    its agent a single time.
+  - Keeping a pane's saved conversation, the per-source update rows, the titlebar name, the
+    leaderboard and the nesting of delegated workers in the sidebar are unchanged.
+
+**Build:** in progress for
+[`9f9aebf71600`](https://github.com/SwapLabsInc/orca/commit/9f9aebf71600862b8475fb3f0ed6ece800f95d34)
+([run 47325628204](https://github.com/SwapLabsInc/orca/actions/runs/47325628204)), drafted as
+`swaplabs-v1.4.291+202612041129`. Upstream released 1.4.288 to 1.4.290 in this range, so the base
+moved to 1.4.291. No installation of it was checked for these notes.
+
+**Not checked:** what this build does with a full Rust terminal daemon that an earlier build left
+running. minidev-alex1 has one with live terminals (`orca-terminal-host` on the protocol 67
+socket). This build no longer contains that daemon; it should keep talking to it the way it talks
+to any daemon from an older protocol, until its terminals end, but that was read from the code and
+not tried ([issue #149](https://github.com/SwapLabsInc/orca/issues/149)).
+
+**Known in this build:** the same two upstream tests fail on the fork as in the 3 December build,
+and the app behaves as before in both cases
+([issue #116](https://github.com/SwapLabsInc/orca/issues/116),
+[issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the two tests above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/7fe24eda019e...9f9aebf71600)
+
+## 3 December 2026 upstream sync
+
+**`1.4.288-swaplabs.202612031138` · Changes since the 2 December sync (`3f8bcb944c56`)**
 
 Brings in 337 upstream commits, upstream's `main` as of 3 December (no new upstream release),
 through [fork PR #154](https://github.com/SwapLabsInc/orca/pull/154). 7 files conflicted. Every
@@ -43,11 +110,13 @@ fork feature is kept, and no operator decision was needed for the merge.
   - Auto-resume, the per-source update rows, the titlebar name, the leaderboard and the nesting
     of delegated workers in the sidebar are unchanged.
 
-**Build:** in progress for
-[`7fe24eda019e`](https://github.com/SwapLabsInc/orca/commit/7fe24eda019e6bfcd8d243af721e7fc16b47b9d8)
+**Build:** [`swaplabs-v1.4.288+202612031138`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.288%2B202612031138)
+from [`7fe24eda019e`](https://github.com/SwapLabsInc/orca/commit/7fe24eda019e6bfcd8d243af721e7fc16b47b9d8),
+published on 3 December for Linux (x64 and arm64) and macOS (arm64 and x64)
 ([run 47097839113](https://github.com/SwapLabsInc/orca/actions/runs/47097839113)). Upstream
-released nothing in this range, so the base stays 1.4.288. No installation of it was checked for
-these notes.
+released nothing in this range, so the base stays 1.4.288. minidev-alex1 runs it: the 4 December
+sync's terminal there reported `1.4.288-swaplabs.202612031138`, and the host updater's record
+names the same release. No other installation was checked for these notes.
 
 **Known in this build:** two of upstream's tests fail on the fork, and the app behaves as it did
 before this sync in both cases. Upstream's new test expects a pane's saved conversation to be
