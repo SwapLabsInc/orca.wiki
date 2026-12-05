@@ -1,9 +1,80 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 4 December 2026 upstream sync (unreleased)
+## 5 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 3 December sync (`7fe24eda019e`)**
+**Unreleased · Changes since the 4 December sync (`9f9aebf71600`)**
+
+Brings in 334 upstream commits, upstream's `main` as of 5 December (release 1.4.291), through
+[fork PR #158](https://github.com/SwapLabsInc/orca/pull/158). 21 files conflicted. Every fork
+feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Sharing: paired computers and shared agents. A teammate can be given access to an agent on
+    your machine, limited to an allow-list, with their own tabs and terminals kept apart from
+    yours.
+  - Look: a redesign of tabs and panes. Split panes each carry a title header, and editor,
+    Settings and dialog sections open and close with an animation.
+  - Terminals: an experimental Rust terminal host, off by default. With it on, terminals live in
+    a detached process, and a daemon from an older build of the same protocol hands its live
+    terminals to the new daemon instead of being kept. The daemon protocol moves to 69.
+  - WSL: a paired desktop lists and opens the WSL hosts of the machine it is paired with, and
+    their terminals are relayed.
+  - Agents: Gemini CLI is back as a terminal, Chat and bot agent. Automatic account switching is
+    out of its experiment gate, as a Beta card in Settings.
+  - Chat: Markdown is styled as you type, every attachment opens in a preview, you can decline an
+    approval in your own words, attach files to an answer, and fork or rewind a chat for agents
+    that have no such feature of their own. A rewind offers to rewind the workspace's files too.
+    Text size and line height are settings.
+  - Orchestration: `send --interrupt` works for every worker and stops a terminal's turn too.
+    Mail typed into a terminal is no longer submitted when the terminal was waiting on a prompt
+    and you have typed a draft over it in the meantime.
+  - Files: the explorer's search finds file names and file contents together.
+  - Mobile: the phone terminal's key row is a toolbar pill.
+  - Diagrams: Mermaid diagrams are drawn by a different renderer.
+  - Standalone servers (`orcad`): headless chats survive a restart of `orcad` and `orca serve` on
+    Linux and macOS. Workspace Cleanup reports the disk space it reclaimed.
+  - About 220 fixes and 16 performance changes.
+- **Fork:**
+  - Draining a stale daemon stays opt-in and off by default. Where upstream's new handover applies
+    (the experimental Rust terminal host is on), it is tried first, and the drain covers the
+    daemons it cannot move ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)).
+  - Holding orchestration mail while you type is kept as the fork has it: once you typed anything
+    after the mail notice was written into the terminal, Orca presses no Enter and leaves the
+    notice to you. Upstream's new check, which reads the prompt to decide, applies only when you
+    typed nothing ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+  - Shared agents: a teammate cannot read the fork's leaderboard, and does not see the host's
+    release source or its update offer.
+  - Auto-resume, the resume chooser, the per-source update rows, the titlebar name, the
+    leaderboard and the nesting of delegated workers in the sidebar are unchanged.
+
+**Build:** in progress for
+[`0243d24b63e7`](https://github.com/SwapLabsInc/orca/commit/0243d24b63e7de87be080a1958c97a76ba6cacbc)
+([run 47516624255](https://github.com/SwapLabsInc/orca/actions/runs/47516624255)), drafted as
+`swaplabs-v1.4.292+202612051152`. Upstream released 1.4.291 in this range, so the base moved to
+1.4.292. No installation of it was checked for these notes.
+
+**Not checked:** the handover of live terminals, on any host. It needs the experimental Rust
+terminal host and two builds of protocol 69, and this is the first fork build of that protocol
+([issue #149](https://github.com/SwapLabsInc/orca/issues/149)). A host that updates to this build
+keeps its older daemon and that daemon's terminals, as with every protocol change.
+
+**Known in this build:** seven of upstream's tests fail on the fork. Five are new: they expect
+upstream's rule for mail left in a prompt you typed into, and the fork keeps its own
+([issue #77](https://github.com/SwapLabsInc/orca/issues/77)). The app behaves as before this sync
+there. The other two are the same as in the 4 December build
+([issue #116](https://github.com/SwapLabsInc/orca/issues/116),
+[issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the tests above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9f9aebf71600...0243d24b63e7)
+
+## 4 December 2026 upstream sync
+
+**`1.4.291-swaplabs.202612041129` · Changes since the 3 December sync (`7fe24eda019e`)**
 
 Brings in 412 upstream commits, upstream's `main` as of 4 December (releases 1.4.288, 1.4.289 and
 1.4.290), through [fork PR #156](https://github.com/SwapLabsInc/orca/pull/156). 8 files conflicted.
@@ -45,17 +116,21 @@ Every fork feature is kept, and no operator decision was needed for the merge.
   - Keeping a pane's saved conversation, the per-source update rows, the titlebar name, the
     leaderboard and the nesting of delegated workers in the sidebar are unchanged.
 
-**Build:** in progress for
-[`9f9aebf71600`](https://github.com/SwapLabsInc/orca/commit/9f9aebf71600862b8475fb3f0ed6ece800f95d34)
-([run 47325628204](https://github.com/SwapLabsInc/orca/actions/runs/47325628204)), drafted as
-`swaplabs-v1.4.291+202612041129`. Upstream released 1.4.288 to 1.4.290 in this range, so the base
-moved to 1.4.291. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.291+202612041129`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.291%2B202612041129)
+from [`9f9aebf71600`](https://github.com/SwapLabsInc/orca/commit/9f9aebf71600862b8475fb3f0ed6ece800f95d34),
+published on 4 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 47325628204](https://github.com/SwapLabsInc/orca/actions/runs/47325628204)). Upstream
+released 1.4.288 to 1.4.290 in this range, so the base moved to 1.4.291. minidev-alex1 runs it:
+on 5 December its `orca-serve` process reported `1.4.291-swaplabs.202612041129`, and the host
+updater's record names the same release. No other installation was checked for these notes.
 
 **Not checked:** what this build does with a full Rust terminal daemon that an earlier build left
 running. minidev-alex1 has one with live terminals (`orca-terminal-host` on the protocol 67
 socket). This build no longer contains that daemon; it should keep talking to it the way it talks
 to any daemon from an older protocol, until its terminals end, but that was read from the code and
-not tried ([issue #149](https://github.com/SwapLabsInc/orca/issues/149)).
+not tried ([issue #149](https://github.com/SwapLabsInc/orca/issues/149)). What was seen on
+5 December: a terminal this runtime opened reported the 3 December build's version, so new
+terminals there still start on a terminal daemon an earlier build left running.
 
 **Known in this build:** the same two upstream tests fail on the fork as in the 3 December build,
 and the app behaves as before in both cases
