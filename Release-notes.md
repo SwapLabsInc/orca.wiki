@@ -1,9 +1,72 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 5 December 2026 upstream sync (unreleased)
+## 6 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 4 December sync (`9f9aebf71600`)**
+**Unreleased · Changes since the 5 December sync (`0243d24b63e7`)**
+
+Brings in 280 upstream commits, upstream's `main` as of 6 December (release 1.4.292), through
+[fork PR #160](https://github.com/SwapLabsInc/orca/pull/160). 3 files conflicted. Every fork
+feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Projects: a project can hold several repositories, a task can live in a plain folder, source
+    control is one view across a project's repositories, and a project can keep secrets.
+  - Terminals: a terminal daemon kept across an update because it still had terminals or agents
+    is now replaced as soon as it is idle, on every platform. It is checked again every 5 minutes;
+    before, only macOS did this, and only when a new terminal was opened. On Linux, a daemon that
+    reached systemd's task limit could no longer start terminals; the limit is lifted.
+  - Look: the workspace frame, tabs and pane edges are refined, with one card around the panes.
+    The app rail can hide itself like the macOS Dock. New profiles start with the app rail and
+    the Activity Center on, and without the Workspace board.
+  - Agents: Claude's "waiting" status clears once you approve its permission prompt. MiniMax Code
+    is a supported terminal agent and Qoder CLI CN a chat agent. Saved Antigravity accounts can be
+    given a display name.
+  - Chat: notes on images, HTML attachments open as pages, and messages queued while a worktree
+    is being created go into its first turn.
+  - WSL: WSL hosts are out of Experimental, on by default, and connect at launch.
+  - Mobile: video and image previews in artifacts, diffs and web pages.
+  - Sidebar: the Non-Orca worktrees dialog groups its list by source.
+  - Electron 45.6.1 and dependency security updates.
+  - About 230 fixes and 10 performance changes.
+- **Fork:**
+  - Draining a stale daemon stays opt-in and off by default. Upstream's new idle replacement acts
+    on a daemon the launch kept; a daemon the drain moved aside is not touched by it. The drain's
+    two checks moved into a fork-owned file, because the upstream file they sat in reached the
+    repository's line limit ([issue #44](https://github.com/SwapLabsInc/orca/issues/44)).
+  - Holding orchestration mail while you type is unchanged, and still awaits a decision
+    ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+  - Auto-resume, the resume chooser, the per-source update rows, the titlebar name, the
+    leaderboard, the sidebar's fit to the titlebar and the nesting of delegated workers in the
+    sidebar are unchanged.
+
+**Build:** in progress for
+[`83c6880f3bc7`](https://github.com/SwapLabsInc/orca/commit/83c6880f3bc74f350284ad3a51cb93ffebcc8757)
+([run 47644670932](https://github.com/SwapLabsInc/orca/actions/runs/47644670932)), drafted as
+`swaplabs-v1.4.293+202612061136`. Upstream released 1.4.292 in this range, so the base moved to
+1.4.293. No installation of it was checked for these notes.
+
+**Not checked:** upstream's idle replacement of a kept daemon on a Linux host. A fork host that
+updates to this build should now replace the previous build's daemon once its last terminal and
+agent end, where it used to keep that daemon until someone recycled it; that was read from the
+code and not seen on a host. Also not looked at in a running app: the sidebar and titlebar under
+upstream's new workspace frame and with the app rail hidden.
+
+**Known in this build:** the same seven upstream tests fail on the fork as in the 5 December
+build, and the app behaves as before in each case
+([issue #77](https://github.com/SwapLabsInc/orca/issues/77),
+[issue #116](https://github.com/SwapLabsInc/orca/issues/116),
+[issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the tests above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/0243d24b63e7...83c6880f3bc7)
+
+## 5 December 2026 upstream sync
+
+**`1.4.292-swaplabs.202612051152` · Changes since the 4 December sync (`9f9aebf71600`)**
 
 Brings in 334 upstream commits, upstream's `main` as of 5 December (release 1.4.291), through
 [fork PR #158](https://github.com/SwapLabsInc/orca/pull/158). 21 files conflicted. Every fork
@@ -48,11 +111,13 @@ feature is kept, and no operator decision was needed for the merge.
   - Auto-resume, the resume chooser, the per-source update rows, the titlebar name, the
     leaderboard and the nesting of delegated workers in the sidebar are unchanged.
 
-**Build:** in progress for
-[`0243d24b63e7`](https://github.com/SwapLabsInc/orca/commit/0243d24b63e7de87be080a1958c97a76ba6cacbc)
-([run 47516624255](https://github.com/SwapLabsInc/orca/actions/runs/47516624255)), drafted as
-`swaplabs-v1.4.292+202612051152`. Upstream released 1.4.291 in this range, so the base moved to
-1.4.292. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.292+202612051152`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.292%2B202612051152)
+from [`0243d24b63e7`](https://github.com/SwapLabsInc/orca/commit/0243d24b63e7de87be080a1958c97a76ba6cacbc),
+published on 5 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 47516624255](https://github.com/SwapLabsInc/orca/actions/runs/47516624255)). Upstream
+released 1.4.291 in this range, so the base moved to 1.4.292. minidev-alex1 runs it: on
+6 December its `orca-serve` process reported `1.4.292-swaplabs.202612051152`, and the host
+updater's record names the same release. No other installation was checked for these notes.
 
 **Not checked:** the handover of live terminals, on any host. It needs the experimental Rust
 terminal host and two builds of protocol 69, and this is the first fork build of that protocol
