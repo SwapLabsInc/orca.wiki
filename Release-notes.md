@@ -1,9 +1,82 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 6 December 2026 upstream sync (unreleased)
+## 7 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 5 December sync (`0243d24b63e7`)**
+**Unreleased · Changes since the 6 December sync (`83c6880f3bc7`)**
+
+Brings in 366 upstream commits, upstream's `main` as of 7 December (releases 1.4.293 to 1.4.295),
+through [fork PR #162](https://github.com/SwapLabsInc/orca/pull/162). 4 files conflicted. Every
+fork feature is kept, and no operator decision was needed for the merge.
+
+- **Upstream:**
+  - Terminals: the Rust terminal host is on by default and its Experimental setting is gone.
+    Terminals run in a detached `orca-terminal-host` process, and a daemon from an older build of
+    the same protocol hands its live terminals to the new daemon. If the binary is missing or
+    fails to start, Orca falls back to the previous terminal backend;
+    `ORCA_USE_RUST_PTY_HOST=0` turns it off. Split pane headers show the shell's or program's
+    icon. The daemon protocol moves to 72.
+  - Sidebar: a new Group by Host view lists workspaces under the machine they run on, and the
+    Hosts filter now only filters. The filter, add-project and Bots header buttons appear on
+    hover, and Minimal cards show pull request and Linear details on hover.
+  - Usage: Claude's reset grants are shown and can be spent from the usage popover, with Refresh
+    and Use reset actions. A saved account can be paused for automatic switching.
+  - Updates: turning automatic updates off, or a team policy that disables them, cancels a
+    background check that is already running.
+  - Bots: the New Bot dialog can attach a project.
+  - Settings: the Linear and Jira cards follow the Host menu, Settings → Projects shows the
+    sidebar's project groups, and a Project Settings overview page replaces the Checkouts section.
+  - Workspaces: a parent workspace cannot be removed while a child worker is live.
+  - CLI: `orca linear view` lists and shows custom Linear views.
+  - Standalone servers (`orcad`): an updater that checks, downloads and installs a version its
+    paired desktop pins, protecting open terminals. It is not advertised to desktops yet.
+  - Look: the tab strip takes the colour of the chat or terminal pane, and workspace panels have
+    rounded corners.
+  - About 260 fixes and 18 performance changes.
+- **Fork:**
+  - Sidebar: in the new Group by Host view a delegated worker stays nested under its coordinator,
+    so it is listed in its coordinator's host section and not under its own host. Upstream nests
+    its own cross-machine child workspaces the same way
+    ([issue #92](https://github.com/SwapLabsInc/orca/issues/92)).
+  - Updates: the per-source update rows and the refusal of a paired desktop's pinned version on a
+    fork host are unchanged. Two of the fork's release-source functions moved into a fork-owned
+    file, because the upstream file they sat in passed the repository's line limit
+    ([issue #45](https://github.com/SwapLabsInc/orca/issues/45)).
+  - Draining a stale daemon stays opt-in and off by default; upstream's handover is tried first.
+  - Holding orchestration mail while you type is unchanged, and still awaits a decision
+    ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+  - Auto-resume, the resume chooser, the titlebar name, the leaderboard and the sidebar's fit to
+    the titlebar are unchanged.
+
+**Build:** in progress for
+[`3ed5afdde6e5`](https://github.com/SwapLabsInc/orca/commit/3ed5afdde6e52d4fdc0fcc673ed9c987ca1b9a68)
+([run 47810112751](https://github.com/SwapLabsInc/orca/actions/runs/47810112751)), drafted as
+`swaplabs-v1.4.296+202612071126`. Upstream released 1.4.293 to 1.4.295 in this range, so the base
+moved to 1.4.296. No installation of it was checked for these notes.
+
+**Not checked:** the Rust terminal host on a fork host, and the handover of live terminals. This
+is the first fork build with the host on by default and the first of protocol 72, so a host that
+updates to it keeps its older daemon and that daemon's terminals, as with every protocol change.
+From the next build of the same protocol on, a host update is expected to hand live terminals to
+the new daemon instead of keeping the old one; that was read from the code and not seen on a host
+([issue #149](https://github.com/SwapLabsInc/orca/issues/149)). Also not looked at in a running
+app: the Group by Host view with a delegated worker.
+
+**Known in this build:** the same seven upstream tests fail on the fork as in the 6 December
+build, and the app behaves as before in each case
+([issue #77](https://github.com/SwapLabsInc/orca/issues/77),
+[issue #116](https://github.com/SwapLabsInc/orca/issues/116),
+[issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite and the mobile web bundle build
+on the merged code. One ratchet ([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails
+as before, and the tests above. End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/83c6880f3bc7...3ed5afdde6e5)
+
+## 6 December 2026 upstream sync
+
+**`1.4.293-swaplabs.202612061136` · Changes since the 5 December sync (`0243d24b63e7`)**
 
 Brings in 280 upstream commits, upstream's `main` as of 6 December (release 1.4.292), through
 [fork PR #160](https://github.com/SwapLabsInc/orca/pull/160). 3 files conflicted. Every fork
@@ -40,11 +113,13 @@ feature is kept, and no operator decision was needed for the merge.
     leaderboard, the sidebar's fit to the titlebar and the nesting of delegated workers in the
     sidebar are unchanged.
 
-**Build:** in progress for
-[`83c6880f3bc7`](https://github.com/SwapLabsInc/orca/commit/83c6880f3bc74f350284ad3a51cb93ffebcc8757)
-([run 47644670932](https://github.com/SwapLabsInc/orca/actions/runs/47644670932)), drafted as
-`swaplabs-v1.4.293+202612061136`. Upstream released 1.4.292 in this range, so the base moved to
-1.4.293. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.293+202612061136`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.293%2B202612061136)
+from [`83c6880f3bc7`](https://github.com/SwapLabsInc/orca/commit/83c6880f3bc74f350284ad3a51cb93ffebcc8757),
+published on 6 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 47644670932](https://github.com/SwapLabsInc/orca/actions/runs/47644670932)). Upstream
+released 1.4.292 in this range, so the base moved to 1.4.293. minidev-alex1 runs it: on
+7 December its `orca-serve` process reported `1.4.293-swaplabs.202612061136`, and the host
+updater's record names the same release. No other installation was checked for these notes.
 
 **Not checked:** upstream's idle replacement of a kept daemon on a Linux host. A fork host that
 updates to this build should now replace the previous build's daemon once its last terminal and
