@@ -1,9 +1,90 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 7 December 2026 upstream sync (unreleased)
+## 15 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 6 December sync (`83c6880f3bc7`)**
+**Unreleased · Changes since the 7 December sync (`3ed5afdde6e5`)**
+
+Brings in 4,022 upstream commits, upstream's `main` as of 15 December (releases 1.4.296 to
+1.4.311), through [fork PR #164](https://github.com/SwapLabsInc/orca/pull/164). It is the first
+sync in eight days: the 8 December run stopped mid-merge and blocked every run after it until it
+was dropped on 15 December. 60 files conflicted. Every fork feature is kept, and no operator
+decision was needed for the merge; three resolutions that deserve a second look are listed in the
+pull request.
+
+- **Upstream:**
+  - Windows: several full windows, and a workspace, a project or a tab can be popped out into its
+    own window. Main now owns the layout of every window, and open windows are restored at launch.
+  - Agents: an agent ended by a signal, a host power-off or an OS shutdown keeps its conversation,
+    so its pane resumes after the restart. An agent you quit yourself stays a plain shell.
+  - Terminals: a daemon from an older build hands its live terminals to the new daemon on Linux
+    and Windows as well as macOS. The daemon protocol moves to 74.
+  - Updates: a single update pill in the sidebar; update checks go through the configured proxy;
+    remote updates are on for supervised Linux headless servers; local agent CLIs can update
+    automatically; a team's update policy is enforced on remote updates. Windows moves to a new
+    signing certificate through a bridge release.
+  - Editor: Go to Definition, references, hover and outline without a language server, JSON
+    schema validation, opt-in Vim keybindings, and more highlighted languages.
+  - Chat: MCP Apps render in the transcript, `/plan` works in structured chats, the agent of a
+    chat can be switched, and permission prompts appear in the sender's chat.
+  - Browser: cookies can be imported for chosen sites from another browser, with page approval.
+  - Linux: a system tray with minimize to tray, an unread badge on the launcher, and Orca no
+    longer registers as the handler for Markdown files.
+  - Bots and connectors: Feishu/Lark setup, @ mentions of bots, pinned side chats, and Slack
+    cards for questions that need you.
+  - Tasks: GitLab issues and merge requests are searchable.
+  - About 2,800 fixes and 430 performance changes.
+- **Fork:**
+  - Host resume: upstream now keeps each pane's resume record in the main process on every host,
+    and keeps it when an agent is ended by a signal. So most panes resume by upstream's rules:
+    with the launch flags recorded for them, and waiting behind a restore pause. The fork's own
+    rules (default flags, no waiting, a plain shell when the resume fails) now apply only to a
+    pane that has agent status but no record
+    ([issue #40](https://github.com/SwapLabsInc/orca/issues/40),
+    [issue #41](https://github.com/SwapLabsInc/orca/issues/41)).
+  - Resume handle: the main process applies the fork's rule that a status naming no session keeps
+    the pane's saved session; before, only the window did.
+  - An agent you quit is still not resumed. Upstream's new record would have brought it back; the
+    fork now passes upstream the proof that you quit.
+  - Draining a stale daemon stays opt-in and off by default. It is tried after upstream's
+    handover declines, and only for the daemon the launch found.
+  - Updates: the per-source update rows, the fork's macOS installer and the refusal of a paired
+    desktop's pinned version on a fork host are unchanged. Fork builds read only their own
+    releases, including in upstream's new Windows bridge step.
+  - Holding orchestration mail while you type is unchanged, and still awaits a decision. Upstream
+    now also holds the Enter when you typed after a notice was written
+    ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+  - The resume chooser, the titlebar name, the leaderboard, the sidebar's fit to the titlebar and
+    the nesting of delegated workers in the sidebar are unchanged. The leaderboard is hidden in a
+    popped-out window, with the rest of the sidebar footer.
+
+**Build:** in progress for
+[`f2d43069d042`](https://github.com/SwapLabsInc/orca/commit/f2d43069d04267cdd085eb11179212f313090484)
+([run 49581301702](https://github.com/SwapLabsInc/orca/actions/runs/49581301702)). Upstream
+released 1.4.296 to 1.4.311 in this range, so the base moves to 1.4.312. No installation of it was
+checked for these notes.
+
+**Not checked:** the app itself. Nothing in this sync was run in a window or on a host: not the
+resume of a pane after a restart, not the daemon handover or drain, not the update rows. The
+daemon protocol changed (72 to 74), so a host that updates to this build keeps its older daemon
+and that daemon's terminals until they end.
+
+**Known in this build:** eleven upstream tests fail on the fork, four more than in the
+7 December build. The four new ones are upstream's tests of its own mail holds, which the fork's
+typing hold answers first ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+The others are unchanged ([issue #116](https://github.com/SwapLabsInc/orca/issues/116),
+[issue #151](https://github.com/SwapLabsInc/orca/issues/151)).
+
+**Checked before the merge:** typecheck, lint, the full test suite, and the desktop and mobile web
+bundle builds on the merged code. One ratchet
+([issue #95](https://github.com/SwapLabsInc/orca/issues/95)) fails as before, and the tests above.
+End-to-end tests were not run.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/3ed5afdde6e5...f2d43069d042)
+
+## 7 December 2026 upstream sync
+
+**`1.4.296-swaplabs.202612071126` · Changes since the 6 December sync (`83c6880f3bc7`)**
 
 Brings in 366 upstream commits, upstream's `main` as of 7 December (releases 1.4.293 to 1.4.295),
 through [fork PR #162](https://github.com/SwapLabsInc/orca/pull/162). 4 files conflicted. Every
@@ -48,11 +129,13 @@ fork feature is kept, and no operator decision was needed for the merge.
   - Auto-resume, the resume chooser, the titlebar name, the leaderboard and the sidebar's fit to
     the titlebar are unchanged.
 
-**Build:** in progress for
-[`3ed5afdde6e5`](https://github.com/SwapLabsInc/orca/commit/3ed5afdde6e52d4fdc0fcc673ed9c987ca1b9a68)
-([run 47810112751](https://github.com/SwapLabsInc/orca/actions/runs/47810112751)), drafted as
-`swaplabs-v1.4.296+202612071126`. Upstream released 1.4.293 to 1.4.295 in this range, so the base
-moved to 1.4.296. No installation of it was checked for these notes.
+**Build:** [`swaplabs-v1.4.296+202612071126`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.296%2B202612071126)
+from [`3ed5afdde6e5`](https://github.com/SwapLabsInc/orca/commit/3ed5afdde6e52d4fdc0fcc673ed9c987ca1b9a68),
+published on 7 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 47810112751](https://github.com/SwapLabsInc/orca/actions/runs/47810112751)). Upstream
+released 1.4.293 to 1.4.295 in this range, so the base moved to 1.4.296. minidev-alex1 runs it:
+on 15 December the host updater's record names this release as the installed one. No other
+installation was checked for these notes.
 
 **Not checked:** the Rust terminal host on a fork host, and the handover of live terminals. This
 is the first fork build with the host on by default and the first of protocol 72, so a host that
