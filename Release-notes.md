@@ -1,9 +1,115 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 15 December 2026 upstream sync (unreleased)
+## 15 December 2026 upstream sync, second run (unreleased)
 
-**Unreleased · Changes since the 7 December sync (`3ed5afdde6e5`)**
+**Unreleased · Changes since the fork tidy-up below (`9e3e15c96dc5`)**
+
+Brings in 119 upstream commits, upstream's `main` as of the evening of 15 December, through
+[fork PR #179](https://github.com/SwapLabsInc/orca/pull/179). Nothing conflicted, and no fork
+feature changed.
+
+- **Upstream:**
+  - Mobile: paired servers and paired clients can @-mention bots across hosts, with a host badge
+    beside each name. Switching the agent of a new chat updates its greeting and title.
+  - Android emulator: text copied in the emulator reaches the host's clipboard.
+  - Automations: an event rule's `from=` can name a Slack app.
+  - Terminals: a pane starts its connection and restores its snapshot without waiting for WebGL.
+  - Speed: switching worktrees and looking up files in large workspaces, Find in long chats,
+    streaming Markdown lists, and bot rooms while a turn streams.
+  - About 80 fixes.
+- **Fork:** unchanged.
+
+**Build:** in progress for
+[`2747afba5070`](https://github.com/SwapLabsInc/orca/commit/2747afba50709dba3b0c1a0188145c5fe06dedad)
+([run 49661247113](https://github.com/SwapLabsInc/orca/actions/runs/49661247113)). The base stays
+1.4.312. Upstream removed its `v1.4.311` tag after the fork copied it, and its newest release is
+1.4.310 again; the fork's copy is left in place, so fork builds keep the 1.4.312 base. No
+installation of this build was checked for these notes.
+
+**Known in this build:** nine upstream tests of its own mail holds fail on the fork, as before,
+because the fork's typing hold answers first
+([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, the fork's 24 test files, upstream's 145 desktop test files changed in this range and the
+tests beside every source file the fork changes (362 files). 14 cases fail, none of them new: the
+nine above, and five in upstream's Lark setup test that fail the same way on upstream's own code on
+the build host. Not run: the full test suite, upstream's mobile tests, the end-to-end tests, and
+the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/9e3e15c96dc5...2747afba5070)
+
+## 15 December 2026 fork tidy-up
+
+**`1.4.312-swaplabs.202612151706` to `1.4.312-swaplabs.202612152107` · Changes since the
+15 December sync (`f2d43069d042`)**
+
+Seven fork pull requests, merged on 15 December after the sync below. They remove fork features
+that upstream now covers and shrink the rest, so that fewer upstream files carry fork lines and
+fewer daily syncs conflict ([issue #168](https://github.com/SwapLabsInc/orca/issues/168)). 156
+files now differ from upstream; before the resume removal it was 449. No upstream change is in
+this range.
+
+- **Removed:**
+  - The fork's agent resume ([#173](https://github.com/SwapLabsInc/orca/pull/173)). Upstream's
+    own resume decides now. There is no transcript-scan auto-resume and no "Which session should
+    this terminal resume?" chooser; a resume uses the launch flags recorded for the session; a
+    host can defer an automatic resume; a dismissed status row of a live agent and an agent killed
+    by a signal can resume automatically; and a refused resume no longer falls back to a plain
+    shell. Two fork rules stay: a remote pane resets its input modes when its process is replaced,
+    and Claude ending a session for `bypass_permissions_disabled` counts as you quitting it.
+  - The stale-daemon drain ([#169](https://github.com/SwapLabsInc/orca/pull/169)). It was opt-in
+    and off on every host. Upstream's handover of live terminals applies.
+  - Update sources ([#174](https://github.com/SwapLabsInc/orca/pull/174)). A fork build always
+    updates from the fork's own releases. Settings → Updates is upstream's single row; the
+    per-source rows and the one-click switch to upstream's builds are gone, and
+    `ORCA_RELEASE_SOURCES` is read by nothing. The hidden channel picker lists fork builds under
+    Stable. macOS self-update and the server update help link stay.
+  - The "closing turn was cut off" warning on a released worker's output
+    ([#171](https://github.com/SwapLabsInc/orca/pull/171)). The wait itself stays: a released
+    worker gets up to 15 seconds to finish its last message before its terminal closes.
+- **Changed:**
+  - The fork's 22 strings left upstream's translation files for a file of the fork's own
+    ([#178](https://github.com/SwapLabsInc/orca/pull/178)). The leaderboard's "Updated … ago" text
+    and the empty tab group button follow a language switch at once. A plugin language pack can no
+    longer translate the fork's strings. The fork's tests were cut from 45 files to 24.
+  - Builds: the Linux legs fall back to Ubuntu's own archives when the package mirror in
+    upstream's build image is down ([#167](https://github.com/SwapLabsInc/orca/pull/167)), a build
+    stops when the fork has no upstream release tag to take its base from
+    ([#84](https://github.com/SwapLabsInc/orca/pull/84)), and a push to a `fork-test/**` branch
+    makes a draft test build that is never published.
+- **Unchanged:** holding orchestration mail while you type, the nesting of delegated workers in
+  the sidebar, the leaderboard, the titlebar name and the sidebar's fit to the titlebar.
+
+**Builds:** each merge was built from `swaplabs/main`; the base is 1.4.312 throughout.
+
+| Release | Commit | Adds | Platforms |
+| --- | --- | --- | --- |
+| [`swaplabs-v1.4.312+202612151706`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612151706) | [`60d6a3fc45f3`](https://github.com/SwapLabsInc/orca/commit/60d6a3fc45f3145171313e76dfeff1e56b826ec3) | #169, #171 | Linux and macOS x64; the macOS arm64 leg failed |
+| [`swaplabs-v1.4.312+202612151739`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612151739) | [`6d61ab16c1a3`](https://github.com/SwapLabsInc/orca/commit/6d61ab16c1a326fdbc991697e4fe382c3a24ba5e) | #84 | all |
+| [`swaplabs-v1.4.312+202612151820`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612151820) | [`79697eba479f`](https://github.com/SwapLabsInc/orca/commit/79697eba479ff3385846a40e0a8fd9dcd3178ff2) | #173 | all |
+| [`swaplabs-v1.4.312+202612152107`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612152107) | [`b96fbe1b4651`](https://github.com/SwapLabsInc/orca/commit/b96fbe1b4651d46441ed7ea4f5dbf1e2962bc4e6) | #174 | all |
+
+The build that adds #178, from
+[`9e3e15c96dc5`](https://github.com/SwapLabsInc/orca/commit/9e3e15c96dc5fb2261c5e4fbeb60add9ecf0b370),
+was still running when these notes were written
+([run 49658678796](https://github.com/SwapLabsInc/orca/actions/runs/49658678796)).
+
+minidev-alex1 has `swaplabs-v1.4.312+202612151820` installed: at 21:53 UTC on 15 December its
+updater record held that build's checksum, with `…2107` waiting for a working agent to finish. No
+other installation was checked for these notes.
+
+**Not checked for these notes:** the app itself. This entry was written by the upstream sync from
+the seven pull requests' own descriptions, which list what each one tested. The page
+[Building and running the SwapLabs Orca fork](Building-and-running-the-SwapLabs-Orca-fork) still
+describes `ORCA_RELEASE_SOURCES`, which builds no longer read.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/f2d43069d042...9e3e15c96dc5)
+
+## 15 December 2026 upstream sync
+
+**`1.4.312-swaplabs.202612151635` · Changes since the 7 December sync (`3ed5afdde6e5`)**
 
 Brings in 4,022 upstream commits, upstream's `main` as of 15 December (releases 1.4.296 to
 1.4.311), through [fork PR #164](https://github.com/SwapLabsInc/orca/pull/164). It is the first
@@ -58,10 +164,14 @@ pull request.
     the nesting of delegated workers in the sidebar are unchanged. The leaderboard is hidden in a
     popped-out window, with the rest of the sidebar footer.
 
-**Build:** in progress for
-[`f2d43069d042`](https://github.com/SwapLabsInc/orca/commit/f2d43069d04267cdd085eb11179212f313090484)
-([run 49581301702](https://github.com/SwapLabsInc/orca/actions/runs/49581301702)). Upstream
-released 1.4.296 to 1.4.311 in this range, so the base moves to 1.4.312. No installation of it was
+**Build:** [`swaplabs-v1.4.312+202612151635`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612151635)
+from [`74af7dd9a44e`](https://github.com/SwapLabsInc/orca/commit/74af7dd9a44edc9c33199d421c1d2ddcbbb9ffb3),
+published on 15 December for Linux (x64 and arm64) and macOS (arm64 and x64)
+([run 49590861555](https://github.com/SwapLabsInc/orca/actions/runs/49590861555)). The build of
+the merge itself, `f2d43069d042`, failed on both Linux legs because a package mirror was down
+([run 49581301702](https://github.com/SwapLabsInc/orca/actions/runs/49581301702)); this one adds
+only the build fix for that ([#167](https://github.com/SwapLabsInc/orca/pull/167)). Upstream
+released 1.4.296 to 1.4.311 in this range, so the base moved to 1.4.312. No installation of it was
 checked for these notes.
 
 **Not checked:** the app itself. Nothing in this sync was run in a window or on a host: not the
