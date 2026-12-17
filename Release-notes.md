@@ -1,9 +1,90 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 16 December 2026 upstream sync (unreleased)
+## 17 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the second 15 December sync (`2747afba5070`)**
+**Unreleased · Changes since the fork changes of 16 December (`3ee6673c5b8d`)**
+
+Brings in 453 upstream commits, upstream's `main` as of the morning of 17 December (release
+1.4.312), through [fork PR #193](https://github.com/SwapLabsInc/orca/pull/193). Three files
+conflicted, and no fork feature changed.
+
+- **Upstream:**
+  - Servers: the update dialog can update a server this desktop manages over SSH. SSH prompts and
+    hardware security keys work through the system's own SSH client.
+  - Agent CLI updates: Orca checks a CLI against the tool that installed it (Homebrew, mise, Volta
+    or a system package), shows npm's reason when an update fails, and no longer stops a download
+    that is still running.
+  - Mobile: a More menu on Home with Activity and Automations, search across computers, starting a
+    session from Feed, chat step details in sheets, and deleted lines in pull request threads.
+  - Connectors: files can be sent through Feishu/Lark, Telegram and iMessage, Feishu/Lark groups
+    can ask a bot by @mention, and new Telegram connections use private-chat topics.
+  - Chat: a more compact card for changed files, failed background commands on one line with their
+    exit code, and attachments that stay where you put them.
+  - Orchestration: a worker on a paired server can be released once its process is proven gone
+    after a restart.
+  - Command line: `orca` can list the models of every installed agent at once.
+  - Speed: 85 changes, many of them to load less code at startup.
+  - About 265 fixes.
+- **Fork:** unchanged for users. The "How to update" link of a managed server moved to a file of
+  its own, and the sidebar's setup card now loads the way upstream's does.
+
+**Build:** in progress for
+[`e1334f7850b9`](https://github.com/SwapLabsInc/orca/commit/e1334f7850b9f3e2440f6a76df0147dc87291f27)
+([run 50040872356](https://github.com/SwapLabsInc/orca/actions/runs/50040872356)), as
+`1.4.313-swaplabs.202612171120`. The base moved to 1.4.313 because upstream published `v1.4.312`.
+No installation of this build was checked for
+these notes.
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, and 731 test files: the fork's own, upstream's changed desktop tests, and the tests beside
+the source files the fork changes. Two new upstream cases failed on the fork's closing-turn wait and
+pass after a fix in the fork's code. Five cases in upstream's Lark setup test fail, as they do on
+upstream's own code on the build host. Not run: the full test suite, upstream's mobile tests, the
+end-to-end tests, a macOS self-update, and the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/3ee6673c5b8d...e1334f7850b9)
+
+## 16 December 2026 fork changes
+
+**`1.4.312-swaplabs.202612161911` to `1.4.312-swaplabs.202612170028` · Changes since the
+16 December sync below (`fbac6361884a`)**
+
+Four fork pull requests. Only the first changes the app; no upstream change is in this range.
+
+- **Mail while you type** ([#186](https://github.com/SwapLabsInc/orca/pull/186)): when Orca types a
+  mail notice into an agent's prompt and you type behind it, upstream's rule now decides wherever it
+  can read the prompt. It does not press Enter while your text is there, and delivers the mail once
+  the prompt is clear. Where it cannot read the prompt (Cursor, Droid, Amp), nothing changes: no
+  Enter, and the mail waits for `check`. This fixes the nine upstream tests that had failed on the
+  fork since 5 December ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)).
+- **CI runners** ([#181](https://github.com/SwapLabsInc/orca/pull/181),
+  [#189](https://github.com/SwapLabsInc/orca/pull/189),
+  [#190](https://github.com/SwapLabsInc/orca/pull/190)): the fork's checks and release builds run on
+  the organisation's own runners where a job passes there, and on Blacksmith otherwise. A few jobs
+  stay on GitHub's runners.
+
+**Builds:** all three were published for Linux and macOS, x64 and arm64.
+
+| Release | Commit | Adds |
+| --- | --- | --- |
+| [`swaplabs-v1.4.312+202612161911`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612161911) | [`334a6a8d235b`](https://github.com/SwapLabsInc/orca/commit/334a6a8d235be82b646ad00829a7ad62aaad1f13) | #186 |
+| [`swaplabs-v1.4.312+202612162209`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612162209) | [`df6bdc2b32ef`](https://github.com/SwapLabsInc/orca/commit/df6bdc2b32effdafbc7eefd37957cd730bbaf0ab) | #181, #189 |
+| [`swaplabs-v1.4.312+202612170028`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612170028) | [`3ee6673c5b8d`](https://github.com/SwapLabsInc/orca/commit/3ee6673c5b8d8689344267499634e9cad2031646) | #190 |
+
+minidev-alex1 installed `…1911` at 20:37 UTC on 16 December. It rejected the two later builds in its
+own smoke test, most likely because the login user's `/tmp` quota was full
+([SwapLabs issue #620](https://github.com/SwapLabsInc/SwapLabs/issues/620)); their app code is the
+same as `…1911`. No other installation was checked for these notes.
+
+**Not checked for these notes:** the app itself. This entry was written by the upstream sync from
+the pull requests' own descriptions, which list what each one tested.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/fbac6361884a...3ee6673c5b8d)
+
+## 16 December 2026 upstream sync
+
+**`1.4.312-swaplabs.202612161121` · Changes since the second 15 December sync (`2747afba5070`)**
 
 Brings in 211 upstream commits, upstream's `main` as of the morning of 16 December, through
 [fork PR #185](https://github.com/SwapLabsInc/orca/pull/185). Two files conflicted, and no fork
@@ -31,13 +112,16 @@ feature changed.
 - **Fork:** unchanged. The macOS self-update's launch report moved to a file of its own, because
   upstream's startup file had reached its line limit.
 
-**Build:** in progress for
-[`fbac6361884a`](https://github.com/SwapLabsInc/orca/commit/fbac6361884a8a20681730a2f944a7031eef5e75)
+**Build:** [`swaplabs-v1.4.312+202612161121`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.312%2B202612161121)
+from [`fbac6361884a`](https://github.com/SwapLabsInc/orca/commit/fbac6361884a8a20681730a2f944a7031eef5e75),
+published on 16 December for Linux and macOS, x64 and arm64
 ([run 49784703460](https://github.com/SwapLabsInc/orca/actions/runs/49784703460)). The base stays
 1.4.312. Upstream has published `v1.4.311` again from a different commit; the fork's copy of that
 tag still names the withdrawn one
-([issue #103](https://github.com/SwapLabsInc/orca/issues/103)). No installation of this build was
-checked for these notes.
+([issue #103](https://github.com/SwapLabsInc/orca/issues/103)).
+
+minidev-alex1 ran this build on 16 December, until it installed `…1911` that evening. No other
+installation was checked for these notes.
 
 **Known in this build:** nine upstream tests of its own mail holds fail on the fork, as before,
 because the fork's typing hold answers first
