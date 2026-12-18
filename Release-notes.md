@@ -1,9 +1,61 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 17 December 2026 upstream sync (unreleased)
+## 18 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the fork changes of 16 December (`3ee6673c5b8d`)**
+**Unreleased · Changes since the 17 December sync below (`e1334f7850b9`)**
+
+Brings in 332 upstream commits, upstream's `main` as of the morning of 18 December (release
+1.4.313), through [fork PR #195](https://github.com/SwapLabsInc/orca/pull/195). Two files
+conflicted, and no fork feature changed.
+
+- **Upstream:**
+  - Several windows: links, workspace ports, Markdown previews, plugin files and bot items open in
+    the window that owns the workspace.
+  - Mobile: choose the tabs of the Home bar, manage paired computers from Settings, browse sessions
+    and workspaces across paired computers, a new Activity page with an unread filter, artifacts
+    below Tasks, and one rail above the prompt for everything still running.
+  - Agents: a setting to compact Codex, Claude and OpenCode chats in the background. Queued mail
+    now reaches an idle Codex terminal that reports no status. In chats that steer by default,
+    Cmd/Ctrl+Enter on an empty prompt steers with the first queued message.
+  - Accounts: one sign-in menu for all AI accounts with "Copy sign-in link", and a guided Google
+    verification for Antigravity.
+  - Settings: Updates moved to the top of General, and a new "Keep the screen on" setting.
+  - Connectors: Feishu/Lark stops sending while its monthly quota is used up, sends the final
+    answer as a new message so it notifies, and shows the real reason when connecting fails.
+    Telegram keeps a file ahead of the message that follows it.
+  - New profiles start in a Home folder of their own.
+  - Speed: 33 changes, among them faster worktree creation and less code loaded at startup.
+  - About 215 fixes.
+- **Fork:** unchanged for users. The "How to update" link of a managed server followed upstream's
+  server row into a new file.
+- **For pull requests into the fork:** upstream's description check now asks for a `## Problem`
+  section as well as `## Performance`.
+
+**Build:** in progress for
+[`2fc01338d09b`](https://github.com/SwapLabsInc/orca/commit/2fc01338d09b8acae1e99979476893751197cbeb)
+([run 50284598176](https://github.com/SwapLabsInc/orca/actions/runs/50284598176)), as
+`1.4.314-swaplabs.202612181120`. The base moved to 1.4.314 because upstream published `v1.4.313`.
+No installation of this build was checked for these notes.
+
+**Known in this build:** mail to an idle Codex terminal that reports no status is new in upstream.
+On the fork it can arrive up to two minutes after your last key, when you typed there without
+sending and Orca cannot read the prompt as empty. This is the fork's existing hold for an unsent
+draft ([issue #77](https://github.com/SwapLabsInc/orca/issues/77)). One upstream test waits for
+that hold on the fork.
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, and 654 test files: the fork's own, upstream's changed desktop tests, and the tests beside
+the source files the fork changes. One new upstream case failed on the fork's hold above and passes
+once it waits for it. Nine cases fail as they do on upstream's own code on the build host: five in
+the Lark setup test and four in the OpenAI transcription test. Not run: the full test suite,
+upstream's mobile tests, the end-to-end tests, a macOS self-update, and the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/e1334f7850b9...2fc01338d09b)
+
+## 17 December 2026 upstream sync
+
+**`1.4.313-swaplabs.202612171120` · Changes since the fork changes of 16 December (`3ee6673c5b8d`)**
 
 Brings in 453 upstream commits, upstream's `main` as of the morning of 17 December (release
 1.4.312), through [fork PR #193](https://github.com/SwapLabsInc/orca/pull/193). Three files
@@ -29,12 +81,17 @@ conflicted, and no fork feature changed.
 - **Fork:** unchanged for users. The "How to update" link of a managed server moved to a file of
   its own, and the sidebar's setup card now loads the way upstream's does.
 
-**Build:** in progress for
-[`e1334f7850b9`](https://github.com/SwapLabsInc/orca/commit/e1334f7850b9f3e2440f6a76df0147dc87291f27)
-([run 50040872356](https://github.com/SwapLabsInc/orca/actions/runs/50040872356)), as
-`1.4.313-swaplabs.202612171120`. The base moved to 1.4.313 because upstream published `v1.4.312`.
-No installation of this build was checked for
-these notes.
+**Build:** [`swaplabs-v1.4.313+202612171120`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.313%2B202612171120)
+from [`e1334f7850b9`](https://github.com/SwapLabsInc/orca/commit/e1334f7850b9f3e2440f6a76df0147dc87291f27),
+published on 17 December for Linux and macOS, x64 and arm64
+([run 50040872356](https://github.com/SwapLabsInc/orca/actions/runs/50040872356)). The base moved
+to 1.4.313 because upstream published `v1.4.312`.
+
+minidev-alex1 did not install this build. Its own smoke test rejected it at 11:56 UTC on
+17 December ("Profile state persistence failed"), as it rejected the two builds before it, most
+likely because the login user's `/tmp` quota is still full
+([SwapLabs issue #620](https://github.com/SwapLabsInc/SwapLabs/issues/620)). The host still runs
+`1.4.312-swaplabs.202612161911`. No other installation was checked for these notes.
 
 **Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
 builds, and 731 test files: the fork's own, upstream's changed desktop tests, and the tests beside
