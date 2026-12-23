@@ -1,9 +1,66 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 21 December 2026 upstream sync (unreleased)
+## 23 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 20 December sync below (`afbf1e95bd78`)**
+**Unreleased · Changes since the 21 December sync below (`65038b10584a`)**
+
+Brings in 954 upstream commits, upstream's `main` as of the morning of 23 December (release
+1.4.320), through [fork PR #204](https://github.com/SwapLabsInc/orca/pull/204). Three files
+conflicted, and no fork feature changed. It carries two days, because the 22 December run died
+before it could merge.
+
+- **Upstream:**
+  - **Agent command-line tools now update themselves by default** for anyone who never chose a
+    setting. A card at the bottom announces it and can switch back to reminders. A choice you
+    already saved stays.
+  - Terminal: a live pane can be dragged between tabs, and a split pane by its leading icon. When a
+    remote terminal is replaced, the rest of a half-typed line is no longer run in the new one.
+  - Sidebar: sections can be shown, hidden and dragged to fill the sidebar. Agents and folders can
+    be reordered in any sort mode, nesting shows as soon as you drop, and worker rows read as a
+    task name with a state or time.
+  - Chat: a header button splits chats to fit the pane.
+  - Bots and assistants: `/compact` and the context ring work in group chats, side chats can be
+    closed from the command line, and assistants say what they are doing while a comment waits.
+    Feishu/Lark replies can tag people, and `orca telegram` can find and post messages.
+  - Claude: prices for Opus 5.6 and Sonnet 5.6, and effort levels for Haiku. A resumed conversation
+    is never started fresh in another account.
+  - Agent Sleep: an idle Codex pane can sleep after the pointer has passed over it.
+  - Workspaces: deleting one keeps commits made during a paused rebase, and warns about unpushed
+    work in submodules.
+  - Settings: live-status hooks can be seen and changed for each agent.
+  - Browser: pinch to zoom in browser tabs and HTML previews.
+  - Mobile: a calmer chat, cleaner Feed, Bots and Sessions pages, and Tasks opens on what is yours.
+  - Speed: about 110 changes. Fixes: more than 600.
+- **Fork:** unchanged for users. The fork's rule that agent mail waits while you type now sits
+  beside upstream's new input tracking for Agent Sleep, and neither reads the other.
+- **For pull requests into the fork:** the scheduled Windows computer-use job follows upstream to
+  Windows 2025. The fork already ran it there.
+
+**Build:** in progress for
+[`3411a25f6464`](https://github.com/SwapLabsInc/orca/commit/3411a25f64645d230ab31284b3037c24664f8d21)
+([run 51318073379](https://github.com/SwapLabsInc/orca/actions/runs/51318073379)), as
+`1.4.321-swaplabs.202612231113`. The base moved to 1.4.321 because upstream published `v1.4.317` to
+`v1.4.320`. No installation of this build was checked for these notes.
+
+**Known in this build:** upstream has switched its Bun-compiled runtime on for all Linux desktops
+and half of the Macs, and fork builds read that setting. Fork packages do not include that runtime
+and the download address does not exist for a fork version, so they are expected to stay on Node
+([issue #200](https://github.com/SwapLabsInc/orca/issues/200)).
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, and 1,016 test files: the fork's own, upstream's changed desktop tests, and the tests beside
+the source files the fork changes. Four files had failures. Three (upstream's Lark setup, ZCode
+credentials and cloud session tests) fail the same way on upstream's own code on the build host.
+The fourth, a bot resume test, failed once in the full run and passed each time it was run alone.
+Not run: the full test suite, upstream's mobile tests, the end-to-end tests, a macOS self-update,
+and the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/65038b10584a...3411a25f6464)
+
+## 21 December 2026 upstream sync
+
+**`1.4.317-swaplabs.202612211128` · Changes since the 20 December sync below (`afbf1e95bd78`)**
 
 Brings in 401 upstream commits, upstream's `main` as of the morning of 21 December (no new
 upstream release since 1.4.316), through
@@ -36,11 +93,17 @@ feature changed.
 - **For pull requests into the fork:** upstream's new mobile test typecheck job runs on
   Blacksmith's ARM runners.
 
-**Build:** in progress for
-[`65038b10584a`](https://github.com/SwapLabsInc/orca/commit/65038b10584a6c15f295525285c028e24eacdd7b)
-([run 50790511789](https://github.com/SwapLabsInc/orca/actions/runs/50790511789)), as
-`1.4.317-swaplabs.202612211128`. The base stays 1.4.317 because upstream published no release in
-this range. No installation of this build was checked for these notes.
+**Build:** [`swaplabs-v1.4.317+202612211128`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.317%2B202612211128)
+from [`65038b10584a`](https://github.com/SwapLabsInc/orca/commit/65038b10584a6c15f295525285c028e24eacdd7b),
+published on 21 December for Linux, x64 and arm64, and for macOS on Apple silicon only
+([run 50790511789](https://github.com/SwapLabsInc/orca/actions/runs/50790511789)). The base stays
+1.4.317 because upstream published no release in this range.
+
+**No Intel Mac build:** signing the Intel app failed twice because Apple's timestamp server gave no
+timestamp, so an Intel Mac stays on `1.4.317-swaplabs.202612201124` until the next build.
+
+minidev-alex1 installed this build at 12:03 UTC on 21 December, and its updater record still named
+it at 10:34 UTC on 23 December. No other installation was checked for these notes.
 
 **Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
 builds, and 586 test files: the fork's own, upstream's changed desktop tests, and the tests beside
