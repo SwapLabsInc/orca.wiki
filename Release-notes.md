@@ -1,9 +1,63 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 23 December 2026 upstream sync (unreleased)
+## 24 and 25 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 21 December sync below (`65038b10584a`)**
+**Unreleased · Changes since the 23 December sync below (`3411a25f6464`)**
+
+Brings in 2,148 upstream commits, upstream's `main` as of the morning of 25 December (release
+1.4.322), through [fork PR #207](https://github.com/SwapLabsInc/orca/pull/207). Fourteen files
+conflicted across its two merges, and no fork feature changed. It carries two days, because the
+24 December run died just before it could merge.
+
+- **Upstream:**
+  - **Coordinators get fewer mail notices.** While an agent is working and has not read its mail,
+    Orca types one notice per turn, not one per message. Escalations still go at once.
+  - **The app name and logo in the title bar hide when the sidebar is collapsed**, and now sit
+    after the sidebar button.
+  - Chat: Muse Code chats and bots, a choice of Enter or Cmd/Ctrl+Enter to send, Shift+Enter as a
+    send shortcut, Cmd/Ctrl+Shift+T to reopen a closed chat, and a workflow's phases and agents
+    shown in the chat. Question cards have a new look.
+  - GitHub: pull request reviews can be submitted from Orca, with Approve beside the merge button.
+  - Sidebar: choose what worker rows show, and drag bots, workspaces, projects and tabs between
+    windows. Bots, group chats and folders can be pinned to the top.
+  - Settings: Appearance moved to second, Advanced has its own page, Settings reopens on the last
+    section, and projects can be added from Project Settings. The account menu is shorter.
+  - Phone and tablet emulators: install and launch apps, tap by label, drop files on the pane,
+    choose a device frame, and control tabs from the command line.
+  - Workspaces: `.worktreeinclude` accepts `.gitignore` patterns.
+  - Teams can turn off full access for agents.
+  - Mobile: a bot's question can be answered in the chat, and Enter replaces History in the terminal
+    toolbar.
+  - macOS: the download window has a new background, and terminal access to the local network is an
+    opt-in experiment.
+  - Speed: 194 changes. Fixes: 1,570.
+- **Fork:** unchanged for users. The rule that agent mail waits while you type now works together
+  with upstream's new one-notice-per-turn rule: mail has to pass both.
+- **For pull requests into the fork:** upstream deleted about 5,700 test files it judged low value.
+  New lint rules ask for the shared error helpers (`errorMessage`, `isDefinitiveAbsence`).
+
+**Build:** in progress for
+[`aab7472cab11`](https://github.com/SwapLabsInc/orca/commit/aab7472cab1123491e379cca1a0add916023068a)
+([run 51776943671](https://github.com/SwapLabsInc/orca/actions/runs/51776943671)), as
+`1.4.323-swaplabs.202612251121`. The base moved to 1.4.323 because upstream published `v1.4.321`
+and `v1.4.322`. No installation of this build was checked for these notes.
+
+**Known in this build:** the Bun runtime gap described in the 23 December entry still applies
+([issue #200](https://github.com/SwapLabsInc/orca/issues/200)).
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, and 2,506 test files: the fork's own, upstream's changed desktop tests, and the tests beside
+the source files the fork changes. Seven files failed at first because the build host's proxy
+answered for test servers. They fail the same way on upstream's own code there, and pass on this
+merge without the proxy. Not run: the full test suite, upstream's mobile tests, the end-to-end
+tests, a macOS self-update, and the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/3411a25f6464...aab7472cab11)
+
+## 23 December 2026 upstream sync
+
+**`1.4.321-swaplabs.202612231113` · Changes since the 21 December sync below (`65038b10584a`)**
 
 Brings in 954 upstream commits, upstream's `main` as of the morning of 23 December (release
 1.4.320), through [fork PR #204](https://github.com/SwapLabsInc/orca/pull/204). Three files
@@ -37,11 +91,14 @@ before it could merge.
 - **For pull requests into the fork:** the scheduled Windows computer-use job follows upstream to
   Windows 2025. The fork already ran it there.
 
-**Build:** in progress for
-[`3411a25f6464`](https://github.com/SwapLabsInc/orca/commit/3411a25f64645d230ab31284b3037c24664f8d21)
-([run 51318073379](https://github.com/SwapLabsInc/orca/actions/runs/51318073379)), as
-`1.4.321-swaplabs.202612231113`. The base moved to 1.4.321 because upstream published `v1.4.317` to
-`v1.4.320`. No installation of this build was checked for these notes.
+**Build:** [`swaplabs-v1.4.321+202612231113`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.321%2B202612231113)
+from [`3411a25f6464`](https://github.com/SwapLabsInc/orca/commit/3411a25f64645d230ab31284b3037c24664f8d21),
+published on 23 December for Linux, x64 and arm64, and for macOS on Apple silicon and Intel
+([run 51318073379](https://github.com/SwapLabsInc/orca/actions/runs/51318073379)). The base moved to
+1.4.321 because upstream published `v1.4.317` to `v1.4.320`.
+
+minidev-alex1 installed this build at 11:41 UTC on 23 December, and its updater record still named
+it at 10:49 UTC on 25 December. No other installation was checked for these notes.
 
 **Known in this build:** upstream has switched its Bun-compiled runtime on for all Linux desktops
 and half of the Macs, and fork builds read that setting. Fork packages do not include that runtime
