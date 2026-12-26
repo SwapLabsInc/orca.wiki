@@ -1,9 +1,62 @@
 Release notes for SwapLabs Orca. Each revision includes the earlier changes.
 For all changes since rev 2, read the September 30 release and the rev 6, rev 5 and rev 4 entries below.
 
-## 24 and 25 December 2026 upstream sync (unreleased)
+## 26 December 2026 upstream sync (unreleased)
 
-**Unreleased · Changes since the 23 December sync below (`3411a25f6464`)**
+**Unreleased · Changes since the 24 and 25 December sync below (`aab7472cab11`)**
+
+Brings in 1,254 upstream commits, upstream's `main` as of the morning of 26 December (release
+1.4.323), through [fork PR #209](https://github.com/SwapLabsInc/orca/pull/209). Fourteen files
+conflicted, and no fork feature changed.
+
+- **Upstream:**
+  - **Mail waits while your unsent text shows.** Orca no longer types a mail notice into an agent's
+    prompt while text you typed there is still on screen. Mail also waits while Codex asks a question
+    mid-turn, and Kimi now gets waiting mail when its turn ends.
+  - Settings: Orca Account has its own page, and the profile is pinned in Settings.
+  - Chat: Claude's subagents and workflow runs are easier to read. A message being sent when Orca
+    quits, or when the connection drops, is no longer lost.
+  - Bots: Orca reopens the last bot item you viewed after a restart.
+  - Browser tabs an agent is driving have an inner glow and a larger cursor.
+  - Editor: recovered unsaved text says where it is and which host it waits for.
+  - Mobile: workspace videos can be saved to the Android gallery, and the worker countdown banner has
+    a new design.
+  - Windows: setup offers to add a WSL distro as a host, and a move to WSL brings back the tabs, name
+    and unsaved text of a workspace that stayed behind.
+  - macOS: Orca restarts into an update even when macOS is slow to prepare it.
+  - An experimental setting repacks shallow Git clones.
+  - Speed: 85 changes. Fixes: 1,017.
+- **Fork:** unchanged for users. Upstream rebuilt the updater, the runtime and the orchestration
+  database, so the fork's parts of them (the macOS self-update, the single release source, the update
+  help link and the nested remote workers) were moved onto the new code.
+- **For pull requests into the fork:** the three upstream class chains are gone, so fork code can no
+  longer extend them: call it from the class that owns the job. A new RPC method must declare its
+  `callers` where it is defined.
+
+**Build:** in progress for
+[`3234c7d4fac3`](https://github.com/SwapLabsInc/orca/commit/3234c7d4fac3f5f6c87277587d961740708563a2)
+([run 51940074208](https://github.com/SwapLabsInc/orca/actions/runs/51940074208)). No installation of
+this build was checked for these notes.
+
+**Known in this build:**
+
+- The Bun runtime gap described in the 23 December entry still applies
+  ([issue #200](https://github.com/SwapLabsInc/orca/issues/200)).
+- On a Mac, if a newer build is published while an update downloads, the update card can stay on
+  "downloading" until Orca restarts. This is older than this sync
+  ([issue #210](https://github.com/SwapLabsInc/orca/issues/210)).
+
+**Checked before the merge:** typecheck, lint, the ratchets, the desktop and mobile web bundle
+builds, and 1,436 test files: the fork's own, upstream's changed desktop tests, and the tests beside
+the source files the fork changes. Temporary tests covered the updater and nesting code that moved.
+Not run: the full test suite, upstream's mobile tests, the end-to-end tests, a macOS self-update, and
+the app itself.
+
+[Full changes](https://github.com/SwapLabsInc/orca/compare/aab7472cab11...3234c7d4fac3)
+
+## 24 and 25 December 2026 upstream sync
+
+**`1.4.323-swaplabs.202612251121` · Changes since the 23 December sync below (`3411a25f6464`)**
 
 Brings in 2,148 upstream commits, upstream's `main` as of the morning of 25 December (release
 1.4.322), through [fork PR #207](https://github.com/SwapLabsInc/orca/pull/207). Fourteen files
@@ -37,11 +90,14 @@ conflicted across its two merges, and no fork feature changed. It carries two da
 - **For pull requests into the fork:** upstream deleted about 5,700 test files it judged low value.
   New lint rules ask for the shared error helpers (`errorMessage`, `isDefinitiveAbsence`).
 
-**Build:** in progress for
-[`aab7472cab11`](https://github.com/SwapLabsInc/orca/commit/aab7472cab1123491e379cca1a0add916023068a)
-([run 51776943671](https://github.com/SwapLabsInc/orca/actions/runs/51776943671)), as
-`1.4.323-swaplabs.202612251121`. The base moved to 1.4.323 because upstream published `v1.4.321`
-and `v1.4.322`. No installation of this build was checked for these notes.
+**Build:** [`swaplabs-v1.4.323+202612251121`](https://github.com/SwapLabsInc/orca/releases/tag/swaplabs-v1.4.323%2B202612251121)
+from [`aab7472cab11`](https://github.com/SwapLabsInc/orca/commit/aab7472cab1123491e379cca1a0add916023068a),
+published on 25 December for Linux, x64 and arm64, and for macOS on Apple silicon and Intel
+([run 51776943671](https://github.com/SwapLabsInc/orca/actions/runs/51776943671)). The base moved to
+1.4.323 because upstream published `v1.4.321` and `v1.4.322`.
+
+minidev-alex1 installed this build at 12:00 UTC on 25 December, and its updater record still named
+it at 11:07 UTC on 26 December. No other installation was checked for these notes.
 
 **Known in this build:** the Bun runtime gap described in the 23 December entry still applies
 ([issue #200](https://github.com/SwapLabsInc/orca/issues/200)).
